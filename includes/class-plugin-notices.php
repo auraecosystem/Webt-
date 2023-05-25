@@ -77,7 +77,7 @@ Class ETM_Plugin_Notifications {
     private static $_instance = null;
     private $prefix = 'etm';
     private $menu_slug = 'options-general.php';
-    public $pluginPages = array( 'etranslation-multilingual', 'etm_addons_page', 'etm_advanced_page', 'etm_machine_translation', 'etm_test_machine_api' );
+    public $pluginPages = array( 'etranslation-multilingual', 'etm_addons_page', 'etm_advanced_page', 'etm_machine_translation', 'etm_test_machine_api', 'etm_about' );
 
     protected function __construct() {
         add_action( 'admin_init', array( $this, 'dismiss_admin_notifications' ), 200 );

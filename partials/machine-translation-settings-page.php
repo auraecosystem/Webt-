@@ -1,10 +1,10 @@
 <div id="etm-main-settings" class="wrap">
 	<form method="post" action="options.php">
 		<?php settings_fields( 'etm_machine_translation_settings' ); ?>
-		<div id="tab_title__wrap">
+		<h1 id="tab_title">
 			<img id="tab_title__logo" />
-			<h1> <?php esc_html_e( 'eTranslation Multilingual Automatic Translation', 'etranslation-multilingual' ); ?></h1>
-		</div>		
+			<?php esc_html_e( 'eTranslation Multilingual Automatic Translation', 'etranslation-multilingual' ); ?>
+		</h1>
 		<?php do_action( 'etm_settings_navigation_tabs' ); ?>
 
 		<table id="etm-options" class="form-table etm-machine-translation-options">
@@ -29,7 +29,7 @@
 
 					<?php foreach ( $translation_engines as $engine ) : ?>
 						<label for="etm-translation-engine-<?php echo esc_attr( $engine['value'] ); ?>" style="margin-right:10px;">
-							 <input type="radio" class="etm-translation-engine etm-radio" id="etm-translation-engine-<?php echo esc_attr( $engine['value'] ); ?>" name="etm_machine_translation_settings[translation-engine]" value="<?php echo esc_attr( $engine['value'] ); ?>" <?php checked( $this->settings['etm_machine_translation_settings']['translation-engine'], $engine['value'] ); ?> <?php disabled( 'othermt', $engine['value'] ); ?>>
+							 <input type="radio" class="etm-translation-engine etm-radio" id="etm-translation-engine-<?php echo esc_attr( $engine['value'] ); ?>" name="etm_machine_translation_settings[translation-engine]" value="<?php echo esc_attr( $engine['value'] ); ?>" <?php checked( $this->settings['etm_machine_translation_settings']['translation-engine'], $engine['value'] ); ?>>
 							 <?php echo esc_html( $engine['label'] ); ?>
 						</label>
 					<?php endforeach; ?>

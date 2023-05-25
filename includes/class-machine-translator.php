@@ -13,6 +13,12 @@ class ETM_Machine_Translator {
 	protected $machine_translation_codes;
 	protected $etm_languages;
 	protected $correct_api_key = null;
+
+	private $html_wrapper_prefix  = '<div>';
+	private $html_wrapper_suffix  = '</div>';
+	private $punt_preceding_space = array( ', ', '. ', '; ', ') ', ': ', '? ', '! ' );
+
+	public $translation_delimiter = '__EMW__';
 	/**
 	 * ETM_Machine_Translator constructor.
 	 *
@@ -263,7 +269,7 @@ class ETM_Machine_Translator {
 	private function get_placeholders( $count ) {
 		$placeholders = array();
 		for ( $i = 1; $i <= $count; $i++ ) {
-			$placeholders[] = '1TP' . $i . 'T';
+			$placeholders[] = "<x id=\"@$i\"/>";
 		}
 		return $placeholders;
 	}
@@ -278,44 +284,273 @@ class ETM_Machine_Translator {
 	 */
 	public function translate( $strings, $target_language_code, $source_language_code = null, $is_gettext = false ) {
 		if ( ! empty( $strings ) && is_array( $strings ) && method_exists( $this, 'translate_array' ) && apply_filters( 'etm_disable_automatic_translations_due_to_error', false ) === false ) {
-
-			/*
-			 google (and eTranslation) has a problem translating this characters ( '%', '$', '#' )...for some reasons it puts spaces after them so we need to 'encode' them and decode them back. hopefully it won't break anything important */
-			/* we put '%s' before '%' because google seems to transform %s into % in strings for some languages which causes a 500 Fatal Error in PHP 8*/
-			$imploded_strings                             = implode( ' ', $strings );
-			$etm_exclude_words_from_automatic_translation = apply_filters( 'etm_exclude_words_from_automatic_translation', array( '%s', '%d', '%', '$', '#', "\n" ), $imploded_strings );
-			$placeholders                                 = $this->get_placeholders( count( $etm_exclude_words_from_automatic_translation ) );
-			$shortcode_tags_to_execute                    = apply_filters( 'etm_do_these_shortcodes_before_automatic_translation', array( 'etm_language' ) );
-
-			$strings          = array_unique( $strings );
-			$original_strings = $strings;
-
-			foreach ( $strings as $key => $string ) {
-				/*
-				 html_entity_decode is needed before replacing the character "#" from the list because characters like &#8220; (8220 utf8)
-				 * will get an extra space after '&' which will break the character, rendering it like this: & #8220;
-				 */
-
-				$strings[ $key ] = str_replace( $etm_exclude_words_from_automatic_translation, $placeholders, html_entity_decode( $string ) );
-				$strings[ $key ] = etm_do_these_shortcodes( $strings[ $key ], $shortcode_tags_to_execute );
-			}
+			$prepare_response = $this->prepare_strings_for_translation( $strings );
 
 			if ( $this->settings['etm_machine_translation_settings']['translation-engine'] === 'etranslation' ) {
-				$machine_strings = $this->translate_array( $strings, $original_strings, $target_language_code, $source_language_code, $is_gettext );
+				$xml_machine_strings = $this->translate_array( $prepare_response->xml_strings, $prepare_response->original_strings, $target_language_code, $source_language_code, $is_gettext );
 			} else {
-				$machine_strings = $this->translate_array( $strings, $target_language_code, $source_language_code, $is_gettext );
+				$xml_machine_strings = $this->translate_array( $prepare_response->xml_strings, $target_language_code, $source_language_code );
 			}
 
 			$machine_strings_return_array = array();
-			if ( ! empty( $machine_strings ) ) {
-				foreach ( $machine_strings as $key => $machine_string ) {
-					$machine_strings_return_array[ $original_strings[ $key ] ] = str_ireplace( $placeholders, $etm_exclude_words_from_automatic_translation, $machine_string );
+			if ( ! empty( $xml_machine_strings ) ) {
+				$decoded_translations = $this->process_xml_translations( $prepare_response, $xml_machine_strings );
+				foreach ( $decoded_translations as $key => $machine_string ) {
+					$machine_strings_return_array[ $prepare_response->original_strings[ $key ] ] = $machine_string;
 				}
 			}
 			return $machine_strings_return_array;
 		} else {
 			return array();
 		}
+	}
+
+	public function prepare_strings_for_translation( $source_strings ) {
+		/*
+		MT providers have a problem translating these characters ( '%', '$', '#' )...for some reasons it puts spaces after them so we need to 'encode' them and decode them back. Otherwise it break the page
+		*/
+		$imploded_strings                             = implode( ' ', $source_strings );
+		$etm_exclude_words_from_automatic_translation = apply_filters( 'etm_exclude_words_from_automatic_translation', $this->get_strings_to_encode_before_translation(), $imploded_strings );
+		$placeholders                                 = $this->get_placeholders( count( $etm_exclude_words_from_automatic_translation ) );
+		$shortcode_tags_to_execute                    = apply_filters( 'etm_do_these_shortcodes_before_automatic_translation', array( 'etm_language' ) );
+
+		$strings          = array_unique( $source_strings );
+		$original_strings = array_values( $strings );
+		$xml_strings      = $this->translatable_values_to_xml( $strings );
+
+		foreach ( $xml_strings as $key => $string ) {
+			/*
+			html_entity_decode is needed before replacing the character "#" from the list because characters like &#8220; (8220 utf8)
+			* will get an extra space after '&' which will break the character, rendering it like this: & #8220;
+			*/
+
+			$xml_strings[ $key ] = str_replace( $etm_exclude_words_from_automatic_translation, $placeholders, $string );
+			$xml_strings[ $key ] = etm_do_these_shortcodes( $xml_strings[ $key ], $shortcode_tags_to_execute );
+		}
+
+		$response = new stdClass();
+
+		$response->xml_strings      = $xml_strings;
+		$response->original_strings = $original_strings;
+		$response->placeholders     = $placeholders;
+		$response->encoded_words    = $etm_exclude_words_from_automatic_translation;
+
+		return $response;
+	}
+
+	public function process_xml_translations( $prepare_response, $xml_translations ) {
+		// workaround for space inserted inside placeholder tags.
+		$normalized_xmls = str_replace( ' />', '/>', $xml_translations );
+		// restore spaces around placeholders removed by MT.
+		$normalized_xmls = $this->restore_spaces_around_placeholders( $prepare_response->xml_strings, $normalized_xmls, $prepare_response->placeholders );
+		// replace placeholders with original values.
+		$decoded_xmls = str_replace( $prepare_response->placeholders, $prepare_response->encoded_words, $normalized_xmls );
+		// convert XML translations back to string array.
+		$string_translations = $this->decode_xml_translations( $prepare_response->original_strings, $decoded_xmls );
+		// restore any removed spaces around words.
+		$result = $this->arr_restore_spaces_after_translation( $prepare_response->original_strings, $string_translations );
+		return $result;
+	}
+
+	private function translatable_values_to_xml( $values ) {
+		$xmls  = array();
+		$count = 1;
+		foreach ( $values as $v ) {
+			$html_string = $this->wrap_as_html( $v );
+			$dom         = $this->loadHtml( $html_string );
+
+			$body  = $dom->getElementsByTagName( 'body' )[0];
+			$nodes = array( $body->firstChild );
+
+			while ( $node = array_shift( $nodes ) ) {
+				if ( $node instanceof \DOMElement ) {
+					// replace each non-text node with <g> node (or x tag if self-closing), also removing all attributes.
+					$newTag = $dom->createElement( $node->hasChildNodes() ? 'g' : 'x' );
+					// set id for each <g> or <x> node.
+					$newTag->setAttribute( 'id', $count++ );
+					// replace node.
+					$node->parentNode->replaceChild( $newTag, $node );
+					// move all children nodes to new node.
+					while ( $node->hasChildNodes() ) {
+						$newTag->appendChild( $node->firstChild );
+					}
+					// process children nodes next.
+					$nodes = array_merge( iterator_to_array( $newTag->childNodes ), $nodes );
+				}
+			}
+			$xmls[] = $dom->saveXML( $body->firstChild );
+		}
+		return $xmls;
+	}
+
+	private function decode_xml_translations( $source_values, $translated_values ) {
+		$translation_count    = count( $translated_values );
+		$decoded_translations = array();
+		for ( $i = 0; $i < $translation_count; $i++ ) {
+			// retrieve source and translated values.
+			$source      = $source_values[ $i ];
+			$translation = $translated_values[ $i ];
+
+			// load source as html document.
+			$html_source  = $this->wrap_as_html( $source );
+			$html_dom     = $this->loadHtml( $html_source );
+			$html_wrapper = $html_dom->getElementsByTagName( 'body' )[0]->firstChild;
+
+			// load translation as xml document.
+			$xml         = simplexml_load_string( $translation );
+			$xml_dom     = dom_import_simplexml( $xml )->ownerDocument;
+			$xml_wrapper = $xml_dom->firstChild;
+
+			// replace text nodes in source html with matching text nodes from translation xml.
+			$new_node = $this->replace_text_nodes_bottom_up( $html_wrapper, $xml_wrapper );
+			// save as XML instead of HTML to avoid url encoding.
+			$text_xml = $html_dom->saveXML( $new_node );
+			// remove XML tag.
+			$text_value = preg_replace( '/\<\?xml(.*?)\?\>/', '', $text_xml );
+
+			// remove wrapper.
+			$html_prefix_len        = strlen( $this->html_wrapper_prefix );
+			$decoded_translation    = substr( $text_value, $html_prefix_len, strlen( $text_value ) - $html_prefix_len - strlen( $this->html_wrapper_suffix ) );
+			$decoded_translations[] = $decoded_translation;
+		}
+		return $decoded_translations;
+	}
+
+	private function replace_text_nodes_bottom_up( $original_node, $encoded_node ) {
+		// Recursively call this function on each child node.
+		$original_child_node = $original_node->lastChild;
+		$encoded_child_node  = $encoded_node->lastChild;
+		while ( $original_child_node && $encoded_child_node ) {
+			$this->replace_text_nodes_bottom_up( $original_child_node, $encoded_child_node );
+			$original_child_node = $original_child_node->previousSibling;
+			$encoded_child_node  = $encoded_child_node->previousSibling;
+
+			// workaround for extra spaces inserted by MT between <g> tags like: '</g> <g>'.
+			while ( $original_child_node && $encoded_child_node && XML_TEXT_NODE === $encoded_child_node->nodeType && empty( trim( $encoded_child_node->nodeValue ) ) && XML_TEXT_NODE !== $original_child_node->nodeType ) {
+				$textNode = $original_node->ownerDocument->createTextNode( $encoded_child_node->nodeValue );
+				$original_node->insertBefore( $textNode, $original_child_node->nextSibling );
+				$encoded_child_node = $encoded_child_node->previousSibling;
+			}
+		}
+
+		// Process the current node.
+		if ( XML_TEXT_NODE === $original_node->nodeType ) {
+			$original_node->nodeValue = $encoded_node->nodeValue;
+		}
+		return $original_node;
+	}
+
+	private function restore_spaces_around_placeholders( $original_xml_values, $translated_xml_values, $placeholders ) {
+		$original_xml   = implode( $this->translation_delimiter, $original_xml_values );
+		$translated_xml = implode( $this->translation_delimiter, $translated_xml_values );
+
+		foreach ( $placeholders as $key ) {
+			$original_pos    = strpos( $original_xml, $key );
+			$translation_pos = strpos( $translated_xml, $key );
+			if ( $original_pos > -1 && $translation_pos > -1 ) {
+				$original_char_before    = substr( $original_xml, $original_pos - 1, 1 );
+				$translation_char_before = substr( $translated_xml, $translation_pos - 1, 1 );
+				if ( ctype_space( $original_char_before ) && ! ctype_space( $translation_char_before ) ) {
+					$translated_xml = str_replace( $key, $original_char_before . $key, $translated_xml );
+					$translation_pos++;
+				}
+				$original_char_after    = substr( $original_xml, $original_pos + strlen( $key ), 1 );
+				$translation_char_after = substr( $translated_xml, $translation_pos + strlen( $key ), 1 );
+				if ( ctype_space( $original_char_after ) && ! ctype_space( $translation_char_after ) ) {
+					$translated_xml = str_replace( $key, $key . $original_char_after, $translated_xml );
+				}
+				$translation_char_after      = substr( $translated_xml, $translation_pos + strlen( $key ), 1 );
+				$original_two_chars_after    = substr( $original_xml, $original_pos + strlen( $key ), 2 );
+				$translation_two_chars_after = substr( $translated_xml, $translation_pos + strlen( $key ), 2 );
+				if ( in_array( $original_two_chars_after, $this->punt_preceding_space, true ) && ! in_array( $translation_two_chars_after, $this->punt_preceding_space, true ) && ! ctype_space( $translation_char_after ) ) {
+					if ( trim( $original_two_chars_after ) === $translation_char_after ) {
+						$translated_xml = str_replace( $key . $translation_char_after, $key . $original_two_chars_after, $translated_xml );
+					} else {
+						$translated_xml = str_replace( $key, $key . $original_two_chars_after, $translated_xml );
+					}
+				}
+			}
+		}
+		return explode( $this->translation_delimiter, $translated_xml );
+	}
+
+	private function wrap_as_html( $string ) {
+		return $this->html_wrapper_prefix . $string . $this->html_wrapper_suffix;
+	}
+
+	private function str_restore_spaces_after_translation( $original, $translation ) {
+		$space  = ' ';
+		$result = $translation;
+		if ( strlen( $original ) > 0 && strlen( $translation ) > 0 ) {
+			if ( $original[0] == $space && $translation[0] != $space ) {
+				$result = $space . $translation;
+			}
+			if ( str_ends_with( $original, $space ) && ! str_ends_with( $translation, $space ) ) {
+				$result = $result . $space;
+			}
+			if ( in_array( substr( $original, 0, 2 ), $this->punt_preceding_space ) && ! in_array( substr( $translation, 0, 2 ), $this->punt_preceding_space ) ) {
+				$result = substr( $original, 0, 2 ) . ltrim( $translation );
+			}
+		}
+		return $result;
+	}
+
+	private function arr_restore_spaces_after_translation( $originals, $translations ): array {
+		$results = array();
+		for ( $i = 0; $i < count( $originals ); $i++ ) {
+			$res       = $this->str_restore_spaces_after_translation( $originals[ $i ], $translations[ $i ] );
+			$results[] = $res;
+		}
+		return $results;
+	}
+
+	private function loadHtml( $html ) {
+		$document = <<<EOD
+		<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+		<html xmlns="http://www.w3.org/1999/xhtml">
+		<head><meta http-equiv="Content-Type" content="text/html; charset=utf-8" /></head>
+		<body>!html</body>
+		</html>
+		EOD;
+
+		// PHP's \DOMDocument::saveXML() encodes carriage returns as &#13; so
+		// normalize all newlines to line feeds.
+		$html = str_replace(
+			array(
+				"\r\n",
+				"\r",
+			),
+			"\n",
+			$html
+		);
+
+		// PHP's \DOMDocument serialization adds extra whitespace when the markup
+		// of the wrapping document contains newlines, so ensure we remove all
+		// newlines before injecting the actual HTML body to be processed.
+		$document = strtr(
+			$document,
+			array(
+				"\n"    => '',
+				'!html' => $html,
+			)
+		);
+		$dom      = new \DOMDocument();
+
+		// Ignore warnings during HTML soup loading.
+		@$dom->loadHTML( $document, LIBXML_NOBLANKS );
+		return $dom;
+	}
+
+	public static function get_strings_to_encode_before_translation(): array {
+		$result  = array();
+		$letters = array( 's', 'd', 'f', 'u' );
+		foreach ( $letters as $l ) {
+			$result[] = "%$l";
+			for ( $i = 1; $i < 10; $i++ ) {
+				$result[] = "%$i\$$l";
+			}
+		}
+		return array_merge( $result, array( '%', '$', '#' ) );
 	}
 
 	/**
@@ -360,4 +595,57 @@ class ETM_Machine_Translator {
 		return $array;
 	}
 
+	public function get_all_domains() {
+		$engine_name    = $this->settings['etm_machine_translation_settings']['translation-engine'];
+		$option_name    = "etm_mt_domains_$engine_name";
+		$stored_domains = get_option( $option_name );
+		if ( $stored_domains && ! empty( $stored_domains ) ) {
+			return $stored_domains;
+		} else {
+			$response = $this->get_domain_list();
+			if ( $response['response'] == 200 ) {
+				$domains = $response['body'];
+				update_option( $option_name, $domains );
+				return $domains;
+			}
+		}
+		return array();
+	}
+
+}
+
+add_filter( 'http_request_timeout', 'wp9838c_timeout_extend' );
+function wp9838c_timeout_extend( $time ) {
+	if ( is_engine_etranslation() ) {
+		return ETM_HTTP_REQUEST_TIMEOUT;
+	} else {
+		return ETM_HTTP_TRANSLATION_TIMEOUT;
+	}
+}
+
+// Setting custom option values for cURL. Using a high value for priority to ensure the function runs after any other added to the same action hook.
+add_action( 'http_api_curl', 'etm_custom_curl_opts', 9999, 1 );
+function etm_custom_curl_opts( $handle ) {
+	if ( is_engine_etranslation() ) {
+		curl_setopt( $handle, CURLOPT_CONNECTTIMEOUT, ETM_HTTP_REQUEST_TIMEOUT );
+		curl_setopt( $handle, CURLOPT_TIMEOUT, ETM_HTTP_REQUEST_TIMEOUT );
+
+		curl_setopt( $handle, CURLOPT_SSL_VERIFYPEER, false );
+		curl_setopt( $handle, CURLOPT_FOLLOWLOCATION, true );
+	}
+}
+
+// Setting custom timeout in HTTP request args
+add_filter( 'http_request_args', 'etm_custom_http_request_args', 9999, 1 );
+function etm_custom_http_request_args( $r ) {
+	if ( is_engine_etranslation() ) {
+		$r['timeout'] = ETM_HTTP_REQUEST_TIMEOUT;
+	}
+	return $r;
+}
+
+function is_engine_etranslation() {
+	$etm      = ETM_eTranslation_Multilingual::get_etm_instance();
+	$settings = $etm->get_component( 'settings' )->get_settings();
+	return 'etranslation' === $settings['etm_machine_translation_settings']['translation-engine'];
 }

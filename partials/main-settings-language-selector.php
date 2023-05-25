@@ -11,16 +11,6 @@
 				</tr>
 			</thead>
 			<tbody id="etm-sortable-languages" class="etm-language-selector-limited">
-
-			<?php
-			$domain_array       = array();
-			$etm                = ETM_eTranslation_Multilingual::get_etm_instance();
-			$machine_translator = $etm->get_component( 'machine_translator' );
-			if ( $machine_translator instanceof ETM_eTranslation_Machine_Translator && $machine_translator->is_available() && $machine_translator->credentials_set() ) {
-				$domain_array = $machine_translator->get_all_domains();
-			}
-			?>
-
 			<?php
 			foreach ( $this->settings['translation-languages'] as $key => $selected_language_code ) {
 				$default_language = ( $selected_language_code == $this->settings['default-language'] );
@@ -42,15 +32,7 @@
 						<?php } ?>
 					</td>
 					<td>
-						<select name="etm_settings[translation-languages-domain][]" class="etm-translation-language-domain" <?php disabled( empty( $domain_array ), true ); ?>>
-							<?php
-							foreach ( $domain_array as $key => $value ) {
-								?>
-								<option value="<?php echo esc_attr( $key ); ?>" <?php echo ( isset( $this->settings['translation-languages-domain-parameter'][ $selected_language_code ] ) && $key == $this->settings['translation-languages-domain-parameter'][ $selected_language_code ] ) ? 'selected' : ''; ?>><?php echo esc_html( $value->name ); ?></option>
-								<?php
-							}
-							?>
-						</select>
+						<select name="etm_settings[translation-languages-domain][]" class="etm-translation-language-domain"></select>
 					</td>
 					<td>
 						<input class="etm-language-code etm-code-slug" type="text" disabled value="<?php echo esc_attr( $selected_language_code ); ?>">

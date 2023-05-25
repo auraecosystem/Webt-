@@ -168,16 +168,18 @@ class eTranslation_Query {
 		}
 	}
 
-	private function update_translation_manually( $details_row, $translations ) {
-		$etm       = ETM_eTranslation_Multilingual::get_etm_instance();
-		$etm_query = $etm->get_component( 'query' );
+	private function update_translation_manually( $details_row, $response_body ) {
+		$etm                = ETM_eTranslation_Multilingual::get_etm_instance();
+		$etm_query          = $etm->get_component( 'query' );
+		$machine_translator = $etm->get_component( 'machine_translator' );
 
 		if ( $details_row->from && $details_row->to && $details_row->from != $details_row->to ) {
-			$is_gettext           = str_starts_with( $details_row->id, 'g-' );
-			$delimiter            = "\n";
-			$original_strings     = explode( $delimiter, $details_row->original );
-			$decoded_translations = self::decode_untranslated_symbols( explode( $delimiter, $translations ), $original_strings );
-			$translation_strings  = ETM_eTranslation_Utils::arr_restore_spaces_after_translation( $original_strings, $decoded_translations );
+			$is_gettext                   = str_starts_with( $details_row->id, 'g-' );
+			$original_strings             = explode( $machine_translator->translation_delimiter, $details_row->original );
+			$translation_prepare_response = $machine_translator->prepare_strings_for_translation( $original_strings );
+
+			$xml_translations    = $machine_translator->xml_document_to_string_array( $response_body );
+			$translation_strings = $machine_translator->process_xml_translations( $translation_prepare_response, $xml_translations );
 
 			if ( $is_gettext ) {
 				$dict_table = $etm_query->get_gettext_table_name( $details_row->to );
@@ -240,40 +242,6 @@ class eTranslation_Query {
 		} else {
 			error_log( "Cannot update translations manually - invalid language pair '$details_row->from -> $details_row->to'" );
 		}
-	}
-
-	private function decode_untranslated_symbols( $translations, $originals ) {
-		$excluded_words_from_automatic_translation = apply_filters( 'etm_exclude_words_from_automatic_translation', ETM_eTranslation_Utils::get_strings_to_encode_before_translation(), implode( ' ', $originals ) );
-		for ( $i = 0; $i < count( $translations ); $i++ ) {
-			$translation = $translations[ $i ];
-			// check if decoding needed
-			if ( str_contains( $translation, '1TP' ) ) {
-				$original     = $originals[ $i ];
-				$replacements = array();
-				foreach ( $excluded_words_from_automatic_translation as $s ) {
-					$replacements += self::strpos_all( $original, $s );
-				}
-				ksort( $replacements );
-				$translations[ $i ] = preg_replace_callback(
-					'/1TP[0-9]+T/',
-					function( $matches ) use ( &$replacements ) {
-						return array_shift( $replacements );
-					},
-					$translations[ $i ]
-				);
-			}
-		}
-		return $translations;
-	}
-
-	private static function strpos_all( $haystack, $needle ) {
-		$offset = 0;
-		$allpos = array();
-		while ( ( $pos = strpos( $haystack, $needle, $offset ) ) !== false ) {
-			$offset         = $pos + 1;
-			$allpos[ $pos ] = $needle;
-		}
-		return $allpos;
 	}
 
 	private function get_incomplete_db_entry( $id ) {

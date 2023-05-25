@@ -1,10 +1,10 @@
 <div id="etm-main-settings" class="wrap">
 	<form method="post" action="options.php">
 		<?php settings_fields( 'etm_settings' ); ?>
-		<div id="tab_title__wrap">
+		<h1 id="tab_title">
 			<img id="tab_title__logo" />
-			<h1> <?php esc_html_e( 'eTranslation Multilingual Settings', 'etranslation-multilingual' ); ?></h1>
-		</div>
+			<?php esc_html_e( 'eTranslation Multilingual Settings', 'etranslation-multilingual' ); ?>
+		</h1>
 		<?php do_action( 'etm_settings_navigation_tabs' ); ?>
 
 		<div id="etm-main-settings__wrap">

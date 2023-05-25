@@ -17,7 +17,7 @@ class ETM_MT_Notice {
 
     public function enqueue_mt_notice_scripts() {
         $show = $this->settings['etm_machine_translation_settings']['show-mt-notice'];
-        $mt_enabled = $this->settings['etm_machine_translation_settings']['machine-translation'];
+        $mt_enabled = $this->settings['etm_machine_translation_settings']['machine-translation'] ?? false;
         if ($show == 'yes' && $mt_enabled == 'yes') {
             global $ETM_LANGUAGE;
             $default = $this->settings['default-language'];

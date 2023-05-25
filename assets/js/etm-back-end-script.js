@@ -98,10 +98,13 @@ jQuery( function() {
         function update_domains() {
             if (domains) { 
                 var languages = [];
+                var langcodes = [];
                 var selected_language = jQuery( '#etm-default-language').val();
                 var source = get_lang_from_code(selected_language);
                 jQuery('input.etm-translation-published').each(function() {
-                    languages.push(get_lang_from_code(jQuery(this).val()));
+                    var langcode = jQuery(this).val();
+                    langcodes.push(langcode);
+                    languages.push(get_lang_from_code(langcode));
                 });            
                 var domainFields = jQuery('select.etm-translation-language-domain');    
                 for (var i = 0; i < domainFields.length; i++) {
@@ -110,9 +113,17 @@ jQuery( function() {
                     var previousDomain = jQuery(domainFields[i]).val();
                     jQuery(domainFields[i]).empty();
                     var domainKeys = Object.keys(supportedDomains);
-                    domainKeys.forEach(key => {
-                        jQuery(domainFields[i]).append('<option value="' + key + '">' + supportedDomains[key] + '</option>');
-                    });
+
+                    var selected_index = null;
+                    for (var j = 0; j < domainKeys.length; j++) {
+                        var key = domainKeys[j];
+                        var langcode = langcodes[i];
+                        jQuery(domainFields[i]).append(`<option value='${key}'>${supportedDomains[key]}</option>`);
+                        if (selected_domains && selected_domains[langcode] && selected_domains[langcode] == key) {
+                            selected_index = j;
+                        }
+                    }
+                    domainFields[i].disabled = false;
                     var defaultDomain = 'GEN';
                     if (domainKeys.includes(previousDomain)) {
                         jQuery(domainFields[i]).val(previousDomain);
@@ -120,6 +131,10 @@ jQuery( function() {
                         jQuery(domainFields[i]).val(defaultDomain);
                     } else if (domainKeys.length == 0) {
                         jQuery(domainFields[i]).append('<option value="-" selected>-</option>');
+                        domainFields[i].disabled = true;
+                    }
+                    if (selected_index != null) {
+                        domainFields[i].selectedIndex = selected_index;
                     }
                 }
             }  
@@ -127,13 +142,25 @@ jQuery( function() {
 
         function get_supported_domains(source, target, domains) {
             var result = {}
-            var searchValue = source + "-" + target;
-            Object.keys(domains).forEach(key => {
-                langPairs = domains[key].languagePairs.map(p => p.substring(0, 5).toLowerCase());
-                if (langPairs.includes(searchValue)) {
-                    result[key] = domains[key].name;
-                }
-            });
+            if (Object.keys(domains).includes("languageDirections")) {
+                // generic mt domain data format
+                domains.languageDirections.forEach(direction => {
+                    if (direction.srcLang == source && direction.trgLang == target) {
+                        var key = direction.domain;
+                        var name = `${direction.domain} (${direction.vendor})`;
+                        result[key] = name;
+                    }
+                });
+            } else {
+                // etranslation domain data format
+                var searchValue = source + "-" + target;
+                Object.keys(domains).forEach(key => {
+                    langPairs = domains[key].languagePairs.map(p => p.substring(0, 5).toLowerCase());
+                    if (langPairs.includes(searchValue)) {
+                        result[key] = domains[key].name;
+                    }
+                });
+            }
             return result;
         }
 
@@ -155,6 +182,11 @@ jQuery( function() {
                 url_slugs.push( jQuery( this ).val().toLowerCase() );
             } );
             return url_slugs;
+        };
+
+        this.onsubmit = function (event){
+            _this.check_unique_url_slugs(event);
+            jQuery('select.etm-translation-language-domain').removeAttr('disabled');
         };
 
         this.check_unique_url_slugs = function (event){
@@ -184,13 +216,14 @@ jQuery( function() {
             duplicate_url_error_message = etm_url_slugs_info['error_message_duplicate_slugs'];
             iso_codes = etm_url_slugs_info['iso_codes'];
             domains = etm_url_slugs_info['domains'];
+            selected_domains = etm_url_slugs_info['selected_domains'];
             update_domains();
 
             jQuery( '#etm-sortable-languages' ).sortable({ handle: '.etm-sortable-handle' });
             jQuery( '#etm-add-language' ).click( _this.add_language );
             jQuery( '.etm-remove-language' ).click( _this.remove_language );
             jQuery( '#etm-default-language' ).on( 'change', _this.update_default_language );
-            jQuery( "form[action='options.php']").on ( 'submit', _this.check_unique_url_slugs );
+            jQuery( "form[action='options.php']").on ( 'submit', _this.onsubmit );
             jQuery( '#etm-languages-table' ).on( 'change', '.etm-translation-language', _this.update_url_slug_and_status );
         };
 

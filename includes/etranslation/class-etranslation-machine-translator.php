@@ -7,15 +7,21 @@ if ( ! defined( 'ABSPATH' ) ) {
 
 class ETM_eTranslation_Machine_Translator extends ETM_Machine_Translator {
 
-	private $db_query_interval = 0.1; // 100ms
+	private $db_query_interval = 100 * 1000; // 100ms
 	private $etranslation_service;
 	public $etranslation_query;
+
+	// XML variables.
+	private $segment_opening = '<segment>';
+	private $segment_closing = '</segment>';
+	private $delimiter;
 
 	public function __construct( $settings ) {
 		parent::__construct( $settings );
 
 		$this->etranslation_service = new eTranslation_Service( $this->get_app_name(), $this->get_password() );
 		$this->etranslation_query   = new eTranslation_Query();
+		$this->delimiter            = $this->segment_closing . $this->segment_opening;
 	}
 
 	private function check_document( $id, $start_timestamp ): string {
@@ -27,7 +33,7 @@ class ETM_eTranslation_Machine_Translator extends ETM_Machine_Translator {
 			if ( $translation != null ) {
 				return $translation;
 			}
-			sleep( $this->db_query_interval );
+			usleep( $this->db_query_interval );
 			$last_checked = microtime( true );
 		}
 
@@ -41,7 +47,6 @@ class ETM_eTranslation_Machine_Translator extends ETM_Machine_Translator {
 	}
 
 	public function translate_document( $source_language_code, $target_language_code, $strings_array, $original_strings, $start_timestamp, $is_gettext ): array {
-		$delimiter = "\n";
 		$id_prefix = $is_gettext ? 'g-' : 'r-';
 		$id        = $id_prefix . uniqid();
 
@@ -49,40 +54,45 @@ class ETM_eTranslation_Machine_Translator extends ETM_Machine_Translator {
 		$target_language = $this->machine_translation_codes[ $target_language_code ];
 		$domain          = $this->settings['translation-languages-domain-parameter'][ $target_language_code ] ?? 'GEN';
 
-		$content  = implode( $delimiter, $strings_array );
-		$document = $this->string_to_base64_data( $content );
+		$xml_prefix              = '<?xml version="1.0" encoding="utf-8" standalone="yes" ?><root>' . $this->segment_opening;
+		$xml_suffix              = $this->segment_closing . '</root>';
+		$content                 = $xml_prefix . implode( $this->delimiter, $strings_array ) . $xml_suffix;
+		$original_string_content = implode( $this->translation_delimiter, $original_strings );
 
-		$temp_entry = $this->etranslation_query->insert_translation_entry( $id, strtolower( $source_language_code ), strtolower( $target_language_code ), implode( $delimiter, $original_strings ) );
+		$temp_entry = $this->etranslation_query->insert_translation_entry( $id, strtolower( $source_language_code ), strtolower( $target_language_code ), $original_string_content );
 		if ( $temp_entry ) {
-			$response   = $this->etranslation_service->send_translate_document_request( $source_language, $target_language, $document, $domain, $id );
+			$response   = $this->etranslation_service->send_translate_document_request( $source_language, $target_language, $content, $domain, $id );
 			$request_id = isset( $response['body'] ) && is_numeric( $response['body'] ) ? (int) $response['body'] : null;
 			if ( $response['response'] != 200 || $request_id < 0 ) {
 				return array();
 			}
 
-			$translation = $this->check_document( $id, $start_timestamp );
-			if ( empty( $translation ) ) {
+			$response = $this->check_document( $id, $start_timestamp );
+			if ( empty( $response ) ) {
 				return array();
 			}
-			$result            = explode( $delimiter, $translation );
+			$result            = $this->xml_document_to_string_array( $response );
 			$original_count    = count( $strings_array );
 			$translation_count = count( $result );
 			if ( $translation_count != $original_count && ! ( $translation_count == $original_count + 1 && end( $result ) == '' ) ) {
 				error_log( 'Original string list size differs from translation list size (' . count( $strings_array ) . ' != ' . count( $result ) . ") [ID=$id]" );
 			}
-			return ETM_eTranslation_Utils::arr_restore_spaces_after_translation( array_values( $strings_array ), $result );
+			return $result;
 		} else {
 			return array();
 		}
 	}
 
-	private function string_to_base64_data( $string ) {
-		$base64_string = base64_encode( $string );
-		return array(
-			'content'  => $base64_string,
-			'format'   => 'txt',
-			'filename' => 'translateMe',
-		);
+	public function xml_document_to_string_array( $response ) {
+		// extract strings.
+		$segment_tag_length = strlen( $this->segment_opening );
+		$first_segment_pos  = strpos( $response, $this->segment_opening );
+		$data_start_pos     = $first_segment_pos + $segment_tag_length;
+		$data_end_pos       = strrpos( $response, $this->segment_closing );
+		$segment_string     = substr( $response, $data_start_pos, $data_end_pos - $data_start_pos );
+
+		$translations = explode( $this->delimiter, $segment_string );
+		return $translations;
 	}
 
 	/**
@@ -157,7 +167,7 @@ class ETM_eTranslation_Machine_Translator extends ETM_Machine_Translator {
 	 * Send a test request to verify if the functionality is working
 	 */
 	public function test_request() {
-		return $this->etranslation_service->send_translate_document_request( 'en', 'lv', $this->string_to_base64_data( 'about' ) );
+		return $this->etranslation_service->send_domain_request();
 	}
 
 	public function get_app_name() {
@@ -187,20 +197,8 @@ class ETM_eTranslation_Machine_Translator extends ETM_Machine_Translator {
 		return strtolower( explode( '-', $lang_pair_str )[0] );
 	}
 
-	public function get_all_domains() {
-		$option_name    = 'etm_etranslation_domains';
-		$stored_domains = get_option( $option_name );
-		if ( $stored_domains && ! empty( $stored_domains ) ) {
-			return $stored_domains;
-		} else {
-			$response = $this->etranslation_service->get_available_domain_language_pairs();
-			if ( $response['response'] == 200 ) {
-				$domains = $response['body'];
-				update_option( $option_name, $domains );
-				return $domains;
-			}
-		}
-		return array();
+	public function get_domain_list() {
+		return $this->etranslation_service->get_available_domain_language_pairs();
 	}
 
 	public function get_engine_specific_language_codes( $languages ) {
@@ -234,7 +232,7 @@ class ETM_eTranslation_Machine_Translator extends ETM_Machine_Translator {
 				$return_message = __( 'Please enter your eTranslation credentials.', 'etranslation-multilingual' );
 			} else {
 				$response = $machine_translator->test_request();
-				$code     = $response['response'];
+				$code     = wp_remote_retrieve_response_code( $response );
 				if ( 200 !== $code ) {
 					$is_error           = true;
 					$translate_response = etm_etranslation_response_codes( $code );

@@ -484,8 +484,10 @@ class ETM_Settings {
 			$all_language_codes = $this->etm_languages->get_all_language_codes();
 			$iso_codes          = $this->etm_languages->get_iso_codes( $all_language_codes, false );
 			$domains            = array();
+			$selected_domains   = $this->settings['translation-languages-domain-parameter'] ?? null;
+
 			$machine_translator = $etm->get_component( 'machine_translator' );
-			if ( $machine_translator->is_available() && $machine_translator instanceof ETM_eTranslation_Machine_Translator && $machine_translator->credentials_set() ) {
+			if ( $machine_translator->is_available() && $machine_translator->credentials_set() ) {
 				$domains = $machine_translator->get_all_domains();
 			}
 
@@ -497,6 +499,7 @@ class ETM_Settings {
 					'error_message_duplicate_slugs' => __( 'Error! Duplicate URL slug values.', 'etranslation-multilingual' ),
 					'message_please_login_first'    => __( 'Please enable automatic translation and enter valid eTranslation credentials first!', 'etranslation-multilingual' ),
 					'domains'                       => $domains,
+					'selected_domains'              => $selected_domains,
 				)
 			);
 
@@ -642,8 +645,7 @@ class ETM_Settings {
 		$machine_translator = $etm->get_component( 'machine_translator' );
 
 		return count( $this->settings['translation-languages'] ) > 1 ||
-			( $machine_translator->is_available() && $machine_translator instanceof ETM_eTranslation_Machine_Translator
-			&& $machine_translator->credentials_set() && ! $machine_translator->check_api_key_validity()['error'] );
+			( $machine_translator->is_available() && $machine_translator->credentials_set() && ! $machine_translator->check_api_key_validity()['error'] );
 	}
 
 	public function login_redirect() {

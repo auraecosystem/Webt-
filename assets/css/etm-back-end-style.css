@@ -251,19 +251,16 @@ a.etm-recommended-learn-more{
     width: 200px;
 }
 
-#tab_title__wrap {
+#tab_title {
     padding-left: 12px;
     display: flex;
     align-items: center;
 }
 
-#tab_title__wrap h1 {
-    padding-left: 12px;
-}
-
 #tab_title__logo {
     width: 60px;
     content:url('../images/icon_128.png');
+    margin-right: 12px;
 }
 
 @media only screen and (min-width: 1024px) {

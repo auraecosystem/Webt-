@@ -74,9 +74,9 @@ class eTranslation_Service {
 		$this->password = $password;
 	}
 
-	public function send_translate_document_request( $sourceLanguage, $targetLanguage, $document, $domain = 'GEN', $id = '' ) {
+	public function send_translate_document_request( $sourceLanguage, $targetLanguage, $content, $domain = 'GEN', $id = '' ) {
 		$translationRequest = array(
-			'documentToTranslateBase64' => $document,
+			'documentToTranslateBase64' => $this->string_to_base64_data( $content ),
 			'sourceLanguage'            => strtoupper( $sourceLanguage ),
 			'targetLanguages'           => array(
 				strtoupper( $targetLanguage ),
@@ -120,8 +120,12 @@ class eTranslation_Service {
 		);
 	}
 
+	public function send_domain_request() {
+		return $this->send_etranslation_request( self::$api_url . 'get-domains', 'GET' );
+	}
+
 	public function get_available_domain_language_pairs() {
-		$response    = $this->send_etranslation_request( self::$api_url . 'get-domains', 'GET' );
+		$response    = $this->send_domain_request();
 		$http_status = wp_remote_retrieve_response_code( $response );
 		$body        = wp_remote_retrieve_body( $response );
 
@@ -132,6 +136,15 @@ class eTranslation_Service {
 		return array(
 			'response' => $http_status,
 			'body'     => json_decode( $body ),
+		);
+	}
+
+	private function string_to_base64_data( $string ) {
+		$base64_string = base64_encode( $string );
+		return array(
+			'content'  => $base64_string,
+			'format'   => 'xml',
+			'filename' => 'translateMe',
 		);
 	}
 

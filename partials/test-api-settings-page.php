@@ -8,10 +8,10 @@ $api_key            = $machine_translator->get_api_key();
 
 <div id="etm-addons-page" class="wrap">
 
-    <div id="tab_title__wrap">
+    <h1 id="tab_title">
         <img id="tab_title__logo" />
-        <h1> <?php esc_html_e( 'eTranslation Multilingual Settings', 'etranslation-multilingual' );?></h1>
-    </div>
+        <?php esc_html_e( 'eTranslation Multilingual Settings', 'etranslation-multilingual' );?>
+    </h1>
     <?php do_action ( 'etm_settings_navigation_tabs' ); ?>
 
     <div class="grid feat-header">

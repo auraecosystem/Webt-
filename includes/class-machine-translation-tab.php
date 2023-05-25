@@ -108,6 +108,8 @@ class ETM_Machine_Translation_Tab {
         include_once ETM_PLUGIN_DIR . 'includes/etranslation/class-etranslation-query.php';
         include_once ETM_PLUGIN_DIR . 'includes/etranslation/class-etranslation-machine-translator.php';
         include_once ETM_PLUGIN_DIR . 'includes/etranslation/functions.php';
+
+        include_once ETM_PLUGIN_DIR . 'includes/other-mt-provider/class-other-machine-translator.php';
         include_once ETM_PLUGIN_DIR . 'includes/other-mt-provider/functions.php';
     }
 
@@ -119,7 +121,8 @@ class ETM_Machine_Translation_Tab {
             $value = $default;
         else {
             $existing_engines = apply_filters('etm_automatic_translation_engines_classes', array(
-                'etranslation' => 'ETM_eTranslation_Machine_Translator'
+                'etranslation' => 'ETM_eTranslation_Machine_Translator',
+                'othermt' => 'ETM_Other_Machine_Translator',
             ));
 
             $value = $existing_engines[$this->settings['etm_machine_translation_settings']['translation-engine']];

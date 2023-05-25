@@ -1,8 +1,8 @@
 <div id="etm-about" class="wrap">
-    <div id="tab_title__wrap">
-        <img id="tab_title__logo" />
-	    <h1> <?php esc_html_e( 'eTranslation Multilingual About', 'etranslation-multilingual' ); ?></h1>
-    </div>	
+	<h1 id="tab_title">
+		<img id="tab_title__logo" />
+		<?php esc_html_e( 'eTranslation Multilingual About', 'etranslation-multilingual' ); ?>
+	</h1>
 	<?php do_action( 'etm_settings_navigation_tabs' ); ?>
 
 	<div class="grid feat-header">
