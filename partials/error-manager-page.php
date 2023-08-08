@@ -1,6 +1,6 @@
 <div id="etm-errors-page" class="wrap">
 
-	<h1> <?php esc_html_e( 'eTranslation Multilingual Errors', 'etranslation-multilingual' ); ?></h1>
+	<h1> <?php esc_html_e( 'WEB-T – eTranslation Multilingual Errors', 'etranslation-multilingual' ); ?></h1>
 	<?php
 	$page_output = apply_filters( 'etm_error_manager_page_output', '' );
 	if ( $page_output === '' ) {

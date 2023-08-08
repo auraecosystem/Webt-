@@ -118,7 +118,7 @@ jQuery( function() {
                     for (var j = 0; j < domainKeys.length; j++) {
                         var key = domainKeys[j];
                         var langcode = langcodes[i];
-                        jQuery(domainFields[i]).append(`<option value='${key}'>${supportedDomains[key]}</option>`);
+                        jQuery(domainFields[i]).append(`<option aria-label='${supportedDomains[key]}' value='${key}'>${supportedDomains[key]}</option>`);
                         if (selected_domains && selected_domains[langcode] && selected_domains[langcode] == key) {
                             selected_index = j;
                         }
@@ -130,7 +130,7 @@ jQuery( function() {
                     } else if (domainKeys.includes(defaultDomain)) {
                         jQuery(domainFields[i]).val(defaultDomain);
                     } else if (domainKeys.length == 0) {
-                        jQuery(domainFields[i]).append('<option value="-" selected>-</option>');
+                        jQuery(domainFields[i]).append('<option aria-label="Unspecified" value="-" selected>-</option>');
                         domainFields[i].disabled = true;
                     }
                     if (selected_index != null) {
@@ -147,7 +147,7 @@ jQuery( function() {
                 domains.languageDirections.forEach(direction => {
                     if (direction.srcLang == source && direction.trgLang == target) {
                         var key = direction.domain;
-                        var name = `${direction.domain} (${direction.vendor})`;
+                        var name = `${direction.domain}`;
                         result[key] = name;
                     }
                 });
@@ -342,8 +342,83 @@ jQuery( function() {
         new ETM_Advanced_Settings_List( etmListOptions[i] );
     }
 
+    jQuery('#delete_translations').on('click', function() {
+        if ( confirm( etm_url_slugs_info['deletion_confirmation_msg'] ) ) {
+            jQuery.ajax({
+                type: "POST",
+                dataType: "json",
+                url: etm_url_slugs_info['ajax_url'],
+                data: {
+                    action : 'etm_delete_translations',
+                },
+                success: function(msg){
+                    alert( msg.data );
+                },
+                error: function (errorThrown) {
+                    console.log("Error on translation deletion: ", errorThrown);
+                }
+            });
+        }
+    });
+
+    jQuery('#pretranslate').on('click', function() {
+        var completed = 0;
+        var urls = etm_url_slugs_info['pretranslation_urls'];
+        update_pretranslation_progress( 0 );
+        urls.forEach( u => {
+            fetch(u)
+                .then((response) => {
+                    if ( response && response.status === 200 ) {
+                        completed++;
+                        var percents = 100 * completed / urls.length;
+                        update_pretranslation_progress( percents );
+                    } else {
+                        console.log(`Invalid response status after calling URL on pre-translation: ${response.status}`, u);
+                    }
+                })
+                .catch(error => console.log(`Error loading URL on pre-translation: ${u}`, error));
+        });
+    });
+
+    /**
+     * Updates pre-tranlsation progress label state.
+     * 
+     * @param {float} progress_percents - Completion percents
+     */
+    function update_pretranslation_progress(progress_percents) {
+        var button = jQuery('#pretranslate');
+        var span_id = 'pretranslate-progress';
+        var span = jQuery(`#${span_id}`);
+        var span_html = `<span id='${span_id}'>${etm_url_slugs_info['pretranslation_msg']} (${progress_percents.toFixed(2)}%)</span>`;
+        if ( progress_percents < 100 ) {
+            if ( span.length ) {
+                span.replaceWith( span_html );
+            } else {
+                jQuery( span_html ).insertAfter( button.parent() );
+            }
+            button.hide();
+        } else {
+            span.replaceWith( span_html );
+            setTimeout(function() {
+                button.show();
+                jQuery(`#${span_id}`).hide();
+                alert( etm_url_slugs_info['pretranslation_completed_msg'] );
+            }, 10)
+            
+        }
+    }
 });
 
+/**
+ * ETM_Field_Toggler is a JavaScript function that creates a field toggler object.
+ * It allows showing or hiding a setting based on the value of a trigger field.
+ *
+ * Usage:
+ * var fieldToggler = ETM_Field_Toggler();
+ * fieldToggler.init(trigger_select_id, setting_id, value_for_show);
+ *
+ * @returns {object} - The field toggler object with 'init' method to initialize the toggler.
+ */
 function ETM_Field_Toggler (){
     var _$setting_toggled, _$trigger_field, _trigger_field_value_for_show, _trigger_field_value
 

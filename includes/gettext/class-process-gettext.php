@@ -6,12 +6,34 @@
  * Handles 'gettext' hook, replaces default with translation
  */
 class ETM_Process_Gettext {
+    /**
+     * @var array Settings.
+     */
     protected $settings;
-    /** @var ETM_Query */
+
+    /**
+     * @var ETM_Query Handles custom queries for translations.
+     */
     protected $etm_query;
+
+    /**
+     * @var ETM_Machine_Translator Handles machine translation operations.
+     */
     protected $machine_translator;
+
+    /**
+     * @var ETM_Languages Holds the eTranslation Multilingual languages.
+     */
     protected $etm_languages;
+
+    /**
+     * @var ETM_Gettext_Manager Handles 'gettext' hook for replacing default translations.
+     */
     protected $gettext_manager;
+
+    /**
+     * @var ETM_Plural_Forms Handles the plural forms.
+     */
     protected $plural_forms;
 
     /**
@@ -402,6 +424,13 @@ class ETM_Process_Gettext {
         return $translation;
     }
 
+    /**
+     * Checks if a string is compatible with sprintf function by testing with a large number of arguments.
+     *
+     * @param string $string The string to check for compatibility.
+     *
+     * @return bool True if the string is compatible, false otherwise.
+     */
     public function is_sprintf_compatible($string){
 
         if (! apply_filters('etm_check_sprintf_compatibility', true ) ){

@@ -1,9 +1,22 @@
 <?php
 
+/**
+ * Advanced tab class
+ */
 class ETM_Advanced_Tab {
 
+	/**
+	 * Settings
+	 *
+	 * @var ETM_Settings
+	 */
 	private $settings;
 
+	/**
+	 * Initialize advanced tab clas;
+	 *
+	 * @param ETM_Settings $settings Plugin settings.
+	 */
 	public function __construct( $settings ) {
 		$this->settings = $settings;
 	}
@@ -30,7 +43,7 @@ class ETM_Advanced_Tab {
 	public function add_submenu_page_advanced() {
 		add_submenu_page(
 			'ETMHidden',
-			'eTranslation Multilingual Advanced Settings',
+			'WEB-T – eTranslation Multilingual Advanced Settings',
 			'ETMHidden',
 			apply_filters( 'etm_settings_capability', 'manage_options' ),
 			'etm_advanced_page',
@@ -241,6 +254,10 @@ class ETM_Advanced_Tab {
 		include_once ETM_PLUGIN_DIR . 'includes/advanced-settings/etranslation-wait-timeout.php';
 		include_once ETM_PLUGIN_DIR . 'includes/advanced-settings/html-lang-remove-locale.php';
 		include_once ETM_PLUGIN_DIR . 'includes/advanced-settings/disable-gettext-strings.php';
+		include_once ETM_PLUGIN_DIR . 'includes/advanced-settings/seo-meta-tags-string.php';
+		include_once ETM_PLUGIN_DIR . 'includes/advanced-settings/seo-meta-tags-img.php';
+		include_once ETM_PLUGIN_DIR . 'includes/advanced-settings/delete-translations.php';
+		include_once ETM_PLUGIN_DIR . 'includes/advanced-settings/pretranslate.php';
 	}
 
 	/*
@@ -283,6 +300,9 @@ class ETM_Advanced_Tab {
 				case 'number':
 					escape_and_echo_html( $this->input_setting( $setting, 'number' ) );
 					break;
+				case 'button':
+					escape_and_echo_html( $this->input_setting( $setting, 'button' ) );
+					break;
 				case 'input_array':
 					escape_and_echo_html( $this->input_array_setting( $setting ) );
 					break;
@@ -318,10 +338,11 @@ class ETM_Advanced_Tab {
 	public function checkbox_setting( $setting ) {
 		$adv_option = $this->settings['etm_advanced_settings'];
 		$checked    = ( isset( $adv_option[ $setting['name'] ] ) && $adv_option[ $setting['name'] ] === 'yes' ) ? 'checked' : '';
+		$label_id   = $setting['name'] . '-label';
 		$html       = "
              <tr>
-                <th scope='row'>" . esc_html( $setting['label'] ) . "</th>
-                <td>
+                <th scope='row' id='" . esc_attr( $label_id ) . "'>" . esc_html( $setting['label'] ) . "</th>
+                <td aria-labelledby='" . esc_attr( $label_id ) . "'>
 	                <label>
 	                    <input type='checkbox' id='" . esc_attr( $setting['name'] ) . "' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . "]' value='yes' " . $checked . '>
 	                    ' . __( 'Yes', 'etranslation-multilingual' ) . "
@@ -343,10 +364,11 @@ class ETM_Advanced_Tab {
 	 */
 	public function radio_setting( $setting ) {
 		$adv_option = $this->settings['etm_advanced_settings'];
+		$label_id   = $setting['name'] . '-label';
 		$html       = "
              <tr>
-                <th scope='row'>" . esc_html( $setting['label'] ) . "</th>
-                <td class='etm-adst-radio'>";
+                <th scope='row' id='" . esc_attr( $label_id ) . "'>" . esc_html( $setting['label'] ) . "</th>
+                <td class='etm-adst-radio' aria-labelledby='" . esc_attr( $label_id ) . "'>";
 
 		foreach ( $setting['options'] as $key => $option ) {
 
@@ -366,7 +388,7 @@ class ETM_Advanced_Tab {
 			$setting_name = $setting['name'];
 			$label        = $setting['labels'][ $key ];
 			$html        .= "<label>
-	                    <input type='radio' id='" . esc_attr( $setting_name ) . "' name='etm_advanced_settings[" . esc_attr( $setting_name ) . "]' value='" . esc_attr( $option ) . "' $checked >
+	                    <input type='radio' id='" . esc_attr( $setting_name . "-$key" ) . "' name='etm_advanced_settings[" . esc_attr( $setting_name ) . "]' value='" . esc_attr( $option ) . "' $checked >
 	                    " . esc_html( $label ) . '
 			          </label>';
 		}
@@ -390,11 +412,17 @@ class ETM_Advanced_Tab {
 	public function input_setting( $setting, $type = 'text' ) {
 		$adv_option = $this->settings['etm_advanced_settings'];
 		$default    = ( isset( $setting['default'] ) ) ? $setting['default'] : '';
-		$value      = ( isset( $adv_option[ $setting['name'] ] ) ) ? $adv_option[ $setting['name'] ] : $default;
-		$html       = "
+		$value      = null;
+		$label_id   = $setting['name'] . '-label';
+		if ( 'button' === $type ) {
+			$value = $setting['label'];
+		} else {
+			$value = ( isset( $adv_option[ $setting['name'] ] ) ) ? $adv_option[ $setting['name'] ] : $default;
+		}
+		$html = "
              <tr>
-                <th scope='row'>" . esc_html( $setting['label'] ) . "</th>
-                <td>
+                <th scope='row' id='" . esc_attr( $label_id ) . "'>" . esc_html( $setting['label'] ) . "</th>
+                <td aria-labelledby='" . esc_attr( $label_id ) . "'>
 	                <label>
 	                    <input type='" . esc_attr( $type ) . "' id='" . esc_attr( $setting['name'] ) . "' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . "]' value='" . esc_attr( $value ) . "'>
 			        </label>
@@ -417,11 +445,12 @@ class ETM_Advanced_Tab {
 	public function input_array_setting( $setting, $type = 'text' ) {
 		$adv_option = $this->settings['etm_advanced_settings'];
 		$default    = ( isset( $setting['default'] ) ) ? $setting['default'] : '';
+		$label_id   = $setting['name'] . '-label';
 
 		$html = "
              <tr>
-                <th scope='row'>" . esc_html( $setting['label'] ) . "</th>
-                <td>
+                <th scope='row' id='" . esc_attr( $label_id ) . "'>" . esc_html( $setting['label'] ) . "</th>
+                <td aria-labelledby='" . esc_attr( $label_id ) . "'>
                 <table class='form-table advanced-setting-input-array'>";
 		foreach ( $setting['rows'] as $row_label => $row_name ) {
 			$value = ( isset( $adv_option[ $setting['name'] ][ $row_label ] ) ) ? $adv_option[ $setting['name'] ][ $row_label ] : $default;
@@ -448,9 +477,10 @@ class ETM_Advanced_Tab {
 	 * @return 'string'
 	 */
 	public function select_setting( $setting ) {
-		$option  = get_option( 'etm_advanced_settings', true );
-		$default = ( isset( $setting['default'] ) ) ? $setting['default'] : '';
-		$value   = ( isset( $option[ $setting['name'] ] ) ) ? $option[ $setting['name'] ] : $default;
+		$option   = get_option( 'etm_advanced_settings', true );
+		$default  = ( isset( $setting['default'] ) ) ? $setting['default'] : '';
+		$value    = ( isset( $option[ $setting['name'] ] ) ) ? $option[ $setting['name'] ] : $default;
+		$label_id = $setting['name'] . '-label';
 
 		$options = '';
 		foreach ( $setting['options'] as $lang => $label ) {
@@ -460,8 +490,8 @@ class ETM_Advanced_Tab {
 
 		$html = "
              <tr>
-                <th scope='row'>" . esc_html( $setting['label'] ) . "</th>
-                <td>
+                <th scope='row' id='" . esc_attr( $label_id ) . "'>" . esc_html( $setting['label'] ) . "</th>
+                <td aria-labelledby='" . esc_attr( $label_id ) . "'>
 	                <label>
 	                    <select class='advanced-setting-select' id='" . esc_attr( $setting['name'] ) . "' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . "]'>
 	                        " . $options . "
@@ -504,15 +534,16 @@ class ETM_Advanced_Tab {
 	 */
 	public function add_to_list_setting( $setting ) {
 		$adv_option = $this->settings['etm_advanced_settings'];
+		$label_id   = $setting['name'] . '-label';
 		$html       = "
              <tr>
-                <th scope='row'>" . esc_html( $setting['label'] ) . "</th>
-                <td>
+                <th scope='row' id='" . esc_attr( $label_id ) . "'>" . esc_html( $setting['label'] ) . "</th>
+                <td aria-labelledby='" . esc_attr( $label_id ) . "'>
 	                <table class='etm-adst-list-option'>
 						<thead>
 							";
 		foreach ( $setting['columns'] as $key => $value ) {
-			$html .= '<th><strong>' . esc_html( $value ) . '</strong></th>';
+			$html .= '<th id="' . esc_attr( $this->string_to_label_id( $value ) ) . '"><strong>' . esc_html( $value ) . '</strong></th>';
 		}
 		// "Remove" button
 		$html .= '<th></th>';
@@ -529,7 +560,8 @@ class ETM_Advanced_Tab {
 			foreach ( $adv_option[ $setting['name'] ][ $first_column ] as $index => $value ) {
 				$html .= "<tr class='etm-list-entry'>";
 				foreach ( $setting['columns'] as $column => $column_name ) {
-					$html .= "<td><textarea name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $column ) . "][]'>" . htmlspecialchars( $adv_option[ $setting['name'] ][ $column ][ $index ], ENT_QUOTES ) . '</textarea></td>';
+					$label = $this->string_to_label_id( $column_name );
+					$html .= "<td><textarea aria-labelledby='" . esc_attr( $label ) . "' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $column ) . "][]'>" . htmlspecialchars( $adv_option[ $setting['name'] ][ $column ][ $index ], ENT_QUOTES ) . '</textarea></td>';
 				}
 				$html .= "<td><span class='etm-adst-remove-element' data-confirm-message='" . esc_html__( 'Are you sure you want to remove this item?', 'etranslation-multilingual' ) . "'>" . esc_html__( 'Remove', 'etranslation-multilingual' ) . '</span></td>';
 				$html .= '</tr>';
@@ -539,7 +571,8 @@ class ETM_Advanced_Tab {
 		// add new entry to list
 		$html .= "<tr class='etm-add-list-entry etm-list-entry'>";
 		foreach ( $setting['columns'] as $column => $column_name ) {
-			$html .= "<td><textarea id='new_entry_" . esc_attr( $setting['name'] ) . '_' . esc_attr( $column ) . "' data-name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $column ) . "][]' data-setting-name='" . esc_attr( $setting['name'] ) . "' data-column-name='" . esc_attr( $column ) . "'></textarea></td>";
+			$label = $this->string_to_label_id( $column_name );
+			$html .= "<td><textarea aria-labelledby='" . esc_attr( $label ) . "' id='new_entry_" . esc_attr( $setting['name'] ) . '_' . esc_attr( $column ) . "' data-name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $column ) . "][]' data-setting-name='" . esc_attr( $setting['name'] ) . "' data-column-name='" . esc_attr( $column ) . "'></textarea></td>";
 
 		}
 		$html .= "<td><input type='button' class='button-secondary etm-adst-button-add-new-item' value='" . esc_html__( 'Add', 'etranslation-multilingual' ) . "'><span class='etm-adst-remove-element d-none' data-confirm-message='" . esc_html__( 'Are you sure you want to remove this item?', 'etranslation-multilingual' ) . "'>" . esc_html__( 'Remove', 'etranslation-multilingual' ) . '</span></td>';
@@ -561,10 +594,11 @@ class ETM_Advanced_Tab {
 	 * @return 'string'
 	 */
 	public function text_setting( $setting ) {
+		$label_id = $this->string_to_label_id( $setting['label'] );
 		$html = "
              <tr>
-                <th scope='row'>" . esc_html( $setting['label'] ) . "</th>
-                <td>
+                <th scope='row' id='" . esc_attr( $label_id ) . "'>" . esc_html( $setting['label'] ) . "</th>
+                <td aria-labelledby='" . esc_attr( $label_id ) . "'>
 	                <p class='description'>
                         " . wp_kses_post( $setting['description'] ) . '
                     </p>
@@ -575,10 +609,11 @@ class ETM_Advanced_Tab {
 
 	public function mixed_setting( $setting ) {
 		$adv_option = $this->settings['etm_advanced_settings'];
+		$label_id   = $this->string_to_label_id( $setting['label'] );
 		$html       = "
              <tr>
-                <th scope='row'>" . esc_html( $setting['label'] ) . "</th>
-                <td>
+                <th scope='row' id='" . esc_attr( $label_id ) . "'>" . esc_html( $setting['label'] ) . "</th>
+                <td aria-labelledby='" . esc_attr( $label_id ) . "'>
 	                <table class='etm-adst-list-option'>
 						<thead>
 							";
@@ -692,5 +727,24 @@ class ETM_Advanced_Tab {
 
 	}
 
+	/**
+	 * Deletes translations, hooked to ajax.
+	 *
+	 * @return void
+	 */
+	public function etm_delete_translations() {
+		if ( defined( 'DOING_AJAX' ) && DOING_AJAX ) {
+			if ( isset( $_POST['action'] ) && 'etm_delete_translations' === $_POST['action'] ) {
+				$etm       = ETM_eTranslation_Multilingual::get_etm_instance();
+				$etm_query = $etm->get_component( 'query' );
+				$etm_query->delete_all_translations();
+				wp_send_json_success( __( 'Translations deleted', 'etranslation-multilingual' ) );
+			}
+		}
+	}
+
+	private function string_to_label_id( $str ) {
+		return strtolower( preg_replace( '/\s+/', '-', $str ) ) . '-label';
+	}
 
 }

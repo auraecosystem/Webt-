@@ -2,7 +2,7 @@
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: eTranslation Multilingual 1.0.0\n"
+"Project-Id-Version: WEB-T – eTranslation Multilingual 2.0.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/etranslation-multilingual\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -17,7 +17,7 @@ msgstr ""
 #. Plugin Name of the plugin
 #: includes/class-wp-bakery-language-for-blocks.php:179
 #: languages/etranslation-multilingual.catalog.php:220
-msgid "eTranslation Multilingual"
+msgid "WEB-T – eTranslation Multilingual"
 msgstr ""
 
 #. Description of the plugin
@@ -43,7 +43,7 @@ msgid "Customize the date formatting per each translated language.<br/>Leave emp
 msgstr ""
 
 #: includes/advanced-settings/custom-language.php:19
-msgid "To edit an existing eTranslation Multilingual language, input the language code and fill in only the columns you want to overwrite (e.g. Language name, Flag).<br>You can also add new custom languages. They will be available under General settings, All Languages list, where the URL slug can be edited.<br>For custom flag, first upload the image in media library then paste the URL.<br>Changing or deleting a custom language will impact translations and site URL's.<br>The Language code and the Automatic Translation Code should contain only alphabetical values, numerical values, \"-\" and \"_\".<br>The Automatic Translation codes can be found on <a href = \"https://cloud.google.com/translate/docs/languages\" target = \"_blank\">Google ISO Codes</a>."
+msgid "To edit an existing WEB-T – eTranslation Multilingual language, input the language code and fill in only the columns you want to overwrite (e.g. Language name, Flag).<br>You can also add new custom languages. They will be available under General settings, All Languages list, where the URL slug can be edited.<br>For custom flag, first upload the image in media library then paste the URL.<br>Changing or deleting a custom language will impact translations and site URL's.<br>The Language code and the Automated Translation Code should contain only alphabetical values, numerical values, \"-\" and \"_\".<br>The Automated Translation codes can be found on <a href = \"https://cloud.google.com/translate/docs/languages\" target = \"_blank\">Google ISO Codes</a>."
 msgstr ""
 
 #: includes/advanced-settings/custom-language.php:24
@@ -63,7 +63,7 @@ msgstr ""
 
 #: includes/advanced-settings/custom-language.php:27
 #: languages/etranslation-multilingual.catalog.php:343
-msgid "Automatic translation code"
+msgid "Automated translation code"
 msgstr ""
 
 #: includes/advanced-settings/custom-language.php:28
@@ -99,7 +99,7 @@ msgstr ""
 
 #: includes/advanced-settings/disable-gettext-strings.php:9
 #: languages/etranslation-multilingual.catalog.php:350
-msgid "Gettext Strings are strings outputted by themes and plugins. <br> Translating these types of strings through eTranslation Multilingual can be unnecessary if they are already translated using the .po/.mo translation file system.<br>Enabling this option can improve the page load performance of your site in certain cases. The disadvantage is that you can no longer edit gettext translations using eTranslation Multilingual, nor benefit from automatic translation on these strings."
+msgid "Gettext Strings are strings outputted by themes and plugins. <br> Translating these types of strings through WEB-T – eTranslation Multilingual can be unnecessary if they are already translated using the .po/.mo translation file system.<br>Enabling this option can improve the page load performance of your site in certain cases. The disadvantage is that you can no longer edit gettext translations using WEB-T – eTranslation Multilingual, nor benefit from automated translation on these strings."
 msgstr ""
 
 #: includes/advanced-settings/disable-gettext-strings.php:47
@@ -114,7 +114,7 @@ msgstr ""
 
 #: includes/advanced-settings/disable-gettext-strings.php:49
 #: languages/etranslation-multilingual.catalog.php:353
-msgid "eTranslation Multilingual->Advanced Settings->Debug->Disable translation for gettext strings"
+msgid "WEB-T – eTranslation Multilingual->Advanced Settings->Debug->Disable translation for gettext strings"
 msgstr ""
 
 #: includes/advanced-settings/disable-gettext-strings.php:49
@@ -227,17 +227,17 @@ msgstr ""
 
 #: includes/advanced-settings/exclude-gettext-strings.php:13
 #: languages/etranslation-multilingual.catalog.php:374
-msgid "Exclude these strings from being translated as Gettext strings by eTranslation Multilingual. Leave the domain empty to take into account any Gettext string.<br/>Can still be translated through po/mo files."
+msgid "Exclude these strings from being translated as Gettext strings by WEB-T – eTranslation Multilingual. Leave the domain empty to take into account any Gettext string.<br/>Can still be translated through po/mo files."
 msgstr ""
 
 #: includes/advanced-settings/exclude-selectors-automatic-translation.php:13
 #: languages/etranslation-multilingual.catalog.php:375
-msgid "Exclude selectors only from automatic translation"
+msgid "Exclude selectors only from automated translation"
 msgstr ""
 
 #: includes/advanced-settings/exclude-selectors-automatic-translation.php:14
 #: languages/etranslation-multilingual.catalog.php:376
-msgid "Do not automatically translate strings that are found in html nodes matching these selectors.<br>Excludes all the children of HTML nodes matching these selectors from being automatically translated.<br>Manual translation of these strings is still possible."
+msgid "Do not automatedly translate strings that are found in html nodes matching these selectors.<br>Excludes all the children of HTML nodes matching these selectors from being automatedly translated.<br>Manual translation of these strings is still possible."
 msgstr ""
 
 #: includes/advanced-settings/exclude-selectors.php:11
@@ -247,7 +247,7 @@ msgstr ""
 
 #: includes/advanced-settings/exclude-selectors.php:12
 #: languages/etranslation-multilingual.catalog.php:378
-msgid "Do not translate strings that are found in html nodes matching these selectors.<br>Excludes all the children of HTML nodes matching these selectors from being translated.<br>These strings cannot be translated manually nor automatically."
+msgid "Do not translate strings that are found in html nodes matching these selectors.<br>Excludes all the children of HTML nodes matching these selectors from being translated.<br>These strings cannot be translated manually nor automatedly."
 msgstr ""
 
 #: includes/advanced-settings/exclude-words-from-auto-translate.php:9
@@ -257,12 +257,12 @@ msgstr ""
 
 #: includes/advanced-settings/exclude-words-from-auto-translate.php:11
 #: languages/etranslation-multilingual.catalog.php:380
-msgid "Exclude strings from automatic translation"
+msgid "Exclude strings from automated translation"
 msgstr ""
 
 #: includes/advanced-settings/exclude-words-from-auto-translate.php:12
 #: languages/etranslation-multilingual.catalog.php:381
-msgid "Do not automatically translate these strings (ex. names, technical words...)<br>Paragraphs containing these strings will still be translated except for the specified part."
+msgid "Do not automatedly translate these strings (ex. names, technical words...)<br>Paragraphs containing these strings will still be translated except for the specified part."
 msgstr ""
 
 #: includes/advanced-settings/fix-broken-html.php:8
@@ -363,7 +363,7 @@ msgstr ""
 #: includes/advanced-settings/remove-duplicates-from-db.php:7
 #: languages/etranslation-multilingual.catalog.php:319
 #: partials/etm-remove-duplicate-rows.php:7
-msgid "Optimize eTranslation Multilingual database tables"
+msgid "Optimize WEB-T – eTranslation Multilingual database tables"
 msgstr ""
 
 #: includes/advanced-settings/remove-duplicates-from-db.php:8
@@ -561,12 +561,12 @@ msgstr ""
 
 #: includes/class-error-manager.php:43
 #: languages/etranslation-multilingual.catalog.php:33
-msgid "<strong>eTranslation Multilingual</strong> encountered SQL errors. <a href=\"%s\" title=\"View eTranslation Multilingual SQL Errors\">Check out the errors</a>."
+msgid "<strong>WEB-T – eTranslation Multilingual</strong> encountered SQL errors. <a href=\"%s\" title=\"View WEB-T – eTranslation Multilingual SQL Errors\">Check out the errors</a>."
 msgstr ""
 
 #: includes/class-error-manager.php:61
 #: languages/etranslation-multilingual.catalog.php:34
-msgid "Automatic translation has been disabled."
+msgid "Automated translation has been disabled."
 msgstr ""
 
 #: includes/class-error-manager.php:154
@@ -592,7 +592,7 @@ msgstr ""
 
 #: includes/class-error-manager.php:198
 #: languages/etranslation-multilingual.catalog.php:39
-msgid "If eTranslation Multilingual detects something wrong when executing queries on your database, it may disable the Automatic Translation feature. Automatic Translation needs to be manually turned on, after you solve the issues."
+msgid "If WEB-T – eTranslation Multilingual detects something wrong when executing queries on your database, it may disable the Automated Translation feature. Automated Translation needs to be manually turned on, after you solve the issues."
 msgstr ""
 
 #: includes/class-error-manager.php:199
@@ -612,7 +612,7 @@ msgstr ""
 
 #: includes/class-error-manager.php:204
 #: languages/etranslation-multilingual.catalog.php:43
-msgid "Go to Settings -> eTranslation Multilingual -> General tab and Save Settings. This will regenerate the tables using your current SQL settings. Check if no more errors occur while browsing your website in a translated language. Look at the timestamps of the errors to make sure you are not seeing the old errors. Only the most recent 5 errors are displayed."
+msgid "Go to Settings -> WEB-T – eTranslation Multilingual -> General tab and Save Settings. This will regenerate the tables using your current SQL settings. Check if no more errors occur while browsing your website in a translated language. Look at the timestamps of the errors to make sure you are not seeing the old errors. Only the most recent 5 errors are displayed."
 msgstr ""
 
 #: includes/class-error-manager.php:206
@@ -642,7 +642,7 @@ msgstr ""
 
 #: includes/class-error-manager.php:212
 #: languages/etranslation-multilingual.catalog.php:49
-msgid "Go to Settings -> eTranslation Multilingual -> General tab and Save Settings. This will regenerate the tables using your current SQL server."
+msgid "Go to Settings -> WEB-T – eTranslation Multilingual -> General tab and Save Settings. This will regenerate the tables using your current SQL server."
 msgstr ""
 
 #: includes/class-error-manager.php:213
@@ -667,7 +667,7 @@ msgstr ""
 
 #: includes/class-machine-translation-tab.php:20
 #: languages/etranslation-multilingual.catalog.php:55
-msgid "Automatic Translation"
+msgid "Automated Translation"
 msgstr ""
 
 #: includes/class-machine-translation-tab.php:154
@@ -677,7 +677,7 @@ msgstr ""
 
 #: includes/class-machine-translation-tab.php:166
 #: languages/etranslation-multilingual.catalog.php:57
-msgid "The selected automatic translation engine does not provide support for these languages.<br>You can still manually translate pages in these languages using the Translation Editor."
+msgid "The selected automated translation engine does not provide support for these languages.<br>You can still manually translate pages in these languages using the Translation Editor."
 msgstr ""
 
 #: includes/class-machine-translation-tab.php:181
@@ -696,17 +696,17 @@ msgid "Please enter your eTranslation credentials."
 msgstr ""
 
 #: includes/class-plugin-notices.php:351
-msgid "The daily quota for machine translation characters exceeded. Please check the <strong>eTranslation Multilingual -> <a href=\"%s\">Automatic Translation</a></strong> page for more information."
+msgid "The daily quota for machine translation characters exceeded. Please check the <strong>WEB-T – eTranslation Multilingual -> <a href=\"%s\">Automated Translation</a></strong> page for more information."
 msgstr ""
 
 #: includes/class-plugin-notices.php:376
 #: languages/etranslation-multilingual.catalog.php:63
-msgid "One or more languages are unsupported by the automatic translation provider. Please check the <strong>eTranslation Multilingual -> <a href=\"%s\">Automatic Translation</a></strong> page for more information."
+msgid "One or more languages are unsupported by the automated translation provider. Please check the <strong>WEB-T – eTranslation Multilingual -> <a href=\"%s\">Automated Translation</a></strong> page for more information."
 msgstr ""
 
 #: includes/class-preferred-user-language.php:53
 #: languages/etranslation-multilingual.catalog.php:66
-msgid "eTranslation Multilingual Preferred User Language"
+msgid "WEB-T – eTranslation Multilingual Preferred User Language"
 msgstr ""
 
 #: includes/class-preferred-user-language.php:57
@@ -716,7 +716,7 @@ msgstr ""
 
 #: includes/class-preferred-user-language.php:69
 #: languages/etranslation-multilingual.catalog.php:68
-msgid "The language is automatically set based by the last visited language by the user."
+msgid "The language is automatedly set based by the last visited language by the user."
 msgstr ""
 
 #: includes/class-preferred-user-language.php:85
@@ -801,7 +801,7 @@ msgstr ""
 
 #: includes/class-settings.php:390
 #: languages/etranslation-multilingual.catalog.php:86
-msgid "Language codes can contain only A-Z a-z 0-9 - _ characters. Check your language codes in eTranslation Multilingual General Settings."
+msgid "Language codes can contain only A-Z a-z 0-9 - _ characters. Check your language codes in WEB-T – eTranslation Multilingual General Settings."
 msgstr ""
 
 #: includes/class-settings.php:445
@@ -811,7 +811,7 @@ msgstr ""
 
 #: includes/class-settings.php:446
 #: languages/etranslation-multilingual.catalog.php:532
-msgid "Please enable automatic translation and enter valid eTranslation credentials first!"
+msgid "Please enable automated translation and enter valid eTranslation credentials first!"
 msgstr ""
 
 #: includes/class-settings.php:484
@@ -1074,12 +1074,12 @@ msgstr ""
 
 #: includes/class-translation-manager.php:155
 #: languages/etranslation-multilingual.catalog.php:136
-msgid "You can add a new language from <a href=\"%s\">Settings->eTranslation Multilingual</a>"
+msgid "You can add a new language from <a href=\"%s\">Settings->WEB-T – eTranslation Multilingual</a>"
 msgstr ""
 
 #: includes/class-translation-manager.php:156
 #: languages/etranslation-multilingual.catalog.php:137
-msgid "However, you can still use eTranslation Multilingual to <strong style=\"background: #f5fb9d;\">modify gettext strings</strong> available in your page."
+msgid "However, you can still use WEB-T – eTranslation Multilingual to <strong style=\"background: #f5fb9d;\">modify gettext strings</strong> available in your page."
 msgstr ""
 
 #: includes/class-translation-manager.php:157
@@ -1204,7 +1204,7 @@ msgstr ""
 #: includes/class-translation-manager.php:719
 #: includes/class-upgrade.php:314
 #: languages/etranslation-multilingual.catalog.php:170
-msgid "eTranslation Multilingual data update"
+msgid "WEB-T – eTranslation Multilingual data update"
 msgstr ""
 
 #: includes/class-translation-manager.php:719
@@ -1392,7 +1392,7 @@ msgstr ""
 #: includes/class-upgrade.php:383
 #: includes/class-upgrade.php:496
 #: languages/etranslation-multilingual.catalog.php:217
-msgid "Back to eTranslation Multilingual Settings"
+msgid "Back to WEB-T – eTranslation Multilingual Settings"
 msgstr ""
 
 #: includes/class-upgrade.php:387
@@ -1429,7 +1429,7 @@ msgstr ""
 
 #: includes/compatibility-functions.php:28
 #: languages/etranslation-multilingual.catalog.php:221
-msgid "<strong>eTranslation Multilingual</strong> requires <strong><a href=\"http://php.net/manual/en/book.mbstring.php\">Multibyte String PHP library</a></strong>. Please contact your server administrator to install it on your server."
+msgid "<strong>WEB-T – eTranslation Multilingual</strong> requires <strong><a href=\"http://php.net/manual/en/book.mbstring.php\">Multibyte String PHP library</a></strong>. Please contact your server administrator to install it on your server."
 msgstr ""
 
 #: includes/compatibility-functions.php:1547
@@ -1449,7 +1449,7 @@ msgstr ""
 
 #: includes/custom-language.php:173
 #: languages/etranslation-multilingual.catalog.php:225
-msgid "The Automatic Translation Code of the added custom language is invalid."
+msgid "The Automated Translation Code of the added custom language is invalid."
 msgstr ""
 
 #: includes/custom-language.php:185
@@ -1488,7 +1488,7 @@ msgstr ""
 
 #: includes/string-translation/class-string-translation.php:171
 #: languages/etranslation-multilingual.catalog.php:417
-msgid "Automatically translated"
+msgid "Automatedly translated"
 msgstr ""
 
 #: includes/string-translation/class-string-translation.php:172
@@ -1638,7 +1638,7 @@ msgstr ""
 
 #: includes/string-translation/class-string-translation.php:245
 #: languages/etranslation-multilingual.catalog.php:447
-msgid "Warning: This action cannot be undone. Deleting a string will remove its current translation. The original string will appear again in this interface after eTranslation Multilingual detects it. This action is NOT equivalent to excluding the string from being translated again."
+msgid "Warning: This action cannot be undone. Deleting a string will remove its current translation. The original string will appear again in this interface after WEB-T – eTranslation Multilingual detects it. This action is NOT equivalent to excluding the string from being translated again."
 msgstr ""
 
 #: includes/string-translation/class-string-translation.php:248
@@ -1795,11 +1795,11 @@ msgstr ""
 
 #: index.php:122
 #: languages/etranslation-multilingual.catalog.php:5
-msgid "<strong>eTranslation Multilingual</strong> requires at least PHP version 5.6.20+ to run. It is the <a href=\"%s\">minimum requirement of the latest WordPress version</a>. Please contact your server administrator to update your PHP version."
+msgid "<strong>WEB-T – eTranslation Multilingual</strong> requires at least PHP version 5.6.20+ to run. It is the <a href=\"%s\">minimum requirement of the latest WordPress version</a>. Please contact your server administrator to update your PHP version."
 msgstr ""
 
 #: index.php:126
-msgid "<strong>eTranslation Multilingual</strong> may not work correctly with TranslatePress enabled."
+msgid "<strong>WEB-T – eTranslation Multilingual</strong> may not work correctly with TranslatePress enabled."
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:2
@@ -1827,7 +1827,7 @@ msgid "An error occurred, please try again."
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:37
-msgid "These are the most recent 5 errors logged by eTranslation Multilingual:"
+msgid "These are the most recent 5 errors logged by WEB-T – eTranslation Multilingual:"
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:54
@@ -1936,7 +1936,7 @@ msgstr ""
 #: partials/etm-remove-duplicate-rows.php:3
 #: partials/main-settings-page.php:6
 #: partials/test-api-settings-page.php:11
-msgid "eTranslation Multilingual Settings"
+msgid "WEB-T – eTranslation Multilingual Settings"
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:228
@@ -2005,7 +2005,7 @@ msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:244
 #: partials/advanced-settings-page.php:6
-msgid "eTranslation Multilingual Advanced Settings"
+msgid "WEB-T – eTranslation Multilingual Advanced Settings"
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:245
@@ -2017,7 +2017,7 @@ msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:246
 #: partials/error-manager-page.php:3
-msgid "eTranslation Multilingual Errors"
+msgid "WEB-T – eTranslation Multilingual Errors"
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:247
@@ -2027,12 +2027,12 @@ msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:248
 #: partials/machine-translation-settings-page.php:5
-msgid "eTranslation Multilingual Automatic Translation"
+msgid "WEB-T – eTranslation Multilingual Automated Translation"
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:249
 #: partials/machine-translation-settings-page.php:10
-msgid "Enable Automatic Translation"
+msgid "Enable Automated Translation"
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:250
@@ -2046,7 +2046,7 @@ msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:251
 #: partials/machine-translation-settings-page.php:18
-msgid "Enable or disable the automatic translation of the site. To minimize translation costs, each untranslated string is automatically translated only once, then stored in the database."
+msgid "Enable or disable the automated translation of the site. To minimize translation costs, each untranslated string is automatedly translated only once, then stored in the database."
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:252
@@ -2056,7 +2056,7 @@ msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:253
 #: partials/machine-translation-settings-page.php:36
-msgid "Choose which engine you want to use in order to automatically translate your website."
+msgid "Choose which engine you want to use in order to automatedly translate your website."
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:254
@@ -2076,15 +2076,15 @@ msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:257
 #: partials/machine-translation-settings-page.php:65
-msgid "Block crawlers from triggering automatic translations on your website."
+msgid "Block crawlers from triggering automated translations on your website."
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:258
-msgid "Automatically Translate Slugs"
+msgid "Automatedly Translate Slugs"
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:259
-msgid "Generate automatic translations of slugs for posts, pages and Custom Post Types.<br/>The slugs will be automatically translated starting with the second refresh of each page."
+msgid "Generate automated translations of slugs for posts, pages and Custom Post Types.<br/>The slugs will be automatedly translated starting with the second refresh of each page."
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:260
@@ -2092,7 +2092,7 @@ msgid "Limit machine translation / characters per day"
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:261
-msgid "Add a limit to the number of automatically translated characters so you can better budget your project."
+msgid "Add a limit to the number of automatedly translated characters so you can better budget your project."
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:262
@@ -2368,7 +2368,7 @@ msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:324
 #: partials/etm-remove-duplicate-rows.php:24
-msgid "Removes CDATA from etm_original_strings and etm_dictionary_* tables.<br>This type of content should not be detected by eTranslation Multilingual. It might have been introduced in the database in older versions of the plugin."
+msgid "Removes CDATA from etm_original_strings and etm_dictionary_* tables.<br>This type of content should not be detected by WEB-T – eTranslation Multilingual. It might have been introduced in the database in older versions of the plugin."
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:325
@@ -2418,12 +2418,12 @@ msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:334
 #: partials/etm-update-database.php:3
-msgid "eTranslation Multilingual Database Updater"
+msgid "WEB-T – eTranslation Multilingual Database Updater"
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:335
 #: partials/etm-update-database.php:7
-msgid "Updating eTranslation Multilingual tables"
+msgid "Updating WEB-T – eTranslation Multilingual tables"
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:336
@@ -2431,7 +2431,7 @@ msgid "Limit this menu item to the following languages"
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:339
-msgid "To edit an existing eTranslation Multilingual language, input the language code and fill in only the columns you want to overwrite (e.g. Language name, Flag).<br>You can also add new custom languages. They will be available under General settings, All Languages list, where the URL slug can be edited.<br>For custom flag, first upload the image in media library then paste the URL.<br>Changing or deleting a custom language will impact translations and site URL's.<br>The Language code and the Automatic Translation Code should contain only alphabetical values, numerical values, \"-\" and \"_\".<br>The Automatic Translation codes can be found on <a href = \"https://cloud.google.com/translate/docs/languages\" target = \"_blank\">Google ISO Codes</a> and <a href = \"https://www.deepl.com/docs-api/translating-text/\" target = \"_blank\">DeepL Target Codes</a>."
+msgid "To edit an existing WEB-T – eTranslation Multilingual language, input the language code and fill in only the columns you want to overwrite (e.g. Language name, Flag).<br>You can also add new custom languages. They will be available under General settings, All Languages list, where the URL slug can be edited.<br>For custom flag, first upload the image in media library then paste the URL.<br>Changing or deleting a custom language will impact translations and site URL's.<br>The Language code and the Automated Translation Code should contain only alphabetical values, numerical values, \"-\" and \"_\".<br>The Automated Translation codes can be found on <a href = \"https://cloud.google.com/translate/docs/languages\" target = \"_blank\">Google ISO Codes</a> and <a href = \"https://www.deepl.com/docs-api/translating-text/\" target = \"_blank\">DeepL Target Codes</a>."
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:355
@@ -2587,7 +2587,7 @@ msgid "Translator"
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:509
-msgid " eTranslation Multilingual Settings"
+msgid " WEB-T – eTranslation Multilingual Settings"
 msgstr ""
 
 #: languages/etranslation-multilingual.catalog.php:510

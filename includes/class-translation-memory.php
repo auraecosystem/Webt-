@@ -1,11 +1,30 @@
 <?php
 
+/**
+ * Class ETM_Translation_Memory
+ *
+ * This class handles the translation memory.
+ */
 class ETM_Translation_Memory {
+
+	/**
+	 * @var wpdb WordPress database object.
+	 */
 	protected $db;
+
+	/**
+	 * @var array Plugin settings.
+	 */
 	protected $settings;
-	/* @var ETM_Query */
+
+	/**
+	 * @var ETM_Query Instance of ETM_Query.
+	 */
 	protected $etm_query;
 
+	/**
+	 * Minimum number of characters required for fulltext search in the translation memory.
+	 */
 	const MIN_NUMBER_OF_CHARS_FOR_FULLTEXT = 20;
 
 	/**
@@ -65,7 +84,7 @@ class ETM_Translation_Memory {
 
 				// validate language code.
 				if ( ! etm_is_valid_language_code( $language_code ) ) {
-					emt_safe_json_send( array() );
+					etm_safe_json_send( array() );
 				}
 
 				$etm = ETM_eTranslation_Multilingual::get_etm_instance();
@@ -90,9 +109,9 @@ class ETM_Translation_Memory {
 				} else {
 					$dictionary = $this->get_similar_string_translation( $string, $number, $table_name );
 				}
-				emt_safe_json_send( $dictionary );
+				etm_safe_json_send( $dictionary );
 			}
 		}
-		emt_safe_json_send( array() );
+		etm_safe_json_send( array() );
 	}
 }

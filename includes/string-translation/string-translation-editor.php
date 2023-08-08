@@ -4,7 +4,7 @@
     <?php
     do_action( 'etm_string_translation_editor_head' );
     ?>
-    <title>eTranslation Multilingual - <?php esc_html_e('String Translation Editor', 'etranslation-multilingual'); ?> </title>
+    <title>WEB-T – eTranslation Multilingual - <?php esc_html_e('String Translation Editor', 'etranslation-multilingual'); ?> </title>
 </head>
 <body class="etm-editor-body">
 

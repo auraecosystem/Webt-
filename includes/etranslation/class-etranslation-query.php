@@ -1,10 +1,29 @@
 <?php
 
+/**
+ * Class eTranslation_Query
+ * Handles eTranslation queries and database operations.
+ */
 class eTranslation_Query {
 
+	/**
+	 * The WordPress database object.
+	 *
+	 * @var wpdb
+	 */
 	private $db;
+
+	/**
+	 * The table name for eTranslation jobs.
+	 *
+	 * @var string
+	 */
 	private $jobs_table;
 
+	/**
+	 * Constructor.
+	 * Initializes the database object and table name.
+	 */
 	function __construct() {
 		global $wpdb;
 		$this->db         = $wpdb;
@@ -12,6 +31,12 @@ class eTranslation_Query {
 		$this->create_etranslation_database_table();
 	}
 
+	/**
+	 * Handle the translation document destination.
+	 *
+	 * @param WP_REST_Request $request The REST request object.
+	 * @return array The result of the operation.
+	 */
 	function translation_document_destination( WP_REST_Request $request ): array {
 		$id     = $request['id'];
 		$db_row = $this->get_incomplete_db_entry( $id );
@@ -20,7 +45,7 @@ class eTranslation_Query {
 			$translation = base64_decode( $request->get_body() );
 
 			if ( $db_row->status == 'TIMEOUT' ) {
-				// timeout has been reached, update translation manually & delete row from job table
+				// timeout has been reached, update translation manually & delete row from job table.
 				$this->update_translation_manually( $db_row, $translation );
 				$deletion = $this->db->delete(
 					$this->jobs_table,
@@ -30,10 +55,10 @@ class eTranslation_Query {
 				);
 				if ( ! $deletion ) {
 					$error = $this->db->last_error;
-					error_log( "Could not delete $this->jobs_table row after updating translation manually [ID=$db_row->id, error=$error]" );
+					error_log( "Could not delete $this->jobs_table row after updating translation manually [ID=$db_row->id, error=$error]. Please check if this table exists and contains entry with such ID." );
 				}
 			} else {
-				// translation completed in time
+				// translation completed in time.
 				$update_result = $this->db->update(
 					$this->jobs_table,
 					array(
@@ -47,7 +72,7 @@ class eTranslation_Query {
 
 				if ( ! $update_result ) {
 					$error = $this->db->last_error;
-					error_log( "Error updating eTranslation DB entry [ID=$id, error=$error]" );
+					error_log( "Error updating eTranslation DB entry [ID=$id, error=$error]. Please check if table '" . $this->jobs_table . "' exists and contains entry with such ID." );
 				}
 			}
 		} else {
@@ -57,6 +82,12 @@ class eTranslation_Query {
 		return array( $id, $request->get_body() );
 	}
 
+	/**
+	 * Handle the callback for translation errors.
+	 *
+	 * @param WP_REST_Request $request The REST request object.
+	 * @return array The result of the operation.
+	 */
 	function translation_error_callback( WP_REST_Request $request ): array {
 		$id       = $request['id'];
 		$db_entry = $this->get_incomplete_db_entry( $id );
@@ -77,10 +108,10 @@ class eTranslation_Query {
 
 			if ( ! $update_result ) {
 				$error = $this->db->last_error;
-				error_log( "Error updating eTranslation DB entry [ID=$id, error=$error]" );
+				error_log( "Error updating eTranslation DB entry [ID=$id, error=$error]. Please check if the table '" . $this->jobs_table . "' exists and contains an entry with such ID." );
 			}
 		} else {
-			error_log( "Translation error received has no entry in database [ID=$id]" );
+			error_log( "Translation error received has no entry in the database [ID=$id]" );
 		}
 
 		$error_message = $request->get_param( 'error-message' );
@@ -89,6 +120,12 @@ class eTranslation_Query {
 		return array( $id, $error_code );
 	}
 
+	/**
+	 * Search for a saved translation in the database.
+	 *
+	 * @param string $id The ID of the translation entry.
+	 * @return string|null The saved translation or null if not found.
+	 */
 	function search_saved_translation( $id ) {
 		$row = $this->db->get_row( "SELECT * FROM $this->jobs_table WHERE id = '$id' AND status != 'TRANSLATING'" );
 		if ( $row != null ) {
@@ -104,13 +141,19 @@ class eTranslation_Query {
 			);
 			if ( ! $deletion ) {
 				$error = $this->db->last_error;
-				error_log( "Could not delete row from $this->jobs_table [ID=$id, error=$error]" );
+				error_log( "Could not delete row from $this->jobs_table [ID=$id, error=$error]. Please check if this table exists and contains an entry with such ID." );
 			}
 			return $row->body;
 		}
 		return null;
 	}
 
+	/**
+	 * Update the translation status in the database.
+	 *
+	 * @param string $id The ID of the translation entry.
+	 * @param string $status The new status to be set.
+	 */
 	function update_translation_status( $id, $status ) {
 		$result = $this->db->update(
 			$this->jobs_table,
@@ -124,10 +167,19 @@ class eTranslation_Query {
 
 		if ( ! $result ) {
 			$error = $this->db->last_error;
-			error_log( "Error updating eTranslation DB entry status [ID=$id, error=$error]" );
+			error_log( "Error updating eTranslation DB entry status [ID=$id, error=$error]. Please check if the table '" . $this->jobs_table . "' exists and contains an entry with such ID." );
 		}
 	}
 
+	/**
+	 * Insert a new translation entry into the eTranslation jobs table.
+	 *
+	 * @param string $id The ID of the translation entry.
+	 * @param string $lang_from The source language code.
+	 * @param string $lang_to The target language code.
+	 * @param string $original The original content to be translated.
+	 * @return bool True on success, false on failure.
+	 */
 	function insert_translation_entry( $id, $lang_from, $lang_to, $original ) {
 		$result = $this->db->insert(
 			$this->jobs_table,
@@ -141,11 +193,14 @@ class eTranslation_Query {
 		);
 		if ( ! $result ) {
 			$error = $this->db->last_error;
-			error_log( "Error inserting translation entry in eTranslation DB [ID=$id, error=$error]" );
+			error_log( "Error inserting translation entry in eTranslation DB [ID=$id, error=$error]. Please check if the table '" . $this->jobs_table . "' exists or reinstall WEB-T – eTranslation Multilingual!" );
 		}
 		return $result;
 	}
 
+	/**
+	 * Create the eTranslation response database table if it does not exist.
+	 */
 	function create_etranslation_database_table() {
 		// Check to see if the table exists already, if not, then create it
 		if ( $this->db->get_var( "show tables like '$this->jobs_table'" ) != $this->jobs_table ) {
@@ -163,11 +218,18 @@ class eTranslation_Query {
 			$result = dbDelta( $sql );
 
 			if ( ! $result ) {
-				error_log( 'Error creating eTranslation jobs DB table' );
+				$error = $this->db->last_error;
+				error_log( 'Error creating eTranslation jobs DB table. Error: ' . $error );
 			}
 		}
 	}
 
+	/**
+	 * Update the translation manually in the database.
+	 *
+	 * @param object $details_row The details of the translation entry.
+	 * @param string $response_body The response body containing the translated content.
+	 */
 	private function update_translation_manually( $details_row, $response_body ) {
 		$etm                = ETM_eTranslation_Multilingual::get_etm_instance();
 		$etm_query          = $etm->get_component( 'query' );
@@ -237,13 +299,19 @@ class eTranslation_Query {
 			}
 
 			if ( count( $update_strings ) !== $updated_rows ) {
-				error_log( 'Translation list size differs from updated row count (' . count( $update_strings ) . ' vs ' . $updated_rows . ')' );
+				error_log( 'Translation list size differs from updated row count (' . count( $update_strings ) . ' vs ' . $updated_rows . '). Please contact technical support.' );
 			}
 		} else {
-			error_log( "Cannot update translations manually - invalid language pair '$details_row->from -> $details_row->to'" );
+			error_log( "Cannot update translations manually - invalid language pair '$details_row->from -> $details_row->to'. Please contact technical support." );
 		}
 	}
 
+	/**
+	 * Get the incomplete translation entry from the eTranslation database.
+	 *
+	 * @param string $id The ID of the translation entry.
+	 * @return object|null The incomplete translation entry if found, null otherwise.
+	 */
 	private function get_incomplete_db_entry( $id ) {
 		return $this->db->get_row( "SELECT * FROM $this->jobs_table WHERE id = '$id' AND status IN ('TRANSLATING', 'TIMEOUT')" );
 	}

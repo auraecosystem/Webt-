@@ -7,8 +7,11 @@
  */
 class ETM_Url_Converter {
 
+	 /** @var string */
 	protected $absolute_home;
+	 /** @var array */
 	protected $settings;
+	 /** @var string */
 	protected $admin_url;
 
 	/**

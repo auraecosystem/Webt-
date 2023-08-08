@@ -7,6 +7,7 @@
  */
 class ETM_Language_Switcher {
 
+	/* @var array */
 	protected $settings;
 	/** @var ETM_Url_Converter */
 	protected $url_converter;
@@ -293,7 +294,7 @@ class ETM_Language_Switcher {
 		$eu_flag = '<img class="etm-flag-image" src="' . ETM_PLUGIN_URL . 'assets/images/flags/eu_stars.png" width="18" height="12" alt="eu">';
 
 		?>
-		<div id="etm-floater-ls" onclick="" data-no-translation class="etm-language-switcher-container <?php echo esc_attr( $floater_class ); ?>" <?php echo ( isset( $_GET['etm-edit-translation'] ) && $_GET['etm-edit-translation'] == 'preview' ) ? 'data-etm-unpreviewable="etm-unpreviewable"' : ''; ?>>
+		<div id="etm-floater-ls" tabindex="0" aria-label="Select language" role="menu" onclick="" data-no-translation class="etm-language-switcher-container <?php echo esc_attr( $floater_class ); ?>" <?php echo ( isset( $_GET['etm-edit-translation'] ) && $_GET['etm-edit-translation'] == 'preview' ) ? 'data-etm-unpreviewable="etm-unpreviewable"' : ''; ?>>
 			<div id="etm-floater-ls-current-language" class="<?php echo esc_attr( $floater_flags_class ); ?>">
 
 				<a href="#" class="etm-floater-ls-disabled-language etm-ls-disabled-language" onclick="event.preventDefault()">
@@ -311,7 +312,7 @@ class ETM_Language_Switcher {
 				$powered_by = '';
 
 				if ( apply_filters( 'etm_ls_floater_show_disabled_language', true, $current_language, $this->settings ) ) {
-					$disabled_language = '<a href="#" class="etm-floater-ls-disabled-language etm-ls-disabled-language" onclick="event.preventDefault()">';
+					$disabled_language = '<a href="#" role="menuitem" class="etm-floater-ls-disabled-language etm-ls-disabled-language" onclick="event.preventDefault()">';
 					if ( $this->settings['floater-color'] == 'default' ) {
 						$disabled_language .= $eu_flag;
 					} else {
@@ -344,7 +345,7 @@ class ETM_Language_Switcher {
 					}
 
 					?>
-					<a href="<?php echo esc_url( $this->url_converter->get_url_for_language( $code, false ) ); ?>"
+					<a tabindex="0" role="menuitem" href="<?php echo esc_url( $this->url_converter->get_url_for_language( $code, false ) ); ?>"
 						<?php echo ( isset( $_GET['etm-edit-translation'] ) && $_GET['etm-edit-translation'] == 'preview' ) ? 'data-etm-unpreviewable="etm-unpreviewable"' : ''; ?> title="<?php echo esc_attr( $name ); ?>">
 								<?php
 									echo ( wp_kses_post( $floater_settings['flags'] ? $this->add_flag( $code, $name ) : '' ) );
@@ -371,7 +372,12 @@ class ETM_Language_Switcher {
 
 		<?php
 		$floating_ls_html = ob_get_clean();
-		echo wp_kses_post( apply_filters( 'etm_floating_ls_html', $floating_ls_html ) );
+
+		$allowed_html                    = wp_kses_allowed_html( 'post' );
+		$allowed_html['a']['tabindex']   = true;
+		$allowed_html['div']['tabindex'] = true;
+
+		echo wp_kses( apply_filters( 'etm_floating_ls_html', $floating_ls_html ), $allowed_html );
 	}
 
 	/**

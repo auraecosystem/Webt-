@@ -1,15 +1,39 @@
 <?php
 
+/**
+ * Class ETM_Preferred_User_Language
+ *
+ * This class handles the preferred user language settings and user profile update.
+ */
 class ETM_Preferred_User_Language {
 
+	/**
+	 * @var array Plugin settings.
+	 */
 	protected $settings;
-	/** @var ETM_Languages */
+
+	/**
+	 * @var ETM_Languages Instance of ETM_Languages.
+	 */
 	protected $etm_languages;
-	/** @var ETM_eTranslation_Multilingual */
+
+	/**
+	 * @var ETM_eTranslation_Multilingual Instance of ETM_eTranslation_Multilingual.
+	 */
 	protected $etm;
 
-	public function __construct(){}
+	/**
+	 * Constructor.
+	 *
+	 * Initializes the class.
+	 */
+	public function __construct() {}
 
+	/**
+	 * Get the published languages based on the settings.
+	 *
+	 * @return array Array of published language names.
+	 */
 	public function get_published_languages() {
 		if ( ! $this->etm_languages ) {
 			$etm                 = ETM_eTranslation_Multilingual::get_etm_instance();
@@ -28,6 +52,11 @@ class ETM_Preferred_User_Language {
 		return $published_languages;
 	}
 
+	/**
+	 * Display the preferred user language options.
+	 *
+	 * @param WP_User $user The user object.
+	 */
 	public function always_use_this_language( $user ) {
 
 		global $ETM_LANGUAGE;
@@ -50,7 +79,7 @@ class ETM_Preferred_User_Language {
 
 		$always_use_this_language = get_user_meta( $user_ID, 'etm_always_use_this_language', true );
 		?>
-<h3><?php esc_html_e( 'eTranslation Multilingual Preferred User Language', 'etranslation-multilingual' ); ?></h3>
+<h3><?php esc_html_e( 'WEB-T – eTranslation Multilingual Preferred User Language', 'etranslation-multilingual' ); ?></h3>
 
 <table class="form-table">
 	<tr>
@@ -103,6 +132,11 @@ class ETM_Preferred_User_Language {
 		<?php
 	}
 
+	/**
+	 * Update user profile fields with the preferred user language.
+	 *
+	 * @param int $user_id The user ID.
+	 */
 	public function update_profile_fields( $user_id ) {
 		if ( ! current_user_can( 'edit_user', $user_id ) ) {
 			return false;

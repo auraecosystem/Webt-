@@ -2,29 +2,29 @@
 	<form method="post" action="options.php">
 		<?php settings_fields( 'etm_machine_translation_settings' ); ?>
 		<h1 id="tab_title">
-			<img id="tab_title__logo" />
-			<?php esc_html_e( 'eTranslation Multilingual Automatic Translation', 'etranslation-multilingual' ); ?>
+			<img id="tab_title__logo" alt="WEB-T logo" />
+			<?php esc_html_e( 'WEB-T – eTranslation Multilingual Automated Translation', 'etranslation-multilingual' ); ?>
 		</h1>
 		<?php do_action( 'etm_settings_navigation_tabs' ); ?>
 
 		<table id="etm-options" class="form-table etm-machine-translation-options">
 			<tr>
-				<th scope="row"><?php esc_html_e( 'Enable Automatic Translation', 'etranslation-multilingual' ); ?> </th>
+				<th scope="row" id="etm-machine-translation-enabled-label"><?php esc_html_e( 'Enable Automated Translation', 'etranslation-multilingual' ); ?> </th>
 				<td>
-					<select id="etm-machine-translation-enabled" name="etm_machine_translation_settings[machine-translation]" class="etm-select">
+					<select id="etm-machine-translation-enabled" aria-labelledby="etm-machine-translation-enabled-label" name="etm_machine_translation_settings[machine-translation]" class="etm-select">
 						<option value="yes" <?php selected( isset( $this->settings['etm_machine_translation_settings']['machine-translation'] ) && $this->settings['etm_machine_translation_settings']['machine-translation'] == 'yes', true ); ?>><?php esc_html_e( 'Yes', 'etranslation-multilingual' ); ?></option>
 						<option value="no" <?php selected( isset( $this->settings['etm_machine_translation_settings']['machine-translation'] ) && $this->settings['etm_machine_translation_settings']['machine-translation'] == 'no', true ); ?>><?php esc_html_e( 'No', 'etranslation-multilingual' ); ?></option>
 					</select>
 
 					<p class="description">
-						<?php esc_html_e( 'Enable or disable the automatic translation of the site. To minimize translation costs, each untranslated string is automatically translated only once, then stored in the database.', 'etranslation-multilingual' ); ?>
+						<?php esc_html_e( 'Enable or disable the automated translation of the site. To minimize translation costs, each untranslated string is automatedly translated only once, then stored in the database.', 'etranslation-multilingual' ); ?>
 					</p>
 				</td>
 			</tr>
 
 			<tr>
-				<th scope="row"><?php esc_html_e( 'Translation Engine', 'etranslation-multilingual' ); ?> </th>
-				<td>
+				<th scope="row" id="translation-engine-label"><?php esc_html_e( 'Translation Engine', 'etranslation-multilingual' ); ?> </th>
+				<td aria-labelledby="translation-engine-label">
 					<?php $translation_engines = apply_filters( 'etm_machine_translation_engines', array() ); ?>
 
 					<?php foreach ( $translation_engines as $engine ) : ?>
@@ -35,7 +35,7 @@
 					<?php endforeach; ?>
 
 					<p class="description">
-						<?php esc_html_e( 'Choose which engine you want to use in order to automatically translate your website.', 'etranslation-multilingual' ); ?>
+						<?php esc_html_e( 'Choose which engine you want to use in order to automatedly translate your website.', 'etranslation-multilingual' ); ?>
 					</p>
 				</td>
 			</tr>
@@ -57,21 +57,21 @@
 			<tr style="border-bottom: 1px solid #ccc;"></tr>
 
 			<tr>
-				<th scope=row><?php esc_html_e( 'Block Crawlers', 'etranslation-multilingual' ); ?></th>
-				<td>
+				<th scope="row" id="block-crawlers-label"><?php esc_html_e( 'Block Crawlers', 'etranslation-multilingual' ); ?></th>
+				<td aria-labelledby="block-crawlers-label">
 					<label>
 						<input type=checkbox name="etm_machine_translation_settings[block-crawlers]" value="yes" <?php isset( $this->settings['etm_machine_translation_settings']['block-crawlers'] ) ? checked( $this->settings['etm_machine_translation_settings']['block-crawlers'], 'yes' ) : checked( '', 'yes' ); ?>>
 						<?php esc_html_e( 'Yes', 'etranslation-multilingual' ); ?>
 					</label>
 					<p class="description">
-						<?php esc_html_e( 'Block crawlers from triggering automatic translations on your website.', 'etranslation-multilingual' ); ?>
+						<?php esc_html_e( 'Block crawlers from triggering automated translations on your website.', 'etranslation-multilingual' ); ?>
 					</p>
 				</td>
 			</tr>
 
 			<tr>
-			   <th scope=row><?php esc_html_e( 'Log machine translation queries.', 'etranslation-multilingual' ); ?></th>
-			   <td>
+			   <th scope="row" id="log-mt-queries-label"><?php esc_html_e( 'Log machine translation queries.', 'etranslation-multilingual' ); ?></th>
+			   <td aria-labelledby="log-mt-queries-label">
 				   <label>
 					   <input type=checkbox name="etm_machine_translation_settings[machine_translation_log]" value="yes" <?php isset( $this->settings['etm_machine_translation_settings']['machine_translation_log'] ) ? checked( $this->settings['etm_machine_translation_settings']['machine_translation_log'], 'yes' ) : checked( '', 'yes' ); ?>>
 					   <?php esc_html_e( 'Yes', 'etranslation-multilingual' ); ?>
@@ -95,8 +95,8 @@
 		   </tr>
 
 		   <tr>
-				<th scope="row"><?php esc_html_e( 'Show machine translation notice', 'etranslation-multilingual' ); ?></th>
-				<td>
+				<th scope="row" id="show-mt-notice-label"><?php esc_html_e( 'Show machine translation notice', 'etranslation-multilingual' ); ?></th>
+				<td aria-labelledby="show-mt-notice-label">
 					<select id="show-mt-notice" name="etm_machine_translation_settings[show-mt-notice]" class="etm-select">
 						<option value="yes" <?php selected( $this->settings['etm_machine_translation_settings']['show-mt-notice'], 'yes' ); ?>><?php esc_html_e( 'Yes', 'etranslation-multilingual' ); ?></option>
 						<option value="no" <?php selected( $this->settings['etm_machine_translation_settings']['show-mt-notice'], 'no' ); ?>><?php esc_html_e( 'No', 'etranslation-multilingual' ); ?></option>

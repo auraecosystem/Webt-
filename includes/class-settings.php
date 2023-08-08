@@ -7,10 +7,29 @@
  */
 class ETM_Settings {
 
+	/**
+	 * @var array Plugin settings.
+	 */
 	protected $settings;
+
+	/**
+	 * @var ETM_Query Instance of ETM_Query.
+	 */
 	protected $etm_query;
+
+	/**
+	 * @var ETM_Url_Converter Instance of ETM_Url_Converter.
+	 */
 	protected $url_converter;
+
+	/**
+	 * @var ETM_Languages Instance of ETM_Languages.
+	 */
 	protected $etm_languages;
+
+	/**
+	 * @var ETM_Machine_Translator Instance of ETM_Machine_Translator.
+	 */
 	protected $machine_translator;
 
 	/**
@@ -116,7 +135,7 @@ class ETM_Settings {
 		}
 		$output .= '</select>';
 
-        escape_and_echo_html( $output );
+		escape_and_echo_html( $output );
 	}
 
 	/**
@@ -170,10 +189,10 @@ class ETM_Settings {
 	}
 
 	/**
-	 * Register Settings subpage for eTranslation Multilingual
+	 * Register Settings subpage for WEB-T – eTranslation Multilingual
 	 */
 	public function register_menu_page() {
-		add_options_page( 'eTranslation Multilingual', 'eTranslation Multilingual', apply_filters( 'etm_settings_capability', 'manage_options' ), 'etranslation-multilingual', array( $this, 'settings_page_content' ) );
+		add_options_page( 'WEB-T – eTranslation Multilingual', 'WEB-T – eTranslation Multilingual', apply_filters( 'etm_settings_capability', 'manage_options' ), 'webt-etranslation-multilingual', array( $this, 'settings_page_content' ) );
 	}
 
 	/**
@@ -425,18 +444,26 @@ class ETM_Settings {
 		$this->settings = $settings_option;
 	}
 
+	/**
+	 * Show an error notice for invalid language codes.
+	 */
 	public function show_invalid_language_codes_error_notice() {
 		$etm           = ETM_eTranslation_Multilingual::get_etm_instance();
 		$error_manager = $etm->get_component( 'error_manager' );
 
 		$error_manager->record_error(
 			array(
-				'message'         => esc_html__( 'Language codes can contain only A-Z a-z 0-9 - _ characters. Check your language codes in eTranslation Multilingual General Settings.', 'etranslation-multilingual' ),
+				'message'         => esc_html__( 'Language codes can contain only A-Z a-z 0-9 - _ characters. Check your language codes in WEB-T – eTranslation Multilingual General Settings.', 'etranslation-multilingual' ),
 				'notification_id' => 'etm_invalid_language_code',
 			)
 		);
 	}
 
+	/**
+	 * Get the default eTranslation Multilingual machine translation settings.
+	 *
+	 * @return array Default machine translation settings.
+	 */
 	public function get_default_etm_machine_translation_settings() {
 		return apply_filters(
 			'etm_get_default_etm_machine_translation_settings',
@@ -464,7 +491,7 @@ class ETM_Settings {
 	 * @param string $hook          Admin page.
 	 */
 	public function enqueue_scripts_and_styles( $hook ) {
-		if ( in_array( $hook, array( 'settings_page_etranslation-multilingual', 'admin_page_etm_advanced_page', 'admin_page_etm_machine_translation', 'admin_page_etm_test_machine_api', 'admin_page_etm_about' ) ) ) {
+		if ( in_array( $hook, array( 'settings_page_webt-etranslation-multilingual', 'admin_page_etm_advanced_page', 'admin_page_etm_machine_translation', 'admin_page_etm_test_machine_api', 'admin_page_etm_about' ) ) ) {
 			wp_enqueue_style(
 				'etm-settings-style',
 				ETM_PLUGIN_URL . 'assets/css/etm-back-end-style.css',
@@ -473,7 +500,7 @@ class ETM_Settings {
 			);
 		}
 
-		if ( in_array( $hook, array( 'settings_page_etranslation-multilingual', 'admin_page_etm_advanced_page', 'admin_page_etm_machine_translation' ) ) ) {
+		if ( in_array( $hook, array( 'settings_page_webt-etranslation-multilingual', 'admin_page_etm_advanced_page', 'admin_page_etm_machine_translation' ) ) ) {
 			wp_enqueue_script( 'etm-settings-script', ETM_PLUGIN_URL . 'assets/js/etm-back-end-script.js', array( 'jquery', 'jquery-ui-sortable' ), ETM_PLUGIN_VERSION );
 
 			$etm = ETM_eTranslation_Multilingual::get_etm_instance();
@@ -496,10 +523,15 @@ class ETM_Settings {
 				'etm_url_slugs_info',
 				array(
 					'iso_codes'                     => $iso_codes,
-					'error_message_duplicate_slugs' => __( 'Error! Duplicate URL slug values.', 'etranslation-multilingual' ),
-					'message_please_login_first'    => __( 'Please enable automatic translation and enter valid eTranslation credentials first!', 'etranslation-multilingual' ),
+					'error_message_duplicate_slugs' => __( 'Error! Duplicate URL slug values. Please remove duplicate languages or check that all slug values are unique!', 'etranslation-multilingual' ),
+					'message_please_login_first'    => __( 'Please enable automated translation and enter valid eTranslation credentials first!', 'etranslation-multilingual' ),
 					'domains'                       => $domains,
 					'selected_domains'              => $selected_domains,
+					'ajax_url'                      => admin_url( 'admin-ajax.php' ),
+					'deletion_confirmation_msg'     => __( 'Are you sure you want to delete all translations?', 'etranslation-multilingual' ),
+					'pretranslation_urls'           => $this->get_pretranslation_urls(),
+					'pretranslation_msg'            => __( 'Translating...', 'etranslation-multilingual' ),
+					'pretranslation_completed_msg'  => __( 'Pre-translation completed!', 'etranslation-multilingual' ),
 				)
 			);
 
@@ -587,9 +619,9 @@ class ETM_Settings {
 	public function add_navigation_tabs() {
 		$tabs = array(
 			array(
-				'name' => __( 'General', 'etranslation-multilingual' ),
-				'url'  => admin_url( 'options-general.php?page=etranslation-multilingual' ),
-				'page' => 'etranslation-multilingual',
+				'name' => __( 'General', 'webt-etranslation-multilingual' ),
+				'url'  => admin_url( 'options-general.php?page=webt-etranslation-multilingual' ),
+				'page' => 'webt-etranslation-multilingual',
 			),
 			array(
 				'name' => __( 'Translate Site', 'etranslation-multilingual' ),
@@ -600,7 +632,7 @@ class ETM_Settings {
 
 		$tabs = apply_filters( 'etm_settings_tabs', $tabs );
 
-		$active_tab = 'etranslation-multilingual';
+		$active_tab = 'webt-etranslation-multilingual';
 		if ( isset( $_GET['page'] ) ) {
 			$active_tab = sanitize_text_field( wp_unslash( $_GET['page'] ) );
 		}
@@ -636,10 +668,17 @@ class ETM_Settings {
 	 * @return array An array of plugin action links.
 	 */
 	public function plugin_action_links( $links ) {
-		$settings_link = sprintf( '<a href="%1$s">%2$s</a>', admin_url( 'options-general.php?page=etranslation-multilingual' ), __( 'Settings', 'etranslation-multilingual' ) );
+		$settings_link = sprintf( '<a href="%1$s">%2$s</a>', admin_url( 'options-general.php?page=webt-etranslation-multilingual' ), __( 'Settings', 'etranslation-multilingual' ) );
 		array_unshift( $links, $settings_link );
 		return $links;
 	}
+
+	/**
+	 * Checks if automated translation is enabled, MT provider fields are set and correct.
+	 * If user has already previously added languages to the plugin, returns true.
+	 *
+	 * @return boolean
+	 */
 	public function mt_setup_done() {
 		$etm                = ETM_eTranslation_Multilingual::get_etm_instance();
 		$machine_translator = $etm->get_component( 'machine_translator' );
@@ -648,6 +687,11 @@ class ETM_Settings {
 			( $machine_translator->is_available() && $machine_translator->credentials_set() && ! $machine_translator->check_api_key_validity()['error'] );
 	}
 
+	/**
+	 * Redirects to Automated translation tab if MT provider settings are not entered.
+	 *
+	 * @return void
+	 */
 	public function login_redirect() {
 		if ( isset( $_GET['page'] ) && $_GET['page'] == 'etranslation-multilingual' && ! $this->mt_setup_done() ) {
 			wp_redirect( admin_url( 'admin.php?page=etm_machine_translation' ) );
@@ -655,4 +699,46 @@ class ETM_Settings {
 		}
 	}
 
+	/**
+	 * Generates page & post URLs with translation language slugs for pre-transltions
+	 *
+	 * @return array
+	 */
+	private function get_pretranslation_urls() {
+		$etm           = ETM_eTranslation_Multilingual::get_etm_instance();
+		$url_converter = $etm->get_component( 'url_converter' );
+
+		$urls  = array();
+		$pages = get_pages();
+		$posts = get_posts();
+		$items = array_merge( $pages, $posts );
+
+		$languages = $this->settings['translation-languages'];
+		foreach ( $languages as $langcode ) {
+			if ( $langcode === $this->settings['default-language'] ) {
+				continue;
+			}
+			$slug   = $url_converter->get_url_slug( $langcode );
+			$urls[] = $this->get_url_for_pretranslation( get_site_url(), $slug );
+			foreach ( $items as $item ) {
+				$url    = get_permalink( $item->ID );
+				$urls[] = $this->get_url_for_pretranslation( $url, $slug );
+			}
+		}
+		return $urls;
+	}
+
+	/**
+	 * Adds language slug to the URL and sets etm-edit-translation parameter
+	 *
+	 * @param string $original_url Original URL in source language.
+	 * @param string $slug Language URL slug.
+	 * @return string
+	 */
+	private function get_url_for_pretranslation( $original_url, $slug ) {
+		$site_url = get_site_url();
+		$url      = str_replace( $site_url, $site_url . "/$slug", $original_url );
+		$url      = $url . '?etm-edit-translation=pretranslate';
+		return $url;
+	}
 }

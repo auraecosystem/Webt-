@@ -6,7 +6,9 @@
  * Translates pages.
  */
 class ETM_Translation_Render{
+    /* @var array */
     protected $settings;
+    /* @var ETM_Machine_Translator */
     protected $machine_translator;
     /* @var ETM_Query */
     protected $etm_query;
@@ -14,6 +16,7 @@ class ETM_Translation_Render{
     protected $url_converter;
     /* @var ETM_Translation_Manager */
 	protected $translation_manager;
+    /* @var string */
     protected $common_html_tags;
 
     /**
@@ -133,91 +136,16 @@ class ETM_Translation_Render{
      */
     protected function get_node_description( $current_node ){
         $node_type_descriptions = apply_filters( 'etm_node_type_descriptions',
-            array(
-                array(
-                    'type'          => 'meta_desc',
-                    'attribute'     => 'name',
-                    'value'         => 'description',
-                    'description'   => esc_html__( 'Description', 'etranslation-multilingual' )
-                ),
-                array(
-                    'type'          => 'meta_desc',
-                    'attribute'     => 'property',
-                    'value'         => 'og:title',
-                    'description'   => esc_html__( 'OG Title', 'etranslation-multilingual' )
-                ),
-                array(
-                    'type'          => 'meta_desc',
-                    'attribute'     => 'property',
-                    'value'         => 'og:site_name',
-                    'description'   => esc_html__( 'OG Site Name', 'etranslation-multilingual' )
-                ),
-                array(
-                    'type'          => 'meta_desc',
-                    'attribute'     => 'property',
-                    'value'         => 'og:description',
-                    'description'   => esc_html__( 'OG Description', 'etranslation-multilingual' )
-                ),
-	            array(
-		            'type'          => 'meta_desc',
-		            'attribute'     => 'property',
-		            'value'         => 'og:image:alt',
-		            'description'   => esc_html__( 'OG Image Alt', 'etranslation-multilingual' )
-	            ),
-                array(
-                    'type'          => 'meta_desc',
-                    'attribute'     => 'name',
-                    'value'         => 'twitter:title',
-                    'description'   => esc_html__( 'Twitter Title', 'etranslation-multilingual' )
-                ),
-                array(
-                    'type'          => 'meta_desc',
-                    'attribute'     => 'name',
-                    'value'         => 'twitter:description',
-                    'description'   => esc_html__( 'Twitter Description', 'etranslation-multilingual' )
-                ),
-	            array(
-		            'type'          => 'meta_desc',
-		            'attribute'     => 'name',
-		            'value'         => 'twitter:image:alt',
-		            'description'   => esc_html__( 'Twitter Image Alt', 'etranslation-multilingual' )
-	            ),
+            array(                
                 array(
                     'type'          => 'page_title',
                     'description'   => esc_html__( 'Page Title', 'etranslation-multilingual' )
                 ),
-	            array(
-		            'type'          => 'meta_desc',
-		            'attribute'     => 'name',
-		            'value'         => 'DC.Title',
-		            'description'   => esc_html__( 'Dublin Core Title', 'etranslation-multilingual' )
-	            ),
-	            array(
-		            'type'          => 'meta_desc',
-		            'attribute'     => 'name',
-		            'value'         => 'DC.Description',
-		            'description'   => esc_html__( 'Dublin Core Description', 'etranslation-multilingual' )
-	            ),
-	            array(
-		            'type'          => 'meta_desc_img',
-		            'attribute'     => 'property',
-		            'value'         => 'og:image',
-		            'description'   => esc_html__( 'OG Image', 'etranslation-multilingual' )
-	            ),
-	            array(
-		            'type'          => 'meta_desc_img',
-		            'attribute'     => 'property',
-		            'value'         => 'og:image:secure_url',
-		            'description'   => esc_html__( 'OG Image Secure URL', 'etranslation-multilingual' )
-	            ),
-	            array(
-		            'type'          => 'meta_desc_img',
-		            'attribute'     => 'name',
-		            'value'         => 'twitter:image',
-		            'description'   => esc_html__( 'Twitter Image', 'etranslation-multilingual' )
-	            ),
+            )
+        );
 
-            ));
+        $node_type_descriptions = array_merge( $node_type_descriptions, $this->get_meta_node_description( 'meta_desc', $this->get_meta_desc_tags() ) );
+        $node_type_descriptions = array_merge( $node_type_descriptions, $this->get_meta_node_description( 'meta_desc_img', $this->meta_desc_img_tags() ) );
 
         foreach( $node_type_descriptions as $node_type_description ){
             if ( isset( $node_type_description['attribute'] )) {
@@ -1477,7 +1405,27 @@ class ETM_Translation_Render{
 	 * @return array
 	 */
     public function get_node_accessors(){
-	    return apply_filters( 'etm_node_accessors', array(
+	    return apply_filters( 'etm_node_accessors', array(            
+            'page_title' => array(
+                'selector' => 'title',
+                'accessor' => 'innertext',
+                'attribute' => false
+            ),
+            'meta_desc' => array(
+                'selector' => $this->get_meta_selector( $this->get_meta_desc_tags() ),
+                'accessor' => 'content',
+                'attribute' => true
+            ),
+            'meta_desc_img' => array(
+                'selector' => $this->get_meta_selector( $this->meta_desc_img_tags() ),
+                'accessor' => 'content',
+                'attribute' => true
+            ),
+            'image_alt' => array(
+                'selector' => 'img[alt]',
+                'accessor' => 'alt',
+                'attribute' => true
+            ),
 		    'text' => array(
 			    'accessor' => 'outertext',
 			    'attribute' => false
@@ -1900,6 +1848,97 @@ class ETM_Translation_Render{
             }
         }
         return false;
+    }
+
+    /**
+     * Get an array of meta description tags.
+     *
+     * This function retrieves an array of meta description tags along with their attributes.
+     * It merges the default tags with any additional tags provided in the advanced settings.
+     *
+     * @return array An array of meta description tags with their attributes.
+     */
+    private function get_meta_desc_tags() {
+        $tags = array(
+            'name' => array( 'description', 'og:title', 'og:site_name', 'og:description', 'og:image:alt', 'DC.Title', 'DC.Description', 'twitter:title', 'twitter:description', 'twitter:image:alt', 'twitter:label1', 'twitter:label2', 'twitter:label3', 'twitter:data1', 'twitter:data2', 'twitter:data3' ),
+            'attribute' => array( 'name', 'property', 'property', 'property', 'property', 'name', 'name', 'name', 'name', 'name', 'name', 'name', 'name', 'name', 'name', 'name' ),
+        );
+
+        if ( isset( $this->settings["etm_advanced_settings"]["seo_meta_tags_string"] ) ) {
+            $tags['name'] = array_merge( $tags['name'], $this->settings["etm_advanced_settings"]["seo_meta_tags_string"]["name"] );
+            $tags['attribute'] = array_merge( $tags['attribute'], $this->settings["etm_advanced_settings"]["seo_meta_tags_string"]["attribute"] );
+        }
+
+        return $tags;
+    }
+
+    /**
+     * Get an array of meta image tags.
+     *
+     * This function retrieves an array of meta image tags along with their attributes.
+     * It merges the default image tags with any additional tags provided in the advanced settings.
+     *
+     * @return array An array of meta image tags with their attributes.
+     */
+    private function meta_desc_img_tags() {
+        $tags = array(
+            'name' => array( 'og:image', 'og:image:secure_url', 'twitter:image' ),
+            'attribute' => array( 'property', 'property', 'name' ),
+        );
+
+        if ( isset( $this->settings["etm_advanced_settings"]["seo_meta_tags_img"] ) ) {
+            $tags['name'] = array_merge( $tags['name'], $this->settings["etm_advanced_settings"]["seo_meta_tags_img"]["name"] );
+            $tags['attribute'] = array_merge( $tags['attribute'], $this->settings["etm_advanced_settings"]["seo_meta_tags_img"]["attribute"] );
+        }
+
+        return $tags;
+    }
+
+    /**
+     * Get the selector for the meta tags.
+     *
+     * This function generates a selector string for the meta tags based on their attributes and values.
+     *
+     * @param array $tags An array of meta tags with their attributes.
+     * @return string The selector string for the meta tags.
+     */
+    private function get_meta_selector($tags) {
+        $tag_count = count($tags['name']);
+        $string_arr = array();
+        for ($i = 0; $i < $tag_count; $i++) {
+            $attribute = $tags['attribute'][$i];
+            $name = $tags['name'][$i];
+            $string_arr[] = "meta[$attribute=\"$name\"]";
+        }
+        return implode(',', $string_arr);
+    }
+
+    /**
+     * Get an array of meta tag nodes with descriptions.
+     *
+     * This function generates an array of meta tag nodes with descriptions for the specified type.
+     * The nodes contain information about the type, attribute, value, and description of each meta tag.
+     *
+     * @param string $type The type of meta tags (e.g., 'name' or 'attribute').
+     * @param array $tags An array of meta tags with their attributes.
+     * @return array An array of meta tag nodes with descriptions.
+     */
+    private function get_meta_node_description($type, $tags) {
+        $tag_count = count($tags['name']);
+
+        $node_arr = array();
+        for ($i = 0; $i < $tag_count; $i++) {
+            $attribute = $tags['attribute'][$i];
+            $name = $tags['name'][$i];
+            $node = array(
+                'type'          => $type,
+                'attribute'     => $attribute,
+                'value'         => $name,
+                'description'   => $name
+            );
+            $node_arr[] = $node;
+        }
+        return $node_arr;
     }
 
 }

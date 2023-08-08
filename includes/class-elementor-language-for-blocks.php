@@ -5,8 +5,13 @@ if ( ! defined( 'ABSPATH' ) ) exit;
 
 use Elementor\Controls_Manager;
 
+/**
+ * ETM_Elementor class
+ */
 class ETM_Elementor {
+    /* @var ETM_Elementor */
     private static $_instance = null;
+    /* @var array */
     public $locations = array(
         array(
             'element' => 'common',
@@ -21,7 +26,9 @@ class ETM_Elementor {
             'action'  => 'section_layout',
         )
     );
+    /* @var string */
     public $section_name_show    = 'etm_section_show';
+    /* @var string */
     public $section_name_exclude = 'etm_section_exclude';
 
 	/**

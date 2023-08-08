@@ -6,18 +6,59 @@
  * Facilitates Machine Translation calls
  */
 class ETM_Machine_Translator {
+	/**
+	 * @var array Settings.
+	 */
 	protected $settings;
+
+	/**
+	 * @var string The HTTP referer.
+	 */
 	protected $referer;
+
+	/**
+	 * @var ETM_URL_Converter Handles URL conversion for eTranslation API requests.
+	 */
 	protected $url_converter;
+
+	/**
+	 * @var ETM_Machine_Translator_Logger Handles logging for machine translation requests and responses.
+	 */
 	protected $machine_translator_logger;
+
+	/**
+	 * @var array Contains the language codes for supported machine translation engines.
+	 */
 	protected $machine_translation_codes;
+
+	/**
+	 * @var ETM_Languages Handles language-related functionalities for eTranslation Multilingual.
+	 */
 	protected $etm_languages;
+
+	/**
+	 * @var array Holds info regarding if API key is correc.
+	 */
 	protected $correct_api_key = null;
 
-	private $html_wrapper_prefix  = '<div>';
-	private $html_wrapper_suffix  = '</div>';
+	/**
+	 * @var string Holds the HTML prefix for wrapping translatable content.
+	 */
+	private $html_wrapper_prefix = '<div>';
+
+	/**
+	 * @var string Holds the HTML suffix for wrapping translatable content.
+	 */
+	private $html_wrapper_suffix = '</div>';
+
+	/**
+	 * @var array Contains punctuation marks that usually precede space.
+	 */
 	private $punt_preceding_space = array( ', ', '. ', '; ', ') ', ': ', '? ', '! ' );
 
+	/**
+	 * @var string Specifies the translation delimiter used for wrapping translatable content.
+	 */
 	public $translation_delimiter = '__EMW__';
 	/**
 	 * ETM_Machine_Translator constructor.
@@ -152,7 +193,7 @@ class ETM_Machine_Translator {
 						$translate_response = etm_etranslation_response_codes( $code );
 						$return_message     = $translate_response['message'];
 
-						error_log( "Error on eTranslation request: $response" );
+						error_log( "Error on eTranslation request: $response. Please recheck your credentials or try again later!" );
 					}
 				}
 				break;
@@ -242,6 +283,11 @@ class ETM_Machine_Translator {
 		return true;
 	}
 
+	/**
+	 * Checks whether MT provider info is set.
+	 *
+	 * @return boolean
+	 */
 	public function credentials_set() {
 		$engine = $this->settings['etm_machine_translation_settings']['translation-engine'];
 		if ( $engine == 'etranslation' ) {
@@ -266,6 +312,12 @@ class ETM_Machine_Translator {
 		return preg_match( '/' . $crawlers . '/i', sanitize_text_field( $_SERVER['HTTP_USER_AGENT'] ) );
 	}
 
+	/**
+	 * Get XML placeholders for non-translatable strings
+	 *
+	 * @param int $count How many placeholders to generate.
+	 * @return array
+	 */
 	private function get_placeholders( $count ) {
 		$placeholders = array();
 		for ( $i = 1; $i <= $count; $i++ ) {
@@ -305,10 +357,18 @@ class ETM_Machine_Translator {
 		}
 	}
 
+	/**
+	 * Prepares the source strings for machine translation by encoding certain characters and placeholders.
+	 *
+	 * @param array $source_strings An array of source strings to be prepared for translation.
+	 * @return stdClass An object containing the prepared strings and other related data.
+	 */
 	public function prepare_strings_for_translation( $source_strings ) {
 		/*
-		MT providers have a problem translating these characters ( '%', '$', '#' )...for some reasons it puts spaces after them so we need to 'encode' them and decode them back. Otherwise it break the page
-		*/
+		 * MT providers have a problem translating these characters ( '%', '$', '#' )...
+		 * For some reasons it puts spaces after them so we need to 'encode' them and decode them back.
+		 * Otherwise, it breaks the page.
+		 */
 		$imploded_strings                             = implode( ' ', $source_strings );
 		$etm_exclude_words_from_automatic_translation = apply_filters( 'etm_exclude_words_from_automatic_translation', $this->get_strings_to_encode_before_translation(), $imploded_strings );
 		$placeholders                                 = $this->get_placeholders( count( $etm_exclude_words_from_automatic_translation ) );
@@ -320,16 +380,14 @@ class ETM_Machine_Translator {
 
 		foreach ( $xml_strings as $key => $string ) {
 			/*
-			html_entity_decode is needed before replacing the character "#" from the list because characters like &#8220; (8220 utf8)
-			* will get an extra space after '&' which will break the character, rendering it like this: & #8220;
-			*/
-
+			 * html_entity_decode is needed before replacing the character "#" from the list because characters like '&#8220;' (8220 utf8)
+			 * will get an extra space after '&' which will break the character, rendering it like this: '& #8220;'.
+			 */
 			$xml_strings[ $key ] = str_replace( $etm_exclude_words_from_automatic_translation, $placeholders, $string );
 			$xml_strings[ $key ] = etm_do_these_shortcodes( $xml_strings[ $key ], $shortcode_tags_to_execute );
 		}
 
-		$response = new stdClass();
-
+		$response                   = new stdClass();
 		$response->xml_strings      = $xml_strings;
 		$response->original_strings = $original_strings;
 		$response->placeholders     = $placeholders;
@@ -338,20 +396,33 @@ class ETM_Machine_Translator {
 		return $response;
 	}
 
+	/**
+	 * Processes the translated XML strings and restores spaces and placeholders to the original format.
+	 *
+	 * @param stdClass $prepare_response An object containing the prepared strings and related data.
+	 * @param string   $xml_translations The translated XML strings to be processed.
+	 * @return array An array of processed translated strings.
+	 */
 	public function process_xml_translations( $prepare_response, $xml_translations ) {
-		// workaround for space inserted inside placeholder tags.
+		// Workaround for space inserted inside placeholder tags.
 		$normalized_xmls = str_replace( ' />', '/>', $xml_translations );
-		// restore spaces around placeholders removed by MT.
+		// Restore spaces around placeholders removed by MT.
 		$normalized_xmls = $this->restore_spaces_around_placeholders( $prepare_response->xml_strings, $normalized_xmls, $prepare_response->placeholders );
-		// replace placeholders with original values.
+		// Replace placeholders with original values.
 		$decoded_xmls = str_replace( $prepare_response->placeholders, $prepare_response->encoded_words, $normalized_xmls );
-		// convert XML translations back to string array.
+		// Convert XML translations back to a string array.
 		$string_translations = $this->decode_xml_translations( $prepare_response->original_strings, $decoded_xmls );
-		// restore any removed spaces around words.
+		// Restore any removed spaces around words.
 		$result = $this->arr_restore_spaces_after_translation( $prepare_response->original_strings, $string_translations );
 		return $result;
 	}
 
+	/**
+	 * Converts translatable values (strings) to XML format.
+	 *
+	 * @param array $values An array of translatable values (strings).
+	 * @return array An array of strings converted to XML format.
+	 */
 	private function translatable_values_to_xml( $values ) {
 		$xmls  = array();
 		$count = 1;
@@ -364,17 +435,17 @@ class ETM_Machine_Translator {
 
 			while ( $node = array_shift( $nodes ) ) {
 				if ( $node instanceof \DOMElement ) {
-					// replace each non-text node with <g> node (or x tag if self-closing), also removing all attributes.
+					// Replace each non-text node with <g> node (or x tag if self-closing), also removing all attributes.
 					$newTag = $dom->createElement( $node->hasChildNodes() ? 'g' : 'x' );
-					// set id for each <g> or <x> node.
+					// Set id for each <g> or <x> node.
 					$newTag->setAttribute( 'id', $count++ );
-					// replace node.
+					// Replace node.
 					$node->parentNode->replaceChild( $newTag, $node );
-					// move all children nodes to new node.
+					// Move all children nodes to the new node.
 					while ( $node->hasChildNodes() ) {
 						$newTag->appendChild( $node->firstChild );
 					}
-					// process children nodes next.
+					// Process children nodes next.
 					$nodes = array_merge( iterator_to_array( $newTag->childNodes ), $nodes );
 				}
 			}
@@ -383,49 +454,66 @@ class ETM_Machine_Translator {
 		return $xmls;
 	}
 
+	/**
+	 * Decodes the translated XML strings back to their original format.
+	 *
+	 * @param array  $source_values The array of original source strings.
+	 * @param string $translated_values The translated XML strings to be decoded.
+	 * @return array An array of decoded translated strings.
+	 */
 	private function decode_xml_translations( $source_values, $translated_values ) {
 		$translation_count    = count( $translated_values );
 		$decoded_translations = array();
+
 		for ( $i = 0; $i < $translation_count; $i++ ) {
-			// retrieve source and translated values.
+			// Retrieve source and translated values.
 			$source      = $source_values[ $i ];
 			$translation = $translated_values[ $i ];
 
-			// load source as html document.
+			// Load source as an HTML document.
 			$html_source  = $this->wrap_as_html( $source );
 			$html_dom     = $this->loadHtml( $html_source );
 			$html_wrapper = $html_dom->getElementsByTagName( 'body' )[0]->firstChild;
 
-			// load translation as xml document.
+			// Load translation as an XML document.
 			$xml         = simplexml_load_string( $translation );
 			$xml_dom     = dom_import_simplexml( $xml )->ownerDocument;
 			$xml_wrapper = $xml_dom->firstChild;
 
-			// replace text nodes in source html with matching text nodes from translation xml.
+			// Replace text nodes in the source HTML with matching text nodes from the translation XML.
 			$new_node = $this->replace_text_nodes_bottom_up( $html_wrapper, $xml_wrapper );
-			// save as XML instead of HTML to avoid url encoding.
+			// Save as XML instead of HTML to avoid URL encoding.
 			$text_xml = $html_dom->saveXML( $new_node );
-			// remove XML tag.
+			// Remove XML tag.
 			$text_value = preg_replace( '/\<\?xml(.*?)\?\>/', '', $text_xml );
 
-			// remove wrapper.
+			// Remove the wrapper.
 			$html_prefix_len        = strlen( $this->html_wrapper_prefix );
 			$decoded_translation    = substr( $text_value, $html_prefix_len, strlen( $text_value ) - $html_prefix_len - strlen( $this->html_wrapper_suffix ) );
 			$decoded_translations[] = $decoded_translation;
 		}
+
 		return $decoded_translations;
 	}
 
+	/**
+	 * Recursively replaces text nodes in the original HTML with matching text nodes from the encoded XML.
+	 *
+	 * @param \DOMElement $original_node The original HTML node.
+	 * @param \DOMElement $encoded_node The encoded XML node.
+	 * @return \DOMElement The modified original node.
+	 */
 	private function replace_text_nodes_bottom_up( $original_node, $encoded_node ) {
 		// Recursively call this function on each child node.
 		$original_child_node = $original_node->lastChild;
 		$encoded_child_node  = $encoded_node->lastChild;
+
 		while ( $original_child_node && $encoded_child_node ) {
 			$this->replace_text_nodes_bottom_up( $original_child_node, $encoded_child_node );
 			$original_child_node = $original_child_node->previousSibling;
 			$encoded_child_node  = $encoded_child_node->previousSibling;
 
-			// workaround for extra spaces inserted by MT between <g> tags like: '</g> <g>'.
+			// Workaround for extra spaces inserted by MT between <g> tags like: '</g> <g>'.
 			while ( $original_child_node && $encoded_child_node && XML_TEXT_NODE === $encoded_child_node->nodeType && empty( trim( $encoded_child_node->nodeValue ) ) && XML_TEXT_NODE !== $original_child_node->nodeType ) {
 				$textNode = $original_node->ownerDocument->createTextNode( $encoded_child_node->nodeValue );
 				$original_node->insertBefore( $textNode, $original_child_node->nextSibling );
@@ -437,9 +525,18 @@ class ETM_Machine_Translator {
 		if ( XML_TEXT_NODE === $original_node->nodeType ) {
 			$original_node->nodeValue = $encoded_node->nodeValue;
 		}
+
 		return $original_node;
 	}
 
+	/**
+	 * Restores spaces around placeholders in translated XML strings that were removed by the MT provider.
+	 *
+	 * @param array $original_xml_values An array of original XML strings.
+	 * @param array $translated_xml_values An array of translated XML strings.
+	 * @param array $placeholders An array of placeholders to be restored.
+	 * @return array An array of translated XML strings with restored spaces.
+	 */
 	private function restore_spaces_around_placeholders( $original_xml_values, $translated_xml_values, $placeholders ) {
 		$original_xml   = implode( $this->translation_delimiter, $original_xml_values );
 		$translated_xml = implode( $this->translation_delimiter, $translated_xml_values );
@@ -447,21 +544,27 @@ class ETM_Machine_Translator {
 		foreach ( $placeholders as $key ) {
 			$original_pos    = strpos( $original_xml, $key );
 			$translation_pos = strpos( $translated_xml, $key );
+
 			if ( $original_pos > -1 && $translation_pos > -1 ) {
 				$original_char_before    = substr( $original_xml, $original_pos - 1, 1 );
 				$translation_char_before = substr( $translated_xml, $translation_pos - 1, 1 );
+
 				if ( ctype_space( $original_char_before ) && ! ctype_space( $translation_char_before ) ) {
 					$translated_xml = str_replace( $key, $original_char_before . $key, $translated_xml );
 					$translation_pos++;
 				}
+
 				$original_char_after    = substr( $original_xml, $original_pos + strlen( $key ), 1 );
 				$translation_char_after = substr( $translated_xml, $translation_pos + strlen( $key ), 1 );
+
 				if ( ctype_space( $original_char_after ) && ! ctype_space( $translation_char_after ) ) {
 					$translated_xml = str_replace( $key, $key . $original_char_after, $translated_xml );
 				}
+
 				$translation_char_after      = substr( $translated_xml, $translation_pos + strlen( $key ), 1 );
 				$original_two_chars_after    = substr( $original_xml, $original_pos + strlen( $key ), 2 );
 				$translation_two_chars_after = substr( $translated_xml, $translation_pos + strlen( $key ), 2 );
+
 				if ( in_array( $original_two_chars_after, $this->punt_preceding_space, true ) && ! in_array( $translation_two_chars_after, $this->punt_preceding_space, true ) && ! ctype_space( $translation_char_after ) ) {
 					if ( trim( $original_two_chars_after ) === $translation_char_after ) {
 						$translated_xml = str_replace( $key . $translation_char_after, $key . $original_two_chars_after, $translated_xml );
@@ -471,39 +574,72 @@ class ETM_Machine_Translator {
 				}
 			}
 		}
+
 		return explode( $this->translation_delimiter, $translated_xml );
 	}
 
+	/**
+	 * Wraps a string with HTML tags to be used in the translation process.
+	 *
+	 * @param string $string The string to be wrapped.
+	 * @return string The string wrapped with HTML tags.
+	 */
 	private function wrap_as_html( $string ) {
 		return $this->html_wrapper_prefix . $string . $this->html_wrapper_suffix;
 	}
 
+	/**
+	 * Restores spaces in the translated string after translation.
+	 *
+	 * @param string $original The original string before translation.
+	 * @param string $translation The translated string with removed spaces.
+	 * @return string The translated string with restored spaces.
+	 */
 	private function str_restore_spaces_after_translation( $original, $translation ) {
 		$space  = ' ';
 		$result = $translation;
+
 		if ( strlen( $original ) > 0 && strlen( $translation ) > 0 ) {
 			if ( $original[0] == $space && $translation[0] != $space ) {
 				$result = $space . $translation;
 			}
+
 			if ( str_ends_with( $original, $space ) && ! str_ends_with( $translation, $space ) ) {
 				$result = $result . $space;
 			}
+
 			if ( in_array( substr( $original, 0, 2 ), $this->punt_preceding_space ) && ! in_array( substr( $translation, 0, 2 ), $this->punt_preceding_space ) ) {
 				$result = substr( $original, 0, 2 ) . ltrim( $translation );
 			}
 		}
+
 		return $result;
 	}
 
+	/**
+	 * Restores spaces in an array of translated strings after translation.
+	 *
+	 * @param array $originals An array of original strings before translation.
+	 * @param array $translations An array of translated strings with removed spaces.
+	 * @return array An array of translated strings with restored spaces.
+	 */
 	private function arr_restore_spaces_after_translation( $originals, $translations ): array {
 		$results = array();
+
 		for ( $i = 0; $i < count( $originals ); $i++ ) {
 			$res       = $this->str_restore_spaces_after_translation( $originals[ $i ], $translations[ $i ] );
 			$results[] = $res;
 		}
+
 		return $results;
 	}
 
+	/**
+	 * Loads HTML content into a DOMDocument object.
+	 *
+	 * @param string $html The HTML content to be loaded.
+	 * @return \DOMDocument The DOMDocument object representing the loaded HTML content.
+	 */
 	private function loadHtml( $html ) {
 		$document = <<<EOD
 		<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
@@ -513,8 +649,7 @@ class ETM_Machine_Translator {
 		</html>
 		EOD;
 
-		// PHP's \DOMDocument::saveXML() encodes carriage returns as &#13; so
-		// normalize all newlines to line feeds.
+		// PHP's \DOMDocument::saveXML() encodes carriage returns as &#13; so normalize all newlines to line feeds.
 		$html = str_replace(
 			array(
 				"\r\n",
@@ -534,22 +669,32 @@ class ETM_Machine_Translator {
 				'!html' => $html,
 			)
 		);
-		$dom      = new \DOMDocument();
+
+		$dom = new \DOMDocument();
 
 		// Ignore warnings during HTML soup loading.
 		@$dom->loadHTML( $document, LIBXML_NOBLANKS );
+
 		return $dom;
 	}
 
+	/**
+	 * Gets an array of strings that need to be encoded before translation.
+	 *
+	 * @return array An array of strings to be encoded before translation.
+	 */
 	public static function get_strings_to_encode_before_translation(): array {
 		$result  = array();
 		$letters = array( 's', 'd', 'f', 'u' );
+
 		foreach ( $letters as $l ) {
 			$result[] = "%$l";
+
 			for ( $i = 1; $i < 10; $i++ ) {
 				$result[] = "%$i\$$l";
 			}
 		}
+
 		return array_merge( $result, array( '%', '$', '#' ) );
 	}
 
@@ -567,21 +712,50 @@ class ETM_Machine_Translator {
 		return $etm_exclude_words_from_automatic_translation;
 	}
 
+	/**
+	 * Sorts an array based on the length of its elements in descending order.
+	 *
+	 * @param array $a The first element for comparison.
+	 * @param array $b The second element for comparison.
+	 * @return int Returns a negative value if $b has a greater length than $a,
+	 *             a positive value if $a has a greater length than $b,
+	 *             or zero if they have equal lengths.
+	 */
 	public function sort_array( $a, $b ) {
 		return strlen( $b ) - strlen( $a );
 	}
 
-
+	/**
+	 * Overridable function for testing requests.
+	 */
 	public function test_request(){}
 
+	/**
+	 * Retrieves the API key.
+	 *
+	 * @return false Returns false by default, indicating that no API key is available.
+	 */
 	public function get_api_key() {
 		return false;
 	}
 
+	/**
+	 * Performs extra validations on the translation request.
+	 *
+	 * @param string $to_language The target language code for translation.
+	 * @return bool Returns true if the extra validations pass, false otherwise.
+	 */
 	public function extra_request_validations( $to_language ) {
 		return true;
 	}
 
+	/**
+	 * Excludes special symbols from translation in an array of strings.
+	 *
+	 * @param array  $array   The array of symbols to exclude.
+	 * @param string $strings The string to check for the presence of symbols.
+	 * @return array Returns the updated array with excluded symbols.
+	 */
 	public function exclude_special_symbol_from_translation( $array, $strings ) {
 		$float_array_symbols = array( 'd', 's', 'e', 'E', 'f', 'F', 'g', 'G', 'h', 'H', 'u' );
 		foreach ( $float_array_symbols as $float_array_symbol ) {
@@ -595,6 +769,11 @@ class ETM_Machine_Translator {
 		return $array;
 	}
 
+	/**
+	 * Retrieves all domains from the translation engine.
+	 *
+	 * @return array Returns an array of domain names.
+	 */
 	public function get_all_domains() {
 		$engine_name    = $this->settings['etm_machine_translation_settings']['translation-engine'];
 		$option_name    = "etm_mt_domains_$engine_name";
@@ -615,6 +794,12 @@ class ETM_Machine_Translator {
 }
 
 add_filter( 'http_request_timeout', 'wp9838c_timeout_extend' );
+/**
+ * Adjust request timeout
+ *
+ * @param int $time Current timeout.
+ * @return int
+ */
 function wp9838c_timeout_extend( $time ) {
 	if ( is_engine_etranslation() ) {
 		return ETM_HTTP_REQUEST_TIMEOUT;
@@ -637,13 +822,23 @@ function etm_custom_curl_opts( $handle ) {
 
 // Setting custom timeout in HTTP request args
 add_filter( 'http_request_args', 'etm_custom_http_request_args', 9999, 1 );
+/**
+ * Modifies request timeout if engine is eTranslation.
+ *
+ * @param object $r request object.
+ * @return object
+ */
 function etm_custom_http_request_args( $r ) {
 	if ( is_engine_etranslation() ) {
 		$r['timeout'] = ETM_HTTP_REQUEST_TIMEOUT;
 	}
 	return $r;
 }
-
+/**
+ * Checks if selected MT engine is eTranslation.
+ *
+ * @return boolean
+ */
 function is_engine_etranslation() {
 	$etm      = ETM_eTranslation_Multilingual::get_etm_instance();
 	$settings = $etm->get_component( 'settings' )->get_settings();

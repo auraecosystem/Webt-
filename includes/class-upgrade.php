@@ -7,7 +7,9 @@
  */
 class ETM_Upgrade {
 
+	/* @var array */
 	protected $settings;
+	/* @var wpdb */
 	protected $db;
 	/* @var ETM_Query */
 	protected $etm_query;
@@ -28,8 +30,8 @@ class ETM_Upgrade {
 	 * Register Settings subpage for eTranslation Multilingual
 	 */
 	public function register_menu_page() {
-		add_submenu_page( 'ETMHidden', 'eTranslation Multilingual Remove Duplicate Rows', 'ETMHidden', apply_filters( 'etm_settings_capability', 'manage_options' ), 'etm_remove_duplicate_rows', array( $this, 'etm_remove_duplicate_rows' ) );
-		add_submenu_page( 'ETMHidden', 'eTranslation Multilingual Update Database', 'ETMHidden', apply_filters( 'etm_settings_capability', 'manage_options' ), 'etm_update_database', array( $this, 'etm_update_database_page' ) );
+		add_submenu_page( 'ETMHidden', 'WEB-T – eTranslation Multilingual Remove Duplicate Rows', 'ETMHidden', apply_filters( 'etm_settings_capability', 'manage_options' ), 'etm_remove_duplicate_rows', array( $this, 'etm_remove_duplicate_rows' ) );
+		add_submenu_page( 'ETMHidden', 'WEB-T – eTranslation Multilingual Update Database', 'ETMHidden', apply_filters( 'etm_settings_capability', 'manage_options' ), 'etm_update_database', array( $this, 'etm_update_database_page' ) );
 	}
 
 	/**
@@ -313,12 +315,21 @@ class ETM_Upgrade {
 
 		// maybe change notice color to blue #28B1FF
 		$html  = '<div id="message" class="updated">';
-		$html .= '<p><strong>' . esc_html__( 'eTranslation Multilingual data update', 'etranslation-multilingual' ) . '</strong> &#8211; ' . esc_html__( 'We need to update your translations database to the latest version.', 'etranslation-multilingual' ) . '</p>';
+		$html .= '<p><strong>' . esc_html__( 'WEB-T – eTranslation Multilingual data update', 'etranslation-multilingual' ) . '</strong> &#8211; ' . esc_html__( 'We need to update your translations database to the latest version.', 'etranslation-multilingual' ) . '</p>';
 		$html .= '<p class="submit"><a href="' . esc_url( $url ) . '" onclick="return confirm( \'' . __( 'IMPORTANT: It is strongly recommended to first backup the database!\nAre you sure you want to continue?', 'etranslation-multilingual' ) . '\');" class="button-primary">' . esc_html__( 'Run the updater', 'etranslation-multilingual' ) . '</a></p>';
 		$html .= '</div>';
 		escape_and_echo_html( $html );
 	}
 
+	/**
+	 * Run the database optimization successfully.
+	 *
+	 * @param string|null $language_code The language code (optional).
+	 * @param int|null    $inferior_size The inferior size (optional).
+	 * @param int|null    $batch_size The batch size (optional).
+	 *
+	 * @return bool Returns true.
+	 */
 	public function etm_successfully_run_database_optimization( $language_code = null, $inferior_size = null, $batch_size = null ) {
 		delete_option( 'etm_show_error_db_message' );
 
@@ -326,6 +337,9 @@ class ETM_Upgrade {
 	}
 
 
+	/**
+	 * Show an admin error message if needed.
+	 */
 	public function show_admin_error_message() {
 		if ( ( isset( $_GET['page'] ) && $_GET['page'] == 'etm_update_database' ) ) {
 			return;
@@ -338,6 +352,9 @@ class ETM_Upgrade {
 
 	}
 
+	/**
+	 * Display the admin error message for database optimization failure.
+	 */
 	public function etm_admin_notice_error_database() {
 
 		echo '<div class="notice notice-error is-dismissible">
@@ -346,6 +363,9 @@ class ETM_Upgrade {
 
 	}
 
+	/**
+	 * Display the admin error message for database optimization failure.
+	 */
 	public function etm_update_database_page() {
 		require_once ETM_PLUGIN_DIR . 'partials/etm-update-database.php';
 	}
@@ -382,9 +402,9 @@ class ETM_Upgrade {
 				}
 			}
 			if ( empty( $_REQUEST['etm_updb_action'] ) ) {
-				$back_to_settings_button = '<p><a href="' . site_url( 'wp-admin/options-general.php?page=etranslation-multilingual' ) . '"> <input type="button" value="' . esc_html__( 'Back to eTranslation Multilingual Settings', 'etranslation-multilingual' ) . '" class="button-primary"></a></p>';
+				$back_to_settings_button = '<p><a href="' . site_url( 'wp-admin/options-general.php?page=webt-etranslation-multilingual' ) . '"> <input type="button" value="' . esc_html__( 'Back to WEB-T – eTranslation Multilingual Settings', 'etranslation-multilingual' ) . '" class="button-primary"></a></p>';
 				// finished successfully
-				emt_safe_json_send(
+				etm_safe_json_send(
 					array(
 						'etm_update_completed' => 'yes',
 						'progress_message'     => '<p><strong>' . __( 'Successfully updated database!', 'etranslation-multilingual' ) . '</strong></p>' . $back_to_settings_button,
@@ -495,7 +515,7 @@ class ETM_Upgrade {
 	}
 
 	public function stop_and_print_error( $error_message ) {
-		$back_to_settings_button = '<p><a href="' . site_url( 'wp-admin/options-general.php?page=etranslation-multilingual' ) . '"> <input type="button" value="' . __( 'Back to eTranslation Multilingual Settings', 'etranslation-multilingual' ) . '" class="button-primary"></a></p>';
+		$back_to_settings_button = '<p><a href="' . site_url( 'wp-admin/options-general.php?page=webt-etranslation-multilingual' ) . '"> <input type="button" value="' . __( 'Back to WEB-T – eTranslation Multilingual Settings', 'etranslation-multilingual' ) . '" class="button-primary"></a></p>';
 		$query_arguments         = array(
 			'etm_update_completed' => 'yes',
 			'progress_message'     => '<p><strong>' . $error_message . '</strong></strong></p>' . $back_to_settings_button,
@@ -584,6 +604,15 @@ class ETM_Upgrade {
 		}
 	}
 
+	/**
+	 * Cleanup
+	 *
+	 * @param string $language_code     Language code of the table
+	 * @param int    $inferior_limit       Omit first X rows
+	 * @param int    $batch_size           How many rows to query
+	 *
+	 * @return bool
+	 */
 	public function etm_updated_database_original_id_cleanup_166( $language_code, $inferior_limit, $batch_size ) {
 		if ( ! $this->etm_query ) {
 			$etm = ETM_eTranslation_Multilingual::get_etm_instance();
@@ -622,6 +651,11 @@ class ETM_Upgrade {
 	}
 
 
+	/**
+	 * Set options
+	 *
+	 * @return void
+	 */
 	public function etm_prepare_options_for_database_optimization() {
 		if ( ! current_user_can( 'manage_options' ) ) {
 			return;
@@ -751,7 +785,8 @@ class ETM_Upgrade {
 	}
 
 	/**
-	 *
+	 * Set the "force_slash_at_end_of_links" option in the advanced settings.
+	 * If the option does not exist, it will be added with the value "yes".
 	 */
 	private function set_force_slash_at_end_of_links() {
 		$etm          = ETM_eTranslation_Multilingual::get_etm_instance();
@@ -766,6 +801,10 @@ class ETM_Upgrade {
 
 	}
 
+		/**
+		 * Add the ISO code to the custom language code in the advanced settings.
+		 * If the custom language code does not exist, it will be set to the custom language ISO code.
+		 */
 	public function add_iso_code_to_language_code() {
 		$etm          = ETM_eTranslation_Multilingual::get_etm_instance();
 		$etm_settings = $etm->get_component( 'settings' );
@@ -780,11 +819,17 @@ class ETM_Upgrade {
 		}
 	}
 
+	/**
+	 * Create opposite LS option by filtering the 'wp_loaded' hook and calling 'call_create_menu_entries'.
+	 */
 	public function create_opposite_ls_option() {
 
 		add_filter( 'wp_loaded', array( $this, 'call_create_menu_entries' ) );
 	}
 
+	/**
+	 * Call 'create_menu_entries' from ETM_Settings instance to create menu entries for publish languages.
+	 */
 	public function call_create_menu_entries() {
 		$etm          = ETM_eTranslation_Multilingual::get_etm_instance();
 		$etm_settings = $etm->get_component( 'settings' );
@@ -793,6 +838,10 @@ class ETM_Upgrade {
 		$etm_settings->create_menu_entries( $settings['publish-languages'] );
 	}
 
+	/**
+	 * Remove duplicate original strings in the database.
+	 * This method renames the original strings table, checks the original table, and updates options related to this process.
+	 */
 	public function etm_remove_duplicate_original_strings() {
 		if ( ! $this->etm_query ) {
 			$etm = ETM_eTranslation_Multilingual::get_etm_instance();
@@ -811,6 +860,16 @@ class ETM_Upgrade {
 
 	}
 
+	/**
+	 * Regenerate the original meta table for a specific language.
+	 * It returns true if the regeneration is complete for the given batch size.
+	 *
+	 * @param string $language_code The language code to regenerate the table for.
+	 * @param int    $inferior_limit The inferior limit.
+	 * @param int    $batch_size The batch size.
+	 *
+	 * @return bool True if the regeneration is complete for the given batch size, false otherwise.
+	 */
 	public function etm_regenerate_original_meta_table( $language_code, $inferior_limit, $batch_size ) {
 
 		if ( $language_code != $this->settings['default-language'] ) {
@@ -833,7 +892,16 @@ class ETM_Upgrade {
 			return false;
 		}
 	}
-
+	/**
+	 * Clean the original meta table for a specific language.
+	 * It returns true if the cleaning is complete for the given batch size.
+	 *
+	 * @param string $language_code The language code to clean the table for.
+	 * @param int    $inferior_limit The inferior limit.
+	 * @param int    $batch_size The batch size.
+	 *
+	 * @return bool True if affected rows > 0.
+	 */
 	public function etm_clean_original_meta_table( $language_code, $inferior_limit, $batch_size ) {
 		if ( $language_code != $this->settings['default-language'] ) {
 			// perform regeneration of original meta table only once

@@ -7,10 +7,15 @@
  */
 class ETM_Languages{
 
+	/* @var array */
   	protected $languages = array();
+	/* @var array */
 	protected $wp_languages;
+	/* @var array */
 	protected $wp_languages_backup = array();
+	/* @var array */
 	protected $settings;
+	/* @var boolean */
 	protected $is_admin_request;
 
 

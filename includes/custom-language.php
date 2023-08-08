@@ -155,7 +155,7 @@ function etm_verify_custom_language_codes($is_correct_code, $settings){
                     $is_correct_code = false;
 
                     return array(
-                        'message' => esc_html__('The Language code of the added custom language is invalid.','etranslation-multilingual'),
+                        'message' => esc_html__( 'The Language code of the added custom language is invalid. Please check allowed value description below!','etranslation-multilingual' ),
                         'correct_code' => $is_correct_code
                     );
                 }
@@ -170,7 +170,7 @@ function etm_verify_custom_language_codes($is_correct_code, $settings){
                     $is_correct_code = false;
 
                     return array(
-                        'message' => esc_html__('The Automatic Translation Code of the added custom language is invalid.', 'etranslation-multilingual'),
+                        'message' => esc_html__( 'The Automated Translation Code of the added custom language is invalid. Please check allowed value description below!', 'etranslation-multilingual' ),
                         'correct_code' => $is_correct_code
                     );
                 }
@@ -182,7 +182,7 @@ function etm_verify_custom_language_codes($is_correct_code, $settings){
         if (empty($item)) {
             $is_correct_code = false;
             return array(
-                'message'      => esc_html__('The Language code of the added custom language cannot be empty.', 'etranslation-multilingual'),
+                'message'      => esc_html__( 'The Language code of the added custom language cannot be empty. Please provide language code for each custom language!', 'etranslation-multilingual' ),
                 'correct_code' => $is_correct_code
             );
         }

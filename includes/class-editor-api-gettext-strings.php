@@ -1,5 +1,8 @@
 <?php
 
+/**
+ * Editor API for gettext string class
+ */
 class ETM_Editor_Api_Gettext_Strings {
 
 	/* @var ETM_Query */
@@ -12,7 +15,7 @@ class ETM_Editor_Api_Gettext_Strings {
 	protected $translation_manager;
 
 	/**
-	 * ETM_Translation_Manager constructor.
+	 * ETM_Editor_Api_Gettext_Strings constructor.
 	 *
 	 * @param array $settings       Settings option.
 	 */
@@ -56,7 +59,7 @@ class ETM_Editor_Api_Gettext_Strings {
 							$original_ids[] = (int) $current_language_string['ot_id'];
 						}
 					}
-					emt_safe_json_send(
+					etm_safe_json_send(
 						array(
 							'originalIds' => $original_ids,
 						)
@@ -120,6 +123,6 @@ class ETM_Editor_Api_Gettext_Strings {
 				do_action( 'etm_save_editor_translations_gettext_strings', $update_strings, $this->settings );
 			}
 		}
-		emt_safe_json_send( $update_strings );
+		etm_safe_json_send( $update_strings );
 	}
 }

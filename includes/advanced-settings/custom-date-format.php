@@ -1,11 +1,14 @@
 <?php
+
+add_filter( 'etm_register_advanced_settings', 'etm_register_language_date_format', 1205 );
 /**
  * Register advanced configuration option for custom date formatting for every translated language
  * The settings uses the 'input_array' advanced setting
  * Saves as a key-value pair
  *
+ * @param array $settings_array The array of existing settings.
+ * @return array The updated array of settings.
  */
-add_filter( 'etm_register_advanced_settings', 'etm_register_language_date_format', 1205 );
 function etm_register_language_date_format( $settings_array ){
 
 	$settings_array[] = array(

@@ -1,6 +1,10 @@
 <?php
 
-
+/**
+ * Class ETM_String_Translation_API_Regular
+ *
+ * This class provides an API for regular string translation functionality.
+ */
 class ETM_String_Translation_API_Regular {
 	protected $type = 'regular';
 	protected $helper;
@@ -11,6 +15,9 @@ class ETM_String_Translation_API_Regular {
 		$this->helper = new ETM_String_Translation_Helper();
 	}
 
+	/**
+	 * Retrieves translated strings from the database and sends them as JSON response.
+	 */
 	public function get_strings() {
 
 		$etm          = ETM_eTranslation_Multilingual::get_etm_instance();
@@ -42,7 +49,7 @@ class ETM_String_Translation_API_Regular {
 		} else {
 			$dictionary_by_original = array();
 		}
-		emt_safe_json_send(
+		etm_safe_json_send(
 			array(
 				'dictionary' => $dictionary_by_original,
 				'totalItems' => $originals_results['total_item_count'],

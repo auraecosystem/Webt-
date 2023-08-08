@@ -77,6 +77,7 @@
     display: inline-block;
 }
 .etm-language-switcher:focus .etm-ls-shortcode-current-language,
+.etm-language-switcher:focus-within .etm-ls-shortcode-current-language,
 .etm-language-switcher:hover .etm-ls-shortcode-current-language{
     visibility: hidden;
 }
@@ -96,6 +97,7 @@
 }
 
 .etm-language-switcher:focus .etm-ls-shortcode-language,
+.etm-language-switcher:focus-within .etm-ls-shortcode-language,
 .etm-language-switcher:hover .etm-ls-shortcode-language{
     visibility: visible;
     max-height: 250px;

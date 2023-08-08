@@ -126,11 +126,13 @@ body.admin-bar #etm-floater-ls.etm-top-left{
 
 
 #etm-floater-ls:focus #etm-floater-ls-current-language,
+#etm-floater-ls:focus-within #etm-floater-ls-current-language,
 #etm-floater-ls:hover #etm-floater-ls-current-language {
     display: none;
 }
 
 #etm-floater-ls:focus #etm-floater-ls-language-list,
+#etm-floater-ls:focus-within #etm-floater-ls-language-list,
 #etm-floater-ls:hover #etm-floater-ls-language-list {
     display: block;
 }

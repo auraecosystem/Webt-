@@ -6,17 +6,54 @@
  * Handles Gettext strings
  */
 class ETM_Gettext_Manager {
+	 /**
+	  * The plugin settings.
+	  *
+	  * @var array
+	  */
 	protected $settings;
-	/** @var ETM_Query */
-	protected $etm_query;
-	/** @var ETM_Process_Gettext */
-	protected $process_gettext;
-	/** @var ETM_Plural_Forms */
-	protected $plural_forms;
-	protected $machine_translator;
-	protected $url_converter;
-	protected $is_admin_request = null;
 
+	/**
+	 * Instance of ETM_Query class.
+	 *
+	 * @var ETM_Query
+	 */
+	protected $etm_query;
+
+	/**
+	 * Instance of ETM_Process_Gettext class.
+	 *
+	 * @var ETM_Process_Gettext
+	 */
+	protected $process_gettext;
+
+	/**
+	 * Instance of ETM_Plural_Forms class.
+	 *
+	 * @var ETM_Plural_Forms
+	 */
+	protected $plural_forms;
+
+	/**
+	 * Instance of ETM_Machine_Translator class.
+	 *
+	 * @var ETM_Machine_Translator
+	 */
+	protected $machine_translator;
+
+	/**
+	 * Instance of ETM_Url_Converter class.
+	 *
+	 * @var ETM_Url_Converter
+	 */
+	protected $url_converter;
+
+	/**
+	 * A flag indicating if the current request is from the admin area or not.
+	 *
+	 * @var bool|null
+	 */
+	protected $is_admin_request = null;
 
 	/**
 	 * ETM_Gettext_Manager constructor.
@@ -29,6 +66,13 @@ class ETM_Gettext_Manager {
 		$this->process_gettext = new ETM_Process_Gettext( $this->settings, $this->plural_forms );
 	}
 
+	/**
+	 * Get the specified component of ETM_Gettext_Manager.
+	 *
+	 * @param string $component The component to retrieve.
+	 *
+	 * @return mixed|null The instance of the requested component if found, null otherwise.
+	 */
 	public function get_gettext_component( $component ) {
 		return $this->$component;
 	}
@@ -78,11 +122,11 @@ class ETM_Gettext_Manager {
 		/* on ajax hooks from frontend that have the init hook ( we found WooCommerce has it ) apply it earlier */
 		if ( $is_ajax_on_frontend || apply_filters( 'etm_apply_gettext_early', false ) ) {
 			add_action( 'wp_loaded', array( $this, 'apply_gettext_filter' ) );
-		} else {//otherwise start from the wp_head hook
+		} else { // otherwise start from the wp_head hook
 			add_action( 'wp_head', array( $this, 'apply_gettext_filter' ), 100 );
 		}
 
-		//if we have woocommerce installed and it is not an ajax request add a gettext hook starting from wp_loaded and remove it on wp_head
+		// if we have woocommerce installed and it is not an ajax request add a gettext hook starting from wp_loaded and remove it on wp_head
 		if ( class_exists( 'WooCommerce' ) && ! $is_ajax_on_frontend && ! apply_filters( 'etm_apply_gettext_early', false ) ) {
 			// WooCommerce launches some ajax calls before wp_head, so we need to apply_gettext_filter earlier to catch them
 			add_action( 'wp_loaded', array( $this, 'apply_woocommerce_gettext_filter' ), 19 );
@@ -92,7 +136,7 @@ class ETM_Gettext_Manager {
 	/* apply the gettext filter here */
 	public function apply_gettext_filter() {
 
-		//if we have wocommerce installed remove te hook that was added on wp_loaded
+		// if we have wocommerce installed remove te hook that was added on wp_loaded
 		if ( class_exists( 'WooCommerce' ) ) {
 			// WooCommerce launches some ajax calls before wp_head, so we need to apply_gettext_filter earlier to catch them
 			remove_action( 'wp_loaded', array( $this, 'apply_woocommerce_gettext_filter' ), 19 );
@@ -102,10 +146,22 @@ class ETM_Gettext_Manager {
 
 	}
 
+	/**
+	 * Applies WooCommerce gettext filter.
+	 *
+	 * This method calls the `call_gettext_filters` method with the prefix 'woocommerce_'.
+	 */
 	public function apply_woocommerce_gettext_filter() {
 		$this->call_gettext_filters( 'woocommerce_' );
 	}
 
+	/**
+	 * Checks if processing gettext is needed.
+	 *
+	 * This method checks if gettext strings should be processed based on certain conditions.
+	 *
+	 * @return bool Returns true if processing gettext is needed, otherwise false.
+	 */
 	public function processing_gettext_is_needed() {
 		global $pagenow;
 
@@ -117,30 +173,38 @@ class ETM_Gettext_Manager {
 			$this->is_admin_request = $this->url_converter->is_admin_request();
 		}
 
-		// Do not process gettext strings on wp-login pages. Do not process strings in admin area except for when when is_ajax_on_frontend. Do not process gettext strings when is rest api from admin url referer. Do not process gettext on xmlrpc.pho
+		// Do not process gettext strings on wp-login pages. Do not process strings in admin area except for when is_ajax_on_frontend. Do not process gettext strings when is rest api from admin url referer. Do not process gettext on xmlrpc.php.
 		return ( ( $pagenow != 'wp-login.php' ) && ( ! is_admin() || $this::is_ajax_on_frontend() ) && ! $this->is_admin_request && $pagenow != 'xmlrpc.php' );
 	}
 
+	/**
+	 * Calls gettext filters with a given prefix.
+	 *
+	 * This method calls the `process_gettext_strings_no_context`, `process_gettext_strings_with_context`, `process_ngettext_strings`, and `process_ngettext_strings_with_context` methods of the `process_gettext` object with the specified prefix.
+	 *
+	 * @param string $prefix The prefix to be used for the gettext filters.
+	 */
 	public function call_gettext_filters( $prefix = '' ) {
 		if ( $this->processing_gettext_is_needed() ) {
-			add_filter( 'gettext', array(
-				$this->process_gettext,
-				$prefix . 'process_gettext_strings_no_context'
-			), 100, 3 );
-			add_filter( 'gettext_with_context', array(
-				$this->process_gettext,
-				$prefix . 'process_gettext_strings_with_context'
-			), 100, 4 );
+			add_filter( 'gettext', array( $this->process_gettext, $prefix . 'process_gettext_strings_no_context' ), 100, 3 );
+			add_filter( 'gettext_with_context', array( $this->process_gettext, $prefix . 'process_gettext_strings_with_context' ), 100, 4 );
 			add_filter( 'ngettext', array( $this->process_gettext, $prefix . 'process_ngettext_strings' ), 100, 5 );
-			add_filter( 'ngettext_with_context', array(
-				$this->process_gettext,
-				$prefix . 'process_ngettext_strings_with_context'
-			), 100, 6 );
+			add_filter( 'ngettext_with_context', array( $this->process_gettext, $prefix . 'process_ngettext_strings_with_context' ), 100, 6 );
 
 			do_action( 'etm_call_gettext_filters' );
 		}
 	}
 
+	/**
+	 * Checks if the specified domain is loaded in the given locale.
+	 *
+	 * This method checks if the specified domain is loaded in the provided locale.
+	 *
+	 * @param string $domain The domain to check.
+	 * @param string $locale The locale to check.
+	 *
+	 * @return bool Returns true if the domain is loaded in the locale, otherwise false.
+	 */
 	public function is_domain_loaded_in_locale( $domain, $locale ) {
 		$localemo = $locale . '.mo';
 		$length   = strlen( $localemo );
@@ -149,9 +213,8 @@ class ETM_Gettext_Manager {
 		if ( isset( $l10n[ $domain ] ) && is_object( $l10n[ $domain ] ) && method_exists( $l10n[ $domain ], 'get_filename' ) ) {
 			$mo_filename = $l10n[ $domain ]->get_filename();
 
-			if ( is_string($mo_filename) ) {
-
-				// $mo_filename does not end with string $locale
+			if ( is_string( $mo_filename ) ) {
+				// $mo_filename does not end with the string $locale.
 				if ( substr( strtolower( $mo_filename ), -$length ) == strtolower( $localemo ) ) {
 					return true;
 				} else {
@@ -161,17 +224,21 @@ class ETM_Gettext_Manager {
 			return true;
 		}
 
-		// if something is not as expected, return true so that we do not interfere
+		// If something is not as expected, return true so that we do not interfere.
 		return true;
 	}
 
+	/**
+	 * Verifies the locale of loaded text domains.
+	 *
+	 * This method verifies the locale of loaded text domains and reloads the text domain files if needed.
+	 */
 	public function verify_locale_of_loaded_textdomain() {
 		global $l10n;
 		if ( ! empty( $l10n ) && is_array( $l10n ) ) {
 
 			$reload_domains = array();
 			$locale         = get_locale();
-
 
 			foreach ( $l10n as $domain => $item ) {
 				if ( ! $this->is_domain_loaded_in_locale( $domain, $locale ) ) {
@@ -191,12 +258,13 @@ class ETM_Gettext_Manager {
 			}
 		}
 
-		// do this function only once per execution. The init hook can be called more than once
+		// Do this function only once per execution. The init hook can be called more than once.
 		remove_action( 'etm_call_gettext_filters', array( $this, 'verify_locale_of_loaded_textdomain' ) );
 	}
 
 	/**
 	 * Function that determines if an ajax request came from the frontend
+	 *
 	 * @return bool
 	 */
 	static function is_ajax_on_frontend() {
@@ -207,9 +275,9 @@ class ETM_Gettext_Manager {
 		}
 
 		$etm           = ETM_eTranslation_Multilingual::get_etm_instance();
-		$url_converter = $etm->get_component( "url_converter" );
+		$url_converter = $etm->get_component( 'url_converter' );
 
-		//check here for wp ajax or woocommerce ajax
+		// check here for wp ajax or woocommerce ajax
 		if ( ( defined( 'DOING_AJAX' ) && DOING_AJAX ) || ( defined( 'WC_DOING_AJAX' ) && WC_DOING_AJAX ) ) {
 			$referer = '';
 			if ( ! empty( $_REQUEST['_wp_http_referer'] ) ) {
@@ -235,7 +303,7 @@ class ETM_Gettext_Manager {
 
 			}
 
-			//if the request did not come from the admin set propper variables for the request (being processed in ajax they got lost) and return true
+			// if the request did not come from the admin set propper variables for the request (being processed in ajax they got lost) and return true
 			if ( ( strpos( $referer, admin_url() ) === false ) ) {
 				ETM_Gettext_Manager::set_vars_in_frontend_ajax_request( $referer );
 
@@ -277,7 +345,7 @@ class ETM_Gettext_Manager {
 		if ( empty( $ETM_LANGUAGE ) ) {
 			$settings_obj = new ETM_Settings();
 			$settings     = $settings_obj->get_settings();
-			$ETM_LANGUAGE = $settings["default-language"];
+			$ETM_LANGUAGE = $settings['default-language'];
 		}
 	}
 
@@ -299,14 +367,15 @@ class ETM_Gettext_Manager {
 			// machine translate new strings
 			if ( $this->machine_translator->is_available( array( $source_language, $ETM_LANGUAGE ) ) ) {
 
-				/* Transform associative array into ordered numeric array. We need to keep keys numeric and ordered because $new_strings and $machine_strings depend on it.
+				/*
+				 Transform associative array into ordered numeric array. We need to keep keys numeric and ordered because $new_strings and $machine_strings depend on it.
 				 * Array was constructed as associative with db ids as keys to avoid duplication.
 				 */
 				$etm_gettext_strings_for_machine_translation = array_values( $etm_gettext_strings_for_machine_translation );
 
 				$new_strings = array();
 				foreach ( $etm_gettext_strings_for_machine_translation as $etm_gettext_string_for_machine_translation ) {
-					$new_strings[] = ( $etm_gettext_string_for_machine_translation['original_plural'] && (int)$etm_gettext_string_for_machine_translation['plural_form'] > 0 ) ? $etm_gettext_string_for_machine_translation['original_plural'] : $etm_gettext_string_for_machine_translation['original'];
+					$new_strings[] = ( $etm_gettext_string_for_machine_translation['original_plural'] && (int) $etm_gettext_string_for_machine_translation['plural_form'] > 0 ) ? $etm_gettext_string_for_machine_translation['original_plural'] : $etm_gettext_string_for_machine_translation['original'];
 				}
 
 				if ( apply_filters( 'etm_gettext_allow_machine_translation', true, $source_language, $ETM_LANGUAGE, $new_strings, $etm_gettext_strings_for_machine_translation ) ) {
@@ -316,10 +385,10 @@ class ETM_Gettext_Manager {
 				}
 
 				foreach ( $new_strings as $key => $new_string ) {
-					if (isset($machine_strings[ $new_string ])) {
+					if ( isset( $machine_strings[ $new_string ] ) ) {
 						$etm_gettext_strings_for_machine_translation[ $key ]['translated'] = $machine_strings[ $new_string ];
 					} else {
-						$etm_gettext_strings_for_machine_translation[ $key ]['translated'] = "";
+						$etm_gettext_strings_for_machine_translation[ $key ]['translated'] = '';
 					}
 				}
 
@@ -344,7 +413,6 @@ class ETM_Gettext_Manager {
 		$dateformatstring = preg_replace( '/#!etmst#etm-gettext (.*?)#!etmen#/i', '', $dateformatstring );
 		$dateformatstring = preg_replace( '/#!etmst#(.?)\/etm-gettext#!etmen#/i', '', $dateformatstring );
 
-
 		global $wp_locale;
 		$i = $unixtimestamp;
 
@@ -360,12 +428,12 @@ class ETM_Gettext_Manager {
 			$datemeridiem         = $wp_locale->get_meridiem( date( 'a', $i ) );
 			$datemeridiem_capital = $wp_locale->get_meridiem( date( 'A', $i ) );
 			$dateformatstring     = ' ' . $dateformatstring;
-			$dateformatstring     = preg_replace( "/([^\\\])D/", "\\1" . backslashit( $dateweekday_abbrev ), $dateformatstring );
-			$dateformatstring     = preg_replace( "/([^\\\])F/", "\\1" . backslashit( $datemonth ), $dateformatstring );
-			$dateformatstring     = preg_replace( "/([^\\\])l/", "\\1" . backslashit( $dateweekday ), $dateformatstring );
-			$dateformatstring     = preg_replace( "/([^\\\])M/", "\\1" . backslashit( $datemonth_abbrev ), $dateformatstring );
-			$dateformatstring     = preg_replace( "/([^\\\])a/", "\\1" . backslashit( $datemeridiem ), $dateformatstring );
-			$dateformatstring     = preg_replace( "/([^\\\])A/", "\\1" . backslashit( $datemeridiem_capital ), $dateformatstring );
+			$dateformatstring     = preg_replace( '/([^\\\])D/', "\\1" . backslashit( $dateweekday_abbrev ), $dateformatstring );
+			$dateformatstring     = preg_replace( '/([^\\\])F/', "\\1" . backslashit( $datemonth ), $dateformatstring );
+			$dateformatstring     = preg_replace( '/([^\\\])l/', "\\1" . backslashit( $dateweekday ), $dateformatstring );
+			$dateformatstring     = preg_replace( '/([^\\\])M/', "\\1" . backslashit( $datemonth_abbrev ), $dateformatstring );
+			$dateformatstring     = preg_replace( '/([^\\\])a/', "\\1" . backslashit( $datemeridiem ), $dateformatstring );
+			$dateformatstring     = preg_replace( '/([^\\\])A/', "\\1" . backslashit( $datemeridiem_capital ), $dateformatstring );
 
 			$dateformatstring = substr( $dateformatstring, 1, strlen( $dateformatstring ) - 1 );
 		}
@@ -402,7 +470,6 @@ class ETM_Gettext_Manager {
 	 * @param $_context
 	 *
 	 * @return mixed
-	 *
 	 */
 	public function etm_strip_gettext_tags_from_esc_url( $good_protocol_url, $original_url, $_context ) {
 		if ( strpos( $good_protocol_url, '%20data-etmgettextoriginal=' ) !== false ) {
@@ -424,7 +491,6 @@ class ETM_Gettext_Manager {
 	 * @param string $context
 	 *
 	 * @return string
-	 *
 	 */
 	public function etm_sanitize_title( $title, $raw_title, $context ) {
 		// remove etm_tags before sanitization, because otherwise some characters (#,!,/, spaces ) are stripped later, and it becomes impossible to strip etm-gettext later
@@ -453,13 +519,12 @@ class ETM_Gettext_Manager {
 		if ( is_string( $string ) && strpos( $string, 'data-etmgettextoriginal=' ) !== false ) {
 			// final 'i' is for case insensitive. same for the 'i' in  str_ireplace
 			$string = preg_replace( '/ data-etmgettextoriginal=\d+#!etmen#/i', '', $string );
-			$string = preg_replace( '/data-etmgettextoriginal=\d+#!etmen#/i', '', $string );//sometimes it can be without space
+			$string = preg_replace( '/data-etmgettextoriginal=\d+#!etmen#/i', '', $string );// sometimes it can be without space
 			$string = str_ireplace( '#!etmst#etm-gettext', '', $string );
 			$string = str_ireplace( '#!etmst#/etm-gettext', '', $string );
 			$string = str_ireplace( '#!etmst#\/etm-gettext', '', $string );
 			$string = str_ireplace( '#!etmen#', '', $string );
 		}
-
 
 		return $string;
 	}
@@ -478,7 +543,7 @@ class ETM_Gettext_Manager {
 	 */
 	public function add_missing_language_file_translations( $dictionary, $language ) {
 
-		$etm_plural_forms    = $this->get_gettext_component( 'plural_forms' );
+		$etm_plural_forms = $this->get_gettext_component( 'plural_forms' );
 		if ( ! $this->etm_query ) {
 			$etm             = ETM_eTranslation_Multilingual::get_etm_instance();
 			$this->etm_query = $etm->get_component( 'query' );
@@ -492,7 +557,7 @@ class ETM_Gettext_Manager {
 
 				$translations = get_translations_for_domain( $current_string['domain'] );
 				$context      = ( $current_string['context'] === 'etm_context' ) ? null : $current_string['context'];
-				$translated = '';
+				$translated   = '';
 				if ( $current_string['original_plural'] ) {
 
 					// Insert translation for all other plural forms than the current one
@@ -507,7 +572,7 @@ class ETM_Gettext_Manager {
 								continue;
 							}
 							if ( $current_string['ot_id'] === $secondary_string['ot_id'] &&
-							     $secondary_string['plural_form'] == $plural_form_i
+								 $secondary_string['plural_form'] == $plural_form_i
 							) {
 								if ( $secondary_string['status'] == 0 ) {
 									$plural_form_id_translation_table = $secondary_string['id'];
@@ -522,15 +587,15 @@ class ETM_Gettext_Manager {
 
 							if ( $translated && $translated != $current_string['original'] && $translated != $current_string['original_plural'] ) {
 								$status = 2;
-							}else {
+							} else {
 								$translated = '';
-								$status = 0;
+								$status     = 0;
 							}
 							if ( $plural_form_id_translation_table ) {
 								if ( $translated ) {
 									$update_gettext_strings[] = array(
 										'id'         => $plural_form_id_translation_table,
-										'translated' => $translated
+										'translated' => $translated,
 									);
 								}
 							} else {
@@ -542,11 +607,10 @@ class ETM_Gettext_Manager {
 									'plural_form'     => $plural_form_i,
 									'status'          => $status,
 									'context'         => $current_string['context'],
-									'original_plural' => $current_string['original_plural']
+									'original_plural' => $current_string['original_plural'],
 								);
 							}
 						}
-
 					}
 
 					// Insert translation for this current string
@@ -571,7 +635,7 @@ class ETM_Gettext_Manager {
 							$update_gettext_strings[] = array(
 								'id'         => $current_string['id'],
 								'translated' => $translated,
-								'status'     => 2
+								'status'     => 2,
 							);
 						}
 					} else {
@@ -583,15 +647,14 @@ class ETM_Gettext_Manager {
 							'plural_form'     => (int) $current_string['plural_form'],
 							'status'          => $status,
 							'context'         => $current_string['context'],
-							'original_plural' => $current_string['original_plural']
+							'original_plural' => $current_string['original_plural'],
 						);
 					}
 				}
-
 			}
 			$gettext_insert_update = $this->etm_query->get_query_component( 'gettext_insert_update' );
-			$gettext_insert_update->insert_gettext_strings($insert_gettext_strings, $language);
-			$gettext_insert_update->update_gettext_strings($update_gettext_strings, $language, array('translated', 'id', 'status'));
+			$gettext_insert_update->insert_gettext_strings( $insert_gettext_strings, $language );
+			$gettext_insert_update->update_gettext_strings( $update_gettext_strings, $language, array( 'translated', 'id', 'status' ) );
 		}
 	}
 }

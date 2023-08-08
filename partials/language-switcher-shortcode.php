@@ -3,7 +3,7 @@ $current_language_preference = $this->add_shortcode_preferences( $shortcode_sett
 
 ?>
 <div class="etm_language_switcher_shortcode">
-<div class="etm-language-switcher etm-language-switcher-container" data-no-translation <?php echo ( isset( $_GET['etm-edit-translation'] ) && $_GET['etm-edit-translation'] == 'preview' ) ? 'data-etm-unpreviewable="etm-unpreviewable"' : ''; ?>>
+<div tabindex="0" aria-label="Select language" role="menu" class="etm-language-switcher etm-language-switcher-container" data-no-translation <?php echo ( isset( $_GET['etm-edit-translation'] ) && $_GET['etm-edit-translation'] == 'preview' ) ? 'data-etm-unpreviewable="etm-unpreviewable"' : ''; ?>>
 	<div class="etm-ls-shortcode-current-language">
 		<a href="#" class="etm-ls-shortcode-disabled-language etm-ls-disabled-language" title="<?php echo esc_attr( $current_language['name'] ); ?>" onclick="event.preventDefault()">
 			<?php escape_and_echo_html( $current_language_preference ); ?>
@@ -11,7 +11,7 @@ $current_language_preference = $this->add_shortcode_preferences( $shortcode_sett
 	</div>
 	<div class="etm-ls-shortcode-language">
 		<?php if ( apply_filters( 'etm_ls_shortcode_show_disabled_language', true, $current_language, $current_language_preference, $this->settings ) ) { ?>
-		<a href="#" class="etm-ls-shortcode-disabled-language etm-ls-disabled-language"  title="<?php echo esc_attr( $current_language['name'] ); ?>" onclick="event.preventDefault()">
+		<a href="#" role="menuitem" class="etm-ls-shortcode-disabled-language etm-ls-disabled-language"  title="<?php echo esc_attr( $current_language['name'] ); ?>" onclick="event.preventDefault()">
 			<?php escape_and_echo_html( $current_language_preference ); ?>
 		</a>
 		<?php } ?>
@@ -20,7 +20,7 @@ $current_language_preference = $this->add_shortcode_preferences( $shortcode_sett
 
 		$language_preference = $this->add_shortcode_preferences( $shortcode_settings, $code, $name );
 		?>
-		<a href="<?php echo esc_url( $this->url_converter->get_url_for_language( $code, false ) ); ?>" title="<?php echo esc_attr( $name ); ?>">
+		<a tabindex="0" role="menuitem" href="<?php echo esc_url( $this->url_converter->get_url_for_language( $code, false ) ); ?>" title="<?php echo esc_attr( $name ); ?>">
 			<?php escape_and_echo_html( $language_preference ); ?>
 		</a>
 

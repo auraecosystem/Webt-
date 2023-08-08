@@ -9,7 +9,9 @@
  */
 class ETM_Hooks_Loader{
 
+	/* @var array */
     protected $actions;
+    /* @var array */
     protected $filters;
 
 

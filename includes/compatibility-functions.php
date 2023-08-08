@@ -25,7 +25,7 @@ add_filter( 'etm_edit_translation_url', 'etm_beaver_builder_compatibility' );
  * Mb Strings missing PHP library error notice
  */
 function etm_mbstrings_notification(){
-    echo '<div class="notice notice-error"><p>' . wp_kses( __( '<strong>eTranslation Multilingual</strong> requires <strong><a href="http://php.net/manual/en/book.mbstring.php">Multibyte String PHP library</a></strong>. Please contact your server administrator to install it on your server.','etranslation-multilingual' ), [ 'a' => [ 'href' => [] ], 'strong' => [] ] ) . '</p></div>';
+    echo '<div class="notice notice-error"><p>' . wp_kses( __( '<strong>WEB-T – eTranslation Multilingual</strong> requires <strong><a href="http://php.net/manual/en/book.mbstring.php">Multibyte String PHP library</a></strong>. Please contact your server administrator to install it on your server.','etranslation-multilingual' ), [ 'a' => [ 'href' => [] ], 'strong' => [] ] ) . '</p></div>';
 }
 
 function etm_missing_mbstrings_library( $allow_to_run ){

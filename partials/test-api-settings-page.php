@@ -9,8 +9,8 @@ $api_key            = $machine_translator->get_api_key();
 <div id="etm-addons-page" class="wrap">
 
     <h1 id="tab_title">
-        <img id="tab_title__logo" />
-        <?php esc_html_e( 'eTranslation Multilingual Settings', 'etranslation-multilingual' );?>
+        <img id="tab_title__logo" alt="WEB-T logo" />
+        <?php esc_html_e( 'WEB-T – eTranslation Multilingual Settings', 'etranslation-multilingual' );?>
     </h1>
     <?php do_action ( 'etm_settings_navigation_tabs' ); ?>
 

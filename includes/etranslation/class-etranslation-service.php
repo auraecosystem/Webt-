@@ -1,9 +1,35 @@
 <?php
 
+/**
+ * Service class for communicating with the eTranslation service API.
+ */
 class eTranslation_Service {
+	/**
+	 * The eTranslation service username.
+	 *
+	 * @var string
+	 */
 	private $username;
+
+	/**
+	 * The eTranslation service password.
+	 *
+	 * @var string
+	 */
 	private $password;
-	static $api_url   = 'https://webgate.ec.europa.eu/etranslation/si/';
+
+	/**
+	 * The base URL for the eTranslation service API.
+	 *
+	 * @var string
+	 */
+	static $api_url = 'https://webgate.ec.europa.eu/etranslation/si/';
+
+	/**
+	 * A map of error codes to their corresponding error messages.
+	 *
+	 * @var array
+	 */
 	static $error_map = array(
 		-20000 => 'Source language not specified',
 		-20001 => 'Invalid source language',
@@ -69,11 +95,27 @@ class eTranslation_Service {
 		-90016 => 'Cannot retrieve file at specified SFTP address',
 	);
 
+	/**
+	 * Constructor for the eTranslation_Service class.
+	 *
+	 * @param string $username The eTranslation service username.
+	 * @param string $password The eTranslation service password.
+	 */
 	public function __construct( $username, $password ) {
 		$this->username = $username;
 		$this->password = $password;
 	}
 
+	/**
+	 * Sends a translation document request to the eTranslation service.
+	 *
+	 * @param string $sourceLanguage The source language code.
+	 * @param string $targetLanguage The target language code.
+	 * @param string $content The content to be translated.
+	 * @param string $domain The translation domain (default is 'GEN').
+	 * @param string $id The ID of the translation request (optional).
+	 * @return array An array with the response status and body.
+	 */
 	public function send_translate_document_request( $sourceLanguage, $targetLanguage, $content, $domain = 'GEN', $id = '' ) {
 		$translationRequest = array(
 			'documentToTranslateBase64' => $this->string_to_base64_data( $content ),
@@ -111,7 +153,7 @@ class eTranslation_Service {
 		if ( $http_status != 200 || $request_id < 0 ) {
 			$message = self::$error_map[ $request_id ] ?? $body;
 			$err     = is_wp_error( $response ) ? $response->get_error_message() : $body;
-			error_log( "Invalid response from eTranslation: $err [status: $http_status, message: $message]" );
+			error_log( "Invalid response from eTranslation: $err [status: $http_status, message: $message]. Please recheck your credentials or try again later!" );
 		}
 
 		return array(
@@ -120,17 +162,27 @@ class eTranslation_Service {
 		);
 	}
 
+	/**
+	 * Sends a domain request to the eTranslation service.
+	 *
+	 * @return array An array with the response status and body.
+	 */
 	public function send_domain_request() {
 		return $this->send_etranslation_request( self::$api_url . 'get-domains', 'GET' );
 	}
 
+	/**
+	 * Retrieves the available domain language pairs from the eTranslation service.
+	 *
+	 * @return array An array with the response status and body.
+	 */
 	public function get_available_domain_language_pairs() {
 		$response    = $this->send_domain_request();
 		$http_status = wp_remote_retrieve_response_code( $response );
 		$body        = wp_remote_retrieve_body( $response );
 
 		if ( $http_status != 200 ) {
-			error_log( "Error retrieving domains from eTranslation: $body [status: $http_status]" );
+			error_log( "Error retrieving domains from eTranslation: $body [status: $http_status]. Please recheck your credentials or try again later!" );
 		}
 
 		return array(
@@ -139,6 +191,12 @@ class eTranslation_Service {
 		);
 	}
 
+	/**
+	 * Converts a string to base64 data format.
+	 *
+	 * @param string $string The input string.
+	 * @return array An array containing base64 content, format, and filename.
+	 */
 	private function string_to_base64_data( $string ) {
 		$base64_string = base64_encode( $string );
 		return array(
@@ -148,6 +206,15 @@ class eTranslation_Service {
 		);
 	}
 
+	/**
+	 * Sends an eTranslation request with Digest authentication.
+	 *
+	 * @param string      $url The URL of the request.
+	 * @param string      $method The HTTP method (GET or POST).
+	 * @param string|null $body The request body (optional).
+	 * @param array       $headers The request headers (optional).
+	 * @return mixed The WP_Error object on failure, or the response object on success.
+	 */
 	private function send_etranslation_request( $url, $method, $body = null, $headers = array() ) {
 		$auth_value = $this->get_digest_auth_header_value( $url, $method );
 		if ( $auth_value ) {
@@ -167,6 +234,13 @@ class eTranslation_Service {
 		}
 	}
 
+	/**
+	 * Generates the Digest authentication header value for the eTranslation request.
+	 *
+	 * @param string $request_url The URL of the request.
+	 * @param string $method The HTTP method (GET or POST).
+	 * @return string|bool The Digest authentication header value or false on failure.
+	 */
 	private function get_digest_auth_header_value( $request_url, $method ) {
 		$response = wp_remote_post( $request_url );
 		$header   = wp_remote_retrieve_header( $response, 'WWW-Authenticate' );

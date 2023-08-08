@@ -13,9 +13,20 @@
  */
 class ETM_Gettext_Normalization extends ETM_Query {
 
-    public $db;
-    protected $settings;
-    protected $error_manager;
+	/**
+	 * @var wpdb The WordPress database object for database operations.
+	 */
+	public $db;
+
+	/**
+	 * @var array Settings.
+	 */
+	protected $settings;
+
+	/**
+	 * @var ETM_Error_Manager Handles error management for translation operations.
+	 */
+	protected $error_manager;
 
     /**
      * ETM_Query constructor.

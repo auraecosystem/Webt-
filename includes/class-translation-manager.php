@@ -6,7 +6,14 @@
  * Handles Front-end Translation Editor, including Ajax requests.
  */
 class ETM_Translation_Manager {
+	/**
+	 * @var array Plugin settings.
+	 */
 	protected $settings;
+
+	/**
+	 * @var ETM_Url_Converter Instance of ETM_Url_Converter.
+	 */
 	protected $url_converter;
 
 	/**
@@ -154,8 +161,8 @@ class ETM_Translation_Manager {
 			'seo_update_notice'                          => ( $update_seo_add_on ) ? esc_js( __( 'To translate slugs, please update the SEO Pack add-on to the latest version.', 'etranslation-multilingual' ) ) : 'seo_pack_update_not_needed',
 
 			// Notice when the user has not defined a secondary language
-			'extra_lang_row1'                            => wp_kses( sprintf( __( 'You can add a new language from <a href="%s">Settings->eTranslation Multilingual</a>', 'etranslation-multilingual' ), esc_url( admin_url( 'options-general.php?page=etranslation-multilingual' ) ) ), array( 'a' => array( 'href' => array() ) ) ),
-			'extra_lang_row2'                            => wp_kses( __( 'However, you can still use eTranslation Multilingual to <strong style="background: #f5fb9d;">modify gettext strings</strong> available in your page.', 'etranslation-multilingual' ), array( 'strong' => array( 'style' => array() ) ) ),
+			'extra_lang_row1'                            => wp_kses( sprintf( __( 'You can add a new language from <a href="%s">Settings->WEB-T – eTranslation Multilingual</a>', 'etranslation-multilingual' ), esc_url( admin_url( 'options-general.php?page=webt-etranslation-multilingual' ) ) ), array( 'a' => array( 'href' => array() ) ) ),
+			'extra_lang_row2'                            => wp_kses( __( 'However, you can still use WEB-T – eTranslation Multilingual to <strong style="background: #f5fb9d;">modify gettext strings</strong> available in your page.', 'etranslation-multilingual' ), array( 'strong' => array( 'style' => array() ) ) ),
 			'extra_lang_row3'                            => esc_html__( 'Strings that are user-created cannot be modified, only those from themes and plugins.', 'etranslation-multilingual' ),
 
 			// Translation Memory
@@ -235,7 +242,7 @@ class ETM_Translation_Manager {
 				update_user_meta( get_current_user_id(), 'etm_editor_user_meta', $existing_user_meta );
 			}
 		}
-		emt_safe_json_send( array() );
+		etm_safe_json_send( array() );
 	}
 
 	public function string_groups() {
@@ -481,7 +488,7 @@ class ETM_Translation_Manager {
 			array(
 				'id'     => 'etm_settings_page',
 				'title'  => __( 'Settings', 'etranslation-multilingual' ),
-				'href'   => admin_url( 'options-general.php?page=etranslation-multilingual' ),
+				'href'   => admin_url( 'options-general.php?page=webt-etranslation-multilingual' ),
 				'parent' => 'etm_edit_translation',
 				'meta'   => array(
 					'class' => 'etm-settings-page',
@@ -735,7 +742,7 @@ class ETM_Translation_Manager {
 
 			// maybe change notice color to blue #28B1FF
 			$html  = "<div class='etm-notice etm-notice-warning'>";
-			$html .= '<p><strong>' . esc_html__( 'eTranslation Multilingual data update', 'etranslation-multilingual' ) . '</strong> &#8211; ' . esc_html__( 'We need to update your translations database to the latest version.', 'etranslation-multilingual' ) . '</p>';
+			$html .= '<p><strong>' . esc_html__( 'WEB-T – eTranslation Multilingual data update', 'etranslation-multilingual' ) . '</strong> &#8211; ' . esc_html__( 'We need to update your translations database to the latest version.', 'etranslation-multilingual' ) . '</p>';
 			$html .= '<p>' . esc_html__( 'Updating will allow editing translations of localized text from plugins and theme. Existing translation will still work as expected.', 'etranslation-multilingual' ) . '</p>';
 
 			$html .= '<p><a class="etm-button-primary" target="_blank" href="' . esc_url( $url ) . '" onclick="return confirm( \'' . __( 'IMPORTANT: It is strongly recommended to first backup the database!\nAre you sure you want to continue?', 'etranslation-multilingual' ) . '\');" class="button-primary">' . esc_html__( 'Run the updater', 'etranslation-multilingual' ) . '</a></p>';

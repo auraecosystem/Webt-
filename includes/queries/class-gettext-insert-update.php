@@ -9,12 +9,22 @@
  *        $etm = ETM_eTranslation_Multilingual::get_etm_instance();
  *      $etm_query = $etm->get_component( 'query' );
  *      $gettext_insert_update = $etm_query->get_query_component('gettext_insert_update');
- *
  */
 class ETM_Gettext_Insert_Update extends ETM_Query {
 
-	public    $db;
+	/**
+	 * @var wpdb The WordPress database object for database operations.
+	 */
+	public $db;
+
+	/**
+	 * @var array Settings.
+	 */
 	protected $settings;
+
+	/**
+	 * @var ETM_Error_Manager Handles error management for translation operations.
+	 */
 	protected $error_manager;
 
 	/**
@@ -40,13 +50,13 @@ class ETM_Gettext_Insert_Update extends ETM_Query {
 		if ( count( $new_strings ) == 0 ) {
 			return;
 		}
-		$query = "INSERT INTO `" . sanitize_text_field( $this->get_gettext_table_name( $language_code ) ) . "` ( original, translated, domain, status, plural_form, original_id ) VALUES ";
+		$query = 'INSERT INTO `' . sanitize_text_field( $this->get_gettext_table_name( $language_code ) ) . '` ( original, translated, domain, status, plural_form, original_id ) VALUES ';
 
 		$values        = array();
 		$place_holders = array();
 		$original_ids  = $this->gettext_original_strings_sync( $new_strings );
 		foreach ( $new_strings as $key => $string ) {
-			//make sure we don't insert empty strings in db
+			// make sure we don't insert empty strings in db
 			if ( empty( $string['original'] ) ) {
 				continue;
 			}
@@ -61,7 +71,6 @@ class ETM_Gettext_Insert_Update extends ETM_Query {
 			array_push( $values, $string['original'], $translated, $string['domain'], $status, $string['plural_form'], $original_ids[ $key ] );
 			$place_holders[] = "( '%s', '%s', '%s', '%d', '%d', '%d')";
 		}
-
 
 		$query .= implode( ', ', $place_holders );
 		$this->db->query( $this->db->prepare( $query . ' ', $values ) );
@@ -95,19 +104,19 @@ class ETM_Gettext_Insert_Update extends ETM_Query {
 
 		$possible_new_strings = array();
 		foreach ( $new_strings as $string ) {
-			$possible_new_strings[] = $this->db->prepare( "%s", $string['original'] );
+			$possible_new_strings[] = $this->db->prepare( '%s', $string['original'] );
 		}
 
 		// query for originals disregarding domain. Later, only the ones matching the domain too get selected.
-		$existing_strings = $this->db->get_results( "SELECT id, original, domain, context FROM `$originals_table` WHERE BINARY $originals_table.original IN (" . implode( ',', $possible_new_strings ) . ")", ARRAY_A );
+		$existing_strings = $this->db->get_results( "SELECT id, original, domain, context FROM `$originals_table` WHERE BINARY $originals_table.original IN (" . implode( ',', $possible_new_strings ) . ')', ARRAY_A );
 
 		// filtering queried strings to match exact domain and context. If not found in db, prepare for inserting. At the same time, prepare ids for return
 		if ( ! empty( $existing_strings ) ) {
 			foreach ( $new_strings as $key => $new_string ) {
 				foreach ( $existing_strings as $existing_string ) {
 					if ( $existing_string['original'] === $new_string['original'] &&
-					     $existing_string['domain'] === $new_string['domain'] &&
-					     $existing_string['context'] === $new_string['context']
+						 $existing_string['domain'] === $new_string['domain'] &&
+						 $existing_string['context'] === $new_string['context']
 					) {
 						$new_strings_in_dictionary_with_original_id[ $key ] = $existing_string['id'];
 						break;
@@ -116,7 +125,6 @@ class ETM_Gettext_Insert_Update extends ETM_Query {
 				if ( ! isset( $new_strings_in_dictionary_with_original_id[ $key ] ) ) {
 					$insert_strings[] = $new_string;
 				}
-
 			}
 		} else {
 			$insert_strings = $new_strings;
@@ -127,18 +135,18 @@ class ETM_Gettext_Insert_Update extends ETM_Query {
 				$insert_strings[ $k ] = $this->db->prepare( "( '%s', '%s', '%s', '%s')", $string['original'], $string['domain'], $string['context'], $string['original_plural'] );
 			}
 
-			//insert the strings that are missing
+			// insert the strings that are missing
 			$this->db->query( "INSERT INTO `$originals_table` (original, domain, context, original_plural) VALUES " . implode( ',', $insert_strings ) );
 
-			//get the ids for inserted the new strings (new in dictionary)
-			$new_strings_inserted = $this->db->get_results( "SELECT id, original, domain, context FROM `$originals_table` WHERE BINARY $originals_table.original IN (" . implode( ',', $possible_new_strings ) . ")", OBJECT_K );
+			// get the ids for inserted the new strings (new in dictionary)
+			$new_strings_inserted = $this->db->get_results( "SELECT id, original, domain, context FROM `$originals_table` WHERE BINARY $originals_table.original IN (" . implode( ',', $possible_new_strings ) . ')', OBJECT_K );
 
 			// filtering queried strings to match exact domain and context
 			foreach ( $new_strings as $key => $new_string ) {
 				foreach ( $new_strings_inserted as $new_string_inserted ) {
 					if ( $new_string_inserted->original === $new_string['original'] &&
-					     $new_string_inserted->domain === $new_string['domain'] &&
-					     $new_string_inserted->context === $new_string['context']
+						 $new_string_inserted->domain === $new_string['domain'] &&
+						 $new_string_inserted->context === $new_string['context']
 					) {
 						$new_strings_in_dictionary_with_original_id[ $key ] = $new_string_inserted->id;
 						break;
@@ -160,7 +168,7 @@ class ETM_Gettext_Insert_Update extends ETM_Query {
 	 *
 	 * @return void
 	 */
-	public function update_gettext_strings( $updated_strings, $language_code, $columns_to_update = array('id','original','translated','domain','status','plural_form')) {
+	public function update_gettext_strings( $updated_strings, $language_code, $columns_to_update = array( 'id', 'original', 'translated', 'domain', 'status', 'plural_form' ) ) {
 		if ( count( $updated_strings ) == 0 ) {
 			return;
 		}
@@ -177,11 +185,11 @@ class ETM_Gettext_Insert_Update extends ETM_Query {
 		$columns_query_part        = '';
 		foreach ( $columns_to_update as $column ) {
 			$columns_query_part .= $column . ',';
-			$placeholders[]     = $placeholder_array_mapping[ $column ];
+			$placeholders[]      = $placeholder_array_mapping[ $column ];
 		}
 		$columns_query_part = rtrim( $columns_query_part, ',' );
 
-		$query = "INSERT INTO `" . sanitize_text_field( $this->get_gettext_table_name( $language_code ) ) . "` ( " . $columns_query_part . " ) VALUES ";
+		$query = 'INSERT INTO `' . sanitize_text_field( $this->get_gettext_table_name( $language_code ) ) . '` ( ' . $columns_query_part . ' ) VALUES ';
 
 		$values        = array();
 		$place_holders = array();
@@ -190,12 +198,12 @@ class ETM_Gettext_Insert_Update extends ETM_Query {
 		foreach ( $placeholders as $placeholder ) {
 			$placeholders_query_part .= "'" . $placeholder . "',";
 		}
-		$placeholders_query_part = rtrim( $placeholders_query_part, ',' );
+		$placeholders_query_part  = rtrim( $placeholders_query_part, ',' );
 		$placeholders_query_part .= ')';
 
 		$update_id_and_original = in_array( 'id', $columns_to_update ) && in_array( 'original', $columns_to_update );
 		foreach ( $updated_strings as $string ) {
-			if ( ! $update_id_and_original || ( ! empty( $string['id'] ) && is_numeric( $string['id'] ) && ! empty( $string['original'] ) ) ) { //we must have an ID and an original if columns to update include id and original
+			if ( ! $update_id_and_original || ( ! empty( $string['id'] ) && is_numeric( $string['id'] ) && ! empty( $string['original'] ) ) ) { // we must have an ID and an original if columns to update include id and original
 				$string['status'] = ! empty( $string['status'] ) ? $string['status'] : self::NOT_TRANSLATED;
 				foreach ( $columns_to_update as $column ) {
 					array_push( $values, $string[ $column ] );
@@ -215,7 +223,7 @@ class ETM_Gettext_Insert_Update extends ETM_Query {
 		$query .= implode( ', ', $place_holders );
 
 		$on_duplicate = rtrim( $on_duplicate, ',' );
-		$query        .= $on_duplicate;
+		$query       .= $on_duplicate;
 
 		$updated_rows = $this->db->query( $this->db->prepare( $query . ' ', $values ) );
 
@@ -242,27 +250,29 @@ class ETM_Gettext_Insert_Update extends ETM_Query {
 		if ( ! empty( $original_ids ) ) {
 			$original_id_values = array();
 			foreach ( $original_ids as $key => $original_id ) {
-				$original_ids[$key] = (int)$original_id;
-				$original_id_values[] = $this->db->prepare( "%d", $original_id );
+				$original_ids[ $key ] = (int) $original_id;
+				$original_id_values[] = $this->db->prepare( '%d', $original_id );
 			}
 
 			// if an original_id exists with the same meta_key and meta_value then skip insert
-			$existing_entries = $this->db->get_results( $this->db->prepare(
-				"SELECT original_id FROM " . $this->get_table_name_for_gettext_original_meta() . " WHERE meta_key = '" . $meta_key . "'  AND meta_value = '" . $meta_value . "' AND  original_id IN ( %2s )",
-				implode( ', ', $original_id_values )
-			), OBJECT_K );
+			$existing_entries = $this->db->get_results(
+				$this->db->prepare(
+					'SELECT original_id FROM ' . $this->get_table_name_for_gettext_original_meta() . " WHERE meta_key = '" . $meta_key . "'  AND meta_value = '" . $meta_value . "' AND  original_id IN ( %2s )",
+					implode( ', ', $original_id_values )
+				),
+				OBJECT_K
+			);
 
-			$existing_entries = array_keys($existing_entries);
-			$insert_this = array_unique( array_diff( $original_ids, $existing_entries ) );
+			$existing_entries = array_keys( $existing_entries );
+			$insert_this      = array_unique( array_diff( $original_ids, $existing_entries ) );
 			if ( ! empty( $insert_this ) ) {
 				$insert_values = array();
 				foreach ( $insert_this as $missing_entry ) {
-					$insert_values[] = $this->db->prepare( "( %d, %s, %s )", $missing_entry, $meta_key, $meta_value );
+					$insert_values[] = $this->db->prepare( '( %d, %s, %s )', $missing_entry, $meta_key, $meta_value );
 				}
 
-				$this->db->query( "INSERT INTO " . $this->get_table_name_for_gettext_original_meta() . " ( original_id, meta_key, meta_value ) VALUES " . implode( ', ', $insert_values ) );
+				$this->db->query( 'INSERT INTO ' . $this->get_table_name_for_gettext_original_meta() . ' ( original_id, meta_key, meta_value ) VALUES ' . implode( ', ', $insert_values ) );
 			}
-
 		}
 
 	}

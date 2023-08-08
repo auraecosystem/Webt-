@@ -11,7 +11,16 @@ function etm_the_language_switcher() {
 	escape_and_echo_html( $language_switcher->language_switcher() );
 }
 
-function emt_safe_json_send( $value ) {
+/**
+ * Send JSON-encoded data safely.
+ *
+ * This function encodes the given value to JSON and sends it as a response.
+ * It checks for compatibility with PHP version 5.4.0 and applies the appropriate options for JSON encoding.
+ * It also handles potential JSON errors and sends appropriate error messages if encountered.
+ *
+ * @param mixed $value The value to be encoded and sent as JSON.
+ */
+function etm_safe_json_send( $value ) {
 	if ( version_compare( PHP_VERSION, '5.4.0' ) >= 0 && apply_filters( 'etm_safe_json_encode_pretty_print', true ) ) {
 		$encoded = wp_json_encode( $value, JSON_PRETTY_PRINT );
 	} else {
@@ -205,6 +214,12 @@ function etm_sanitize_string( $filtered, $execute_wp_kses = true ) {
 	return $filtered;
 }
 
+/**
+ * Apply wp_kses to the given string if the filter 'etm_apply_wp_kses_on_strings' is true.
+ *
+ * @param string $string The input string to be sanitized.
+ * @return string The sanitized string.
+ */
 function etm_wp_kses( $string ) {
 	if ( apply_filters( 'etm_apply_wp_kses_on_strings', true ) ) {
 		$string = wp_kses_post( $string );
@@ -212,9 +227,14 @@ function etm_wp_kses( $string ) {
 	return $string;
 }
 
+/**
+ * Escape and echo HTML using the allowed tags defined for 'post' content.
+ *
+ * @param string $html The HTML content to be escaped and echoed.
+ */
 function escape_and_echo_html( $html ) {
 	$allowed_tags              = wp_kses_allowed_html( 'post' );
-	$allowed_tags['input']     = array(
+	$allowed_tags['input']    = array(
 		'class'       => array(),
 		'id'          => array(),
 		'name'        => array(),
@@ -223,14 +243,14 @@ function escape_and_echo_html( $html ) {
 		'checked'     => array(),
 		'placeholder' => array(),
 	);
-	$allowed_tags['select']    = array(
+	$allowed_tags['select']   = array(
 		'class' => array(),
 		'id'    => array(),
 		'name'  => array(),
 		'value' => array(),
 		'type'  => array(),
 	);
-	$allowed_tags['option']    = array(
+	$allowed_tags['option']   = array(
 		'selected' => array(),
 		'checked'  => array(),
 		'value'    => array(),
@@ -248,10 +268,17 @@ function escape_and_echo_html( $html ) {
 	echo wp_kses( $html, $allowed_tags );
 }
 
+/**
+ * Sanitize and decode JSON data in the request argument recursively.
+ * The input JSON is first decoded, and each string in the decoded JSON is sanitized using wp_kses_post().
+ *
+ * @param string $request_arg The name of the request argument containing JSON data to be sanitized and decoded.
+ * @return mixed|null The sanitized and decoded JSON data, or null if JSON decoding fails.
+ */
 function sanitize_decode_json_html_recursively( $request_arg ) {
 	if ( isset( $_REQUEST[ $request_arg ] ) ) {
 		// Cannot sanitize before decoding json, as some values can contain escaped HTML.
-        $unsanitized_json = stripslashes( $_REQUEST[$request_arg] ); //phpcs:ignore
+		$unsanitized_json = stripslashes( $_REQUEST[ $request_arg ] ); //phpcs:ignore
 		$result           = json_decode( $unsanitized_json );
 
 		if ( JSON_ERROR_NONE !== json_last_error() ) {
@@ -295,6 +322,12 @@ function etm_is_translation_editor( $value = '' ) {
 	return false;
 }
 
+/**
+ * Replaces special characters in string.
+ *
+ * @param string $string input string.
+ * @return string
+ */
 function etm_remove_accents( $string ) {
 
 	if ( ! preg_match( '/[\x80-\xff]/', $string ) ) {

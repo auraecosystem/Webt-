@@ -1,24 +1,40 @@
 <?php
 
-
+/**
+ * Class ETM_Gettext_Scan
+ *
+ * This class is responsible for scanning gettext strings and saving them to the database.
+ */
 class ETM_Gettext_Scan {
 
+	/**
+	 * Constructor.
+	 *
+	 * @param array $settings The settings array.
+	 */
 	public function __construct( $settings ) {
 		$this->settings = $settings;
 	}
 
+	/**
+	 * Scans for gettext strings during AJAX requests and saves the status as JSON.
+	 */
 	public function scan_gettext() {
 		if ( defined( 'DOING_AJAX' ) && DOING_AJAX && current_user_can( apply_filters( 'etm_translating_capability', 'manage_options' ) ) ) {
 			if ( isset( $_POST['action'] ) && $_POST['action'] === 'etm_scan_gettext' ) {
 				check_ajax_referer( 'scangettextnonce', 'security' );
 				$status = $this->scan();
-				emt_safe_json_send( $status );
-
+				etm_safe_json_send( $status );
 			}
 		}
 		wp_die();
 	}
 
+	/**
+	 * Initiates the gettext scanning process.
+	 *
+	 * @return array The status of the scanning process.
+	 */
 	public function scan() {
 		global $etm_gettext_strings_discovered;
 		require_once ETM_PLUGIN_DIR . 'assets/lib/potx/potx.php';
@@ -46,7 +62,7 @@ class ETM_Gettext_Scan {
 			} else {
 				$iterator = new RecursiveDirectoryIterator( $path );
 
-				// loop through directory and get _e(), __() etc. function calls
+				// Loop through the directory and get _e(), __() function calls, etc.
 				foreach ( new RecursiveIteratorIterator( $iterator ) as $filename => $current_file ) {
 
 					if ( $scan_paths_completed['current_filename'] ) {
@@ -57,11 +73,9 @@ class ETM_Gettext_Scan {
 					}
 
 					if ( isset( $current_file ) ) {
-
 						$current_file_pathinfo = pathinfo( $current_file );
 
 						if ( ! empty( $current_file_pathinfo['extension'] ) && $current_file_pathinfo['extension'] == 'php' ) {
-
 							if ( file_exists( $current_file ) ) {
 								etm_potx_process_file( realpath( $current_file ), 0, 'etm_save_gettext_string' );
 
@@ -105,6 +119,11 @@ class ETM_Gettext_Scan {
 		return $return_array;
 	}
 
+	/**
+	 * Gets the paths of active plugins.
+	 *
+	 * @return array The array of plugin folders.
+	 */
 	public function get_active_plugins_paths() {
 		$the_plugins = get_option( 'active_plugins' );
 		$folders     = array();
@@ -118,13 +137,18 @@ class ETM_Gettext_Scan {
 		return $folders;
 	}
 
+	/**
+	 * Gets the paths of active themes.
+	 *
+	 * @return array The array of theme folders.
+	 */
 	public function get_active_theme_paths() {
 		$folders = array();
-		// current theme. child theme if present
+		// Current theme (child theme if present).
 		$child_theme_dir = get_stylesheet_directory();
 		$folders[]       = $child_theme_dir;
 
-		// parent theme
+		// Parent theme.
 		$parent_theme_dir = get_template_directory();
 		if ( $parent_theme_dir !== $child_theme_dir ) {
 			$folders[] = $parent_theme_dir;
@@ -133,6 +157,9 @@ class ETM_Gettext_Scan {
 		return $folders;
 	}
 
+	/**
+	 * Inserts gettext strings into the database.
+	 */
 	public function insert_gettext_in_db() {
 		global $etm_gettext_strings_discovered;
 		$etm                   = ETM_eTranslation_Multilingual::get_etm_instance();
@@ -150,7 +177,7 @@ class ETM_Gettext_Scan {
 			)
 		);
 
-		// Windows servers have paths with \ instead of /
+		// Windows servers have paths with \ instead of /.
 		$reverse_paths = array();
 		foreach ( $email_paths as $path ) {
 			$reverse_paths[] = str_replace( '/', '\\', $path );
@@ -171,6 +198,17 @@ class ETM_Gettext_Scan {
 	}
 }
 
+/**
+ * Callback function to save gettext strings discovered during the scan.
+ *
+ * @param string      $original The original gettext string.
+ * @param string      $domain The domain of the gettext string.
+ * @param string      $context The context of the gettext string.
+ * @param string      $file The file containing the gettext string.
+ * @param int         $line The line number of the gettext string in the file.
+ * @param bool        $string_mode The string mode of the gettext string.
+ * @param string|bool $text_plural The plural form of the gettext string (if available).
+ */
 function etm_save_gettext_string( $original, $domain, $context, $file, $line, $string_mode, $text_plural = false ) {
 	global $etm_gettext_strings_discovered;
 	if ( ! empty( $original ) ) {

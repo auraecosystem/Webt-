@@ -2,17 +2,17 @@
 	<form method="post" action="options.php">
 		<?php settings_fields( 'etm_settings' ); ?>
 		<h1 id="tab_title">
-			<img id="tab_title__logo" />
-			<?php esc_html_e( 'eTranslation Multilingual Settings', 'etranslation-multilingual' ); ?>
+			<img id="tab_title__logo" alt="WEB-T logo" />
+			<?php esc_html_e( 'WEB-T – eTranslation Multilingual Settings', 'etranslation-multilingual' ); ?>
 		</h1>
 		<?php do_action( 'etm_settings_navigation_tabs' ); ?>
 
 		<div id="etm-main-settings__wrap">
 			<table id="etm-options" class="form-table">
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Default Language', 'etranslation-multilingual' ); ?> </th>
+					<th scope="row" id="etm-default-language-label"><?php esc_html_e( 'Default Language', 'etranslation-multilingual' ); ?> </th>
 					<td>
-						<select id="etm-default-language" name="etm_settings[default-language]" class="etm-select2">
+						<select id="etm-default-language" aria-labelledby="etm-default-language-label" name="etm_settings[default-language]" class="etm-select2">
 							<?php
 							foreach ( $languages as $language_code => $language_name ) {
 								?>
@@ -37,9 +37,9 @@
 				<?php do_action( 'etm_language_selector', $languages ); ?>
 
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Native language name', 'etranslation-multilingual' ); ?> </th>
+					<th scope="row" id="etm-native-language-name-label"><?php esc_html_e( 'Native language name', 'etranslation-multilingual' ); ?> </th>
 					<td>
-						<select id="etm-native-language-name" name="etm_settings[native_or_english_name]" class="etm-select">
+						<select id="etm-native-language-name" aria-labelledby="etm-native-language-name-label" name="etm_settings[native_or_english_name]" class="etm-select">
 							<option value="english_name" <?php selected( $this->settings['native_or_english_name'], 'english_name' ); ?>><?php esc_html_e( 'No', 'etranslation-multilingual' ); ?></option>
 							<option value="native_name" <?php selected( $this->settings['native_or_english_name'], 'native_name' ); ?>><?php esc_html_e( 'Yes', 'etranslation-multilingual' ); ?></option>
 						</select>
@@ -50,9 +50,9 @@
 				</tr>
 
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Use a subdirectory for the default language', 'etranslation-multilingual' ); ?> </th>
+					<th scope="row" id="etm-subdirectory-for-default-language-label"><?php esc_html_e( 'Use a subdirectory for the default language', 'etranslation-multilingual' ); ?> </th>
 					<td>
-						<select id="etm-subdirectory-for-default-language" name="etm_settings[add-subdirectory-to-default-language]" class="etm-select">
+						<select id="etm-subdirectory-for-default-language" aria-labelledby="etm-subdirectory-for-default-language-label" name="etm_settings[add-subdirectory-to-default-language]" class="etm-select">
 							<option value="no" <?php selected( $this->settings['add-subdirectory-to-default-language'], 'no' ); ?>><?php esc_html_e( 'No', 'etranslation-multilingual' ); ?></option>
 							<option value="yes" <?php selected( $this->settings['add-subdirectory-to-default-language'], 'yes' ); ?>><?php esc_html_e( 'Yes', 'etranslation-multilingual' ); ?></option>
 						</select>
@@ -63,9 +63,9 @@
 				</tr>
 
 				<tr>
-					<th scope="row"><?php esc_html_e( 'Force language in custom links', 'etranslation-multilingual' ); ?> </th>
+					<th scope="row" id="etm-force-language-in-custom-links-label"><?php esc_html_e( 'Force language in custom links', 'etranslation-multilingual' ); ?> </th>
 					<td>
-						<select id="etm-force-language-in-custom-links" name="etm_settings[force-language-to-custom-links]" class="etm-select">
+						<select id="etm-force-language-in-custom-links" aria-labelledby="etm-force-language-in-custom-links-label" name="etm_settings[force-language-to-custom-links]" class="etm-select">
 							<option value="no" <?php selected( $this->settings['force-language-to-custom-links'], 'no' ); ?>><?php esc_html_e( 'No', 'etranslation-multilingual' ); ?></option>
 							<option value="yes" <?php selected( $this->settings['force-language-to-custom-links'], 'yes' ); ?>><?php esc_html_e( 'Yes', 'etranslation-multilingual' ); ?></option>
 						</select>
@@ -80,7 +80,7 @@
 					<td>
 						<div class="etm-ls-type">
 							<input type="checkbox" disabled checked id="etm-ls-shortcode" ><b><?php esc_html_e( 'Shortcode ', 'etranslation-multilingual' ); ?>[language-switcher] </b>
-							<div>
+							<div aria-labelledby="etm-ls-shortcode">
 								<?php $this->output_language_switcher_select( 'shortcode-options', $this->settings['shortcode-options'] ); ?>
 							</div>
 							<p class="description">
@@ -89,7 +89,7 @@
 						</div>
 						<div class="etm-ls-type">
 							<label><input type="checkbox" id="etm-ls-menu" disabled checked ><b><?php esc_html_e( 'Menu item', 'etranslation-multilingual' ); ?></b></label>
-							<div>
+							<div aria-labelledby="etm-ls-menu">
 								<?php $this->output_language_switcher_select( 'menu-options', $this->settings['menu-options'] ); ?>
 							</div>
 							<p class="description">
@@ -105,7 +105,7 @@
 								echo 'checked'; }
 							?>
 							><b><?php esc_html_e( 'Floating language selection', 'etranslation-multilingual' ); ?></b></label>
-							<div>
+							<div aria-labelledby="etm-ls-floater">
 								<?php $this->output_language_switcher_select( 'floater-options', $this->settings['floater-options'] ); ?>
 								<?php $this->output_language_switcher_floater_color( $this->settings['floater-color'] ); ?>
 								<?php $this->output_language_switcher_floater_possition( $this->settings['floater-position'] ); ?>

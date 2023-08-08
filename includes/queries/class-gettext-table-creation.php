@@ -13,8 +13,15 @@
  */
 class ETM_Gettext_Table_Creation extends ETM_Query{
 
-    public $db;
-    protected $settings;
+	/**
+	 * @var wpdb The WordPress database object for database operations.
+	 */
+	public $db;
+
+	/**
+	 * @var array Settings.
+	 */
+	protected $settings;
 
     /**
      * ETM_Gettext_Table_Creation constructor.

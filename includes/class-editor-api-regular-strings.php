@@ -1,5 +1,8 @@
 <?php
 
+/**
+ * Editor API for regular strings class
+ */
 class ETM_Editor_Api_Regular_Strings {
 
 	/* @var ETM_Query */
@@ -51,7 +54,7 @@ class ETM_Editor_Api_Regular_Strings {
 					}
 					$dictionary_by_original = etm_sort_dictionary_by_original( $dictionaries, 'regular', $string_group, sanitize_text_field( wp_unslash( $_POST['language'] ) ) );
 
-					emt_safe_json_send( $dictionary_by_original );
+					etm_safe_json_send( $dictionary_by_original );
 				}
 			}
 		}
@@ -198,7 +201,7 @@ class ETM_Editor_Api_Regular_Strings {
 				$update_strings = $this->save_translations_of_strings( $strings );
 			}
 		}
-		emt_safe_json_send( $update_strings );
+		etm_safe_json_send( $update_strings );
 	}
 
 	/**
@@ -355,7 +358,7 @@ class ETM_Editor_Api_Regular_Strings {
 							}
 						}
 
-						emt_safe_json_send( $dictionaries );
+						etm_safe_json_send( $dictionaries );
 					}
 				}
 			}

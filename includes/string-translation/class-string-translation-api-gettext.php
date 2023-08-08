@@ -1,5 +1,10 @@
 <?php
 
+/**
+ * Class ETM_String_Translation_API_Gettext
+ *
+ * This class provides an API for gettext string translation functionality.
+ */
 class ETM_String_Translation_API_Gettext {
 	protected $type = 'gettext';
 	protected $helper;
@@ -27,7 +32,7 @@ class ETM_String_Translation_API_Gettext {
 			array( 'status' => 'status' )
 		);
 
-		emt_safe_json_send(
+		etm_safe_json_send(
 			array(
 				'originalIds' => $originals_results['original_ids'],
 				'totalItems'  => $originals_results['total_item_count'],
@@ -75,7 +80,7 @@ class ETM_String_Translation_API_Gettext {
 
 			}
 		}
-		emt_safe_json_send( array() );
+		etm_safe_json_send( array() );
 	}
 
 	/**
@@ -125,7 +130,7 @@ class ETM_String_Translation_API_Gettext {
 				}
 				$dictionary_by_original = etm_sort_dictionary_by_original( $dictionaries, 'gettext', $localized_text['gettextstrings'], $post_language );
 
-				emt_safe_json_send( array( 'dictionary' => $dictionary_by_original ) );
+				etm_safe_json_send( array( 'dictionary' => $dictionary_by_original ) );
 
 			}
 			wp_die();

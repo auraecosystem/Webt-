@@ -5,7 +5,7 @@
         do_action( 'etm_head' );
     ?>
 
-    <title>eTranslation Multilingual</title>
+    <title>WEB-T – eTranslation Multilingual</title>
 </head>
 <body class="etm-editor-body">
 

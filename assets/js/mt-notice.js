@@ -1,11 +1,18 @@
+/**
+ * Function hideMtNotice
+ * 
+ * Hides the machine translation notice and its space on the page.
+ */
 function hideMtNotice() {
     jQuery(".mt-notice-container").hide();
     jQuery(".mt-notice-space").hide();
 }
+
 jQuery( document ).ready(function() {
     var original_url = mt_notice_params.original_url;
     var img_url = mt_notice_params.img_url;
 
+    // Prepend the machine translation notice container to the body.
     jQuery('body').prepend(
         `<div class="mt-notice-container">\
             <div class="translation-notice">\
@@ -17,7 +24,9 @@ jQuery( document ).ready(function() {
     );
 
     var mtNoticeContainer = jQuery(".mt-notice-container");
-    if(mtNoticeContainer.length){
+
+    // Set the height of the space div to match the height of the notice container.
+    if (mtNoticeContainer.length) {
         jQuery(".mt-notice-space").css("height", mtNoticeContainer.height());
     }
 });

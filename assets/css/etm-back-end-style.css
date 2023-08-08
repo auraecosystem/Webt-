@@ -25,12 +25,12 @@ span.select2-container{
 }
 
 .nav-tab.etm-translation-editor {
-    background-color: #0085ba;
+    background-color: #0B4093;
     color: #ffffff;
 }
 
 .nav-tab.etm-translation-editor:hover {
-    background-color: #008ec2;
+    background-color: #0B4093;
 }
 
 .nav-tab.etm-translation-editor:focus {
@@ -259,7 +259,7 @@ a.etm-recommended-learn-more{
 
 #tab_title__logo {
     width: 60px;
-    content:url('../images/icon_128.png');
+    content:url('../images/webt_icon.svg');
     margin-right: 12px;
 }
 
@@ -353,4 +353,12 @@ Setting Menu Responsive
 
 .advanced-setting-select {
     width: 200px;
+}
+
+.about-tab-img {
+    height: 50px;
+}
+
+#webt-logotype {
+    margin-bottom: -7px;
 }

@@ -7,7 +7,13 @@
  */
 class ETM_Ajax {
 
+	/**
+	 * An object representing the connection to the MySQL server
+	 *
+	 * @var object
+	 */
 	protected $connection;
+	/** @var string */
 	protected $table_prefix;
 
 	/**
@@ -26,7 +32,7 @@ class ETM_Ajax {
 
 		include './external-functions.php';
 		if ( ! etm_is_valid_language_code( $sanitized_language ) || ! etm_is_valid_language_code( $sanitized_original_language ) ) {
-			echo json_encode( 'eTranslation Multilingual Error: Invalid language code' );
+			echo json_encode( 'WEB-T – eTranslation Multilingual Error: Invalid language code' );
 			exit;
 		}
 

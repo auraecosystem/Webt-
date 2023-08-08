@@ -8,8 +8,18 @@
  */
 class ETM_Rewrite_Rules{
 
+    /**
+     * Settings
+     *
+     * @var array
+     */
     protected $settings;
 
+    /**
+     * Initialize ETM_Rewrite_Rules
+     *
+     * @param array $settings Default settings
+     */
     public function __construct( $settings ){
         $this->settings = $settings;
     }

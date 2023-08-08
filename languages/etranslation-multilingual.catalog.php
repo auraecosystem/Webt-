@@ -2,7 +2,7 @@
 <?php __("Plugin activated.", "etranslation-multilingual"); ?>
 <?php __("Could not install. Try again from <a href=\"%s\" >Plugins Dashboard.</a>", "etranslation-multilingual"); ?>
 <?php __("Install & Activate", "etranslation-multilingual"); ?>
-<?php __("<strong>eTranslation Multilingual</strong> requires at least PHP version 5.6.20+ to run. It is the <a href=\"%s\">minimum requirement of the latest WordPress version</a>. Please contact your server administrator to update your PHP version.", "etranslation-multilingual"); ?>
+<?php __("<strong>WEB-T – eTranslation Multilingual</strong> requires at least PHP version 5.6.20+ to run. It is the <a href=\"%s\">minimum requirement of the latest WordPress version</a>. Please contact your server administrator to update your PHP version.", "etranslation-multilingual"); ?>
 <?php __("Advanced", "etranslation-multilingual"); ?>
 <?php __("Settings saved.", "etranslation-multilingual"); ?>
 <?php __("Yes", "etranslation-multilingual"); ?>
@@ -30,42 +30,42 @@
 <?php __("Choose from which languages to exclude this element.", "etranslation-multilingual"); ?>
 <?php __("This element will still be visible when you are translating your website through the Translation Editor.", "etranslation-multilingual"); ?>
 <?php __("The content of this element should be written in the default language.", "etranslation-multilingual"); ?>
-<?php __("<strong>eTranslation Multilingual</strong> encountered SQL errors. <a href=\"%s\" title=\"View eTranslation Multilingual SQL Errors\">Check out the errors</a>.", "etranslation-multilingual"); ?>
-<?php __("Automatic translation has been disabled.", "etranslation-multilingual"); ?>
+<?php __("<strong>WEB-T – eTranslation Multilingual</strong> encountered SQL errors. <a href=\"%s\" title=\"View WEB-T – eTranslation Multilinguallingual SQL Errors\">Check out the errors</a>.", "etranslation-multilingual"); ?>
+<?php __("Automated translation has been disabled.", "etranslation-multilingual"); ?>
 <?php __("Dismiss this notice.", "etranslation-multilingual"); ?>
 <?php __("Logged errors", "etranslation-multilingual"); ?>
-<?php __("These are the most recent 5 errors logged by eTranslation Multilingual:", "etranslation-multilingual"); ?>
+<?php __("These are the most recent 5 errors logged by WEB-T – eTranslation Multilingual:", "etranslation-multilingual"); ?>
 <?php __("Why are these errors occuring", "etranslation-multilingual"); ?>
-<?php __("If eTranslation Multilingual detects something wrong when executing queries on your database, it may disable the Automatic Translation feature. Automatic Translation needs to be manually turned on, after you solve the issues.", "etranslation-multilingual"); ?>
+<?php __("If WEB-T – eTranslation Multilingual detects something wrong when executing queries on your database, it may disable the Automated Translation feature. Automated Translation needs to be manually turned on, after you solve the issues.", "etranslation-multilingual"); ?>
 <?php __("The SQL errors detected can occur for various reasons including missing tables, missing permissions for the SQL user to create tables or perform other operations, problems after site migration or changes to SQL server configuration.", "etranslation-multilingual"); ?>
 <?php __("What you can do in this situation", "etranslation-multilingual"); ?>
 <?php __("Plan A.", "etranslation-multilingual"); ?>
-<?php __("Go to Settings -> eTranslation Multilingual -> General tab and Save Settings. This will regenerate the tables using your current SQL settings. Check if no more errors occur while browsing your website in a translated language. Look at the timestamps of the errors to make sure you are not seeing the old errors. Only the most recent 5 errors are displayed.", "etranslation-multilingual"); ?>
+<?php __("Go to Settings -> WEB-T – eTranslation Multilingual -> General tab and Save Settings. This will regenerate the tables using your current SQL settings. Check if no more errors occur while browsing your website in a translated language. Look at the timestamps of the errors to make sure you are not seeing the old errors. Only the most recent 5 errors are displayed.", "etranslation-multilingual"); ?>
 <?php __("Plan B.", "etranslation-multilingual"); ?>
 <?php __("If your problem isn't solved, try the following steps:", "etranslation-multilingual"); ?>
 <?php __("Create a backup of your database", "etranslation-multilingual"); ?>
 <?php __("Create a copy of each translation table where you encounter errors. You can copy the table within the same database (etm_dictionary_en_us_es_es_COPY for example) -- perform this step only if you want to keep the current translations", "etranslation-multilingual"); ?>
 <?php __("Remove the trouble tables by executing the DROP function on them", "etranslation-multilingual"); ?>
-<?php __("Go to Settings -> eTranslation Multilingual -> General tab and Save Settings. This will regenerate the tables using your current SQL server.", "etranslation-multilingual"); ?>
+<?php __("Go to Settings -> WEB-T – eTranslation Multilingual -> General tab and Save Settings. This will regenerate the tables using your current SQL server.", "etranslation-multilingual"); ?>
 <?php __("Copy the relevant content from the duplicated tables (etm_dictionary_en_us_es_es_COPY for example) in the newly generated table (etm_dictionary_en_us_es_es) -- perform this step only if you want to keep the current translations", "etranslation-multilingual"); ?>
 <?php __("Test it to see if everything is working. If something went wrong, you can restore the backup that you've made at the first step. Check if no more errors occur while browsing your website in a translated language. Look at the timestamps of the errors to make sure you are not seeing the old errors. Only the most recent 5 errors are displayed.", "etranslation-multilingual"); ?>
 <?php __("Plan C.", "etranslation-multilingual"); ?>
 <?php __("If your problem still isn't solved, try asking your hosting about your errors. The most common issue is missing permissions for the SQL user, such as the Create Tables permission.", "etranslation-multilingual"); ?>
 <?php __("Active", "etranslation-multilingual"); ?>
-<?php __("Automatic Translation", "etranslation-multilingual"); ?>
+<?php __("Automated Translation", "etranslation-multilingual"); ?>
 <?php __("Unsupported languages", "etranslation-multilingual"); ?>
-<?php __("The selected automatic translation engine does not provide support for these languages.<br>You can still manually translate pages in these languages using the Translation Editor.", "etranslation-multilingual"); ?>
+<?php __("The selected automated translation engine does not provide support for these languages.<br>You can still manually translate pages in these languages using the Translation Editor.", "etranslation-multilingual"); ?>
 <?php __("Languages without formality", "etranslation-multilingual"); ?>
 <?php __("Recheck supported languages", "etranslation-multilingual"); ?>
 <?php __("(last checked on %s)", "etranslation-multilingual"); ?>
 <?php __("Please enter your Google Translate key.", "etranslation-multilingual"); ?>
 <?php __("Something went wrong, please try again.", "etranslation-multilingual"); ?>
-<?php __("One or more languages are unsupported by the automatic translation provider. Please check the <strong>eTranslation Multilingual -> <a href=\"%s\">Automatic Translation</a></strong> page for more information.", "etranslation-multilingual"); ?>
+<?php __("One or more languages are unsupported by the automated translation provider. Please check the <strong>WEB-T – eTranslation Multilingual -> <a href=\"%s\">Automated Translation</a></strong> page for more information.", "etranslation-multilingual"); ?>
 <?php __("Marketing optin", "etranslation-multilingual"); ?>
 <?php __("Opt in to our security and feature updates notifications, and non-sensitive diagnostic tracking.", "etranslation-multilingual"); ?>
-<?php __("eTranslation Multilingual Preferred User Language", "etranslation-multilingual"); ?>
+<?php __("WEB-T – eTranslation Multilingual Preferred User Language", "etranslation-multilingual"); ?>
 <?php __("Preferred language to navigate the site", "etranslation-multilingual"); ?>
-<?php __("The language is automatically set based by the last visited language by the user.", "etranslation-multilingual"); ?>
+<?php __("The language is automatedly set based by the last visited language by the user.", "etranslation-multilingual"); ?>
 <?php __("Always use this language", "etranslation-multilingual"); ?>
 <?php __("By checking this setting the preferred language will remain the one selected above, without the possibility of being changed in the frontend.<br>This language will be used in different operations such as sending email to the user.", "etranslation-multilingual"); ?>
 <?php __("Ok, I will gladly help!", "etranslation-multilingual"); ?>
@@ -83,7 +83,7 @@
 <?php __("Dark", "etranslation-multilingual"); ?>
 <?php __("Light", "etranslation-multilingual"); ?>
 <?php __("Invalid language code. Please try again.", "etranslation-multilingual"); ?>
-<?php __("Language codes can contain only A-Z a-z 0-9 - _ characters. Check your language codes in eTranslation Multilingual General Settings.", "etranslation-multilingual"); ?>
+<?php __("Language codes can contain only A-Z a-z 0-9 - _ characters. Check your language codes in WEB-T – eTranslation Multilingual General Settings.", "etranslation-multilingual"); ?>
 <?php __("Error! Duplicate URL slug values.", "etranslation-multilingual"); ?>
 <?php __("Current Language", "etranslation-multilingual"); ?>
 <?php __("Opposite Language", "etranslation-multilingual"); ?>
@@ -133,8 +133,8 @@
 <?php __("Quick Intro", "etranslation-multilingual"); ?>
 <?php __("Are you sure you want to split this phrase into smaller parts?", "etranslation-multilingual"); ?>
 <?php __("This string is not ready for translation yet. <br>Try again in a moment...", "etranslation-multilingual"); ?>
-<?php __("You can add a new language from <a href=\"%s\">Settings->eTranslation Multilingual</a>", "etranslation-multilingual"); ?>
-<?php __("However, you can still use eTranslation Multilingual to <strong style=\"background: #f5fb9d;\">modify gettext strings</strong> available in your page.", "etranslation-multilingual"); ?>
+<?php __("You can add a new language from <a href=\"%s\">Settings->WEB-T – eTranslation Multilingual</a>", "etranslation-multilingual"); ?>
+<?php __("However, you can still use WEB-T – eTranslation Multilingual to <strong style=\"background: #f5fb9d;\">modify gettext strings</strong> available in your page.", "etranslation-multilingual"); ?>
 <?php __("Strings that are user-created cannot be modified, only those from themes and plugins.", "etranslation-multilingual"); ?>
 <?php __("Extra Translation Features", "etranslation-multilingual"); ?>
 <?php __("Support for 221 Extra Languages", "etranslation-multilingual"); ?>
@@ -167,7 +167,7 @@
 <?php __("Opens post in the translation editor. Post must be saved as draft or published beforehand.", "etranslation-multilingual"); ?>
 <?php __("Security check", "etranslation-multilingual"); ?>
 <?php __("<strong>Warning:</strong> Some strings have possibly incorrectly encoded characters. This may result in breaking the queries, rendering the page untranslated in live mode. Consider revising the following strings or their method of outputting.", "etranslation-multilingual"); ?>
-<?php __("eTranslation Multilingual data update", "etranslation-multilingual"); ?>
+<?php __("WEB-T – eTranslation Multilingual data update", "etranslation-multilingual"); ?>
 <?php __("We need to update your translations database to the latest version.", "etranslation-multilingual"); ?>
 <?php __("Updating will allow editing translations of localized text from plugins and theme. Existing translation will still work as expected.", "etranslation-multilingual"); ?>
 <?php __("IMPORTANT: It is strongly recommended to first backup the database!\nAre you sure you want to continue?", "etranslation-multilingual"); ?>
@@ -214,17 +214,17 @@
 <?php __("Update aborted! Incorrect language code.", "etranslation-multilingual"); ?>
 <?php __("Updating database to version %s+", "etranslation-multilingual"); ?>
 <?php __("Processing table for language %s...", "etranslation-multilingual"); ?>
-<?php __("Back to eTranslation Multilingual Settings", "etranslation-multilingual"); ?>
+<?php __("Back to WEB-T – eTranslation Multilingual Settings", "etranslation-multilingual"); ?>
 <?php __("Successfully updated database!", "etranslation-multilingual"); ?>
 <?php __(" done.", "etranslation-multilingual"); ?>
-<?php __("eTranslation Multilingual", "etranslation-multilingual"); ?>
-<?php __("<strong>eTranslation Multilingual</strong> requires <strong><a href=\"http://php.net/manual/en/book.mbstring.php\">Multibyte String PHP library</a></strong>. Please contact your server administrator to install it on your server.", "etranslation-multilingual"); ?>
+<?php __("WEB-T – eTranslation Multilingual", "etranslation-multilingual"); ?>
+<?php __("<strong>WEB-T – eTranslation Multilingual</strong> requires <strong><a href=\"http://php.net/manual/en/book.mbstring.php\">Multibyte String PHP library</a></strong>. Please contact your server administrator to install it on your server.", "etranslation-multilingual"); ?>
 <?php __("Detected long query limitation on WPEngine hosting. Some large pages may appear untranslated. You can remove limitation by adding the following to your site’s wp-config.php: define( 'WPE_GOVERNOR', false ); ", "etranslation-multilingual"); ?>
 <?php __("Custom Language Flag", "etranslation-multilingual"); ?>
 <?php __("The Language code of the added custom language is invalid.", "etranslation-multilingual"); ?>
-<?php __("The Automatic Translation Code of the added custom language is invalid.", "etranslation-multilingual"); ?>
+<?php __("The Automated Translation Code of the added custom language is invalid.", "etranslation-multilingual"); ?>
 <?php __("The Language code of the added custom language cannot be empty.", "etranslation-multilingual"); ?>
-<?php __("eTranslation Multilingual Settings", "etranslation-multilingual"); ?>
+<?php __("WEB-T – eTranslation Multilingual Settings", "etranslation-multilingual"); ?>
 <?php __("SEO support for page slug, page title, description and facebook and twitter social graph information. The HTML lang attribute is properly set.", "etranslation-multilingual"); ?>
 <?php __("Multiple Languages", "etranslation-multilingual"); ?>
 <?php __("Add as many languages as you need for your project to go global. Publish your language only when all your translations are done.", "etranslation-multilingual"); ?>
@@ -241,24 +241,24 @@
 <?php __("Capture more user information on the registration form with the help of Profile Builder's custom user profile fields and/or add an Email Confirmation process to verify your customers accounts.", "etranslation-multilingual"); ?>
 <?php __("Paid Member Subscriptions", "etranslation-multilingual"); ?>
 <?php __("Accept user payments, create subscription plans and restrict content on your membership site.", "etranslation-multilingual"); ?>
-<?php __("eTranslation Multilingual Advanced Settings", "etranslation-multilingual"); ?>
+<?php __("WEB-T – eTranslation Multilingual Advanced Settings", "etranslation-multilingual"); ?>
 <?php __("Save Changes", "etranslation-multilingual"); ?>
-<?php __("eTranslation Multilingual Errors", "etranslation-multilingual"); ?>
+<?php __("WEB-T – eTranslation Multilingual Errors", "etranslation-multilingual"); ?>
 <?php __("There are no logged errors.", "etranslation-multilingual"); ?>
-<?php __("eTranslation Multilingual Automatic Translation", "etranslation-multilingual"); ?>
-<?php __("Enable Automatic Translation", "etranslation-multilingual"); ?>
+<?php __("WEB-T – eTranslation Multilingual Automated Translation", "etranslation-multilingual"); ?>
+<?php __("Enable Automated Translation", "etranslation-multilingual"); ?>
 <?php __("No", "etranslation-multilingual"); ?>
-<?php __("Enable or disable the automatic translation of the site. To minimize translation costs, each untranslated string is automatically translated only once, then stored in the database.", "etranslation-multilingual"); ?>
+<?php __("Enable or disable the automated translation of the site. To minimize translation costs, each untranslated string is automatedly translated only once, then stored in the database.", "etranslation-multilingual"); ?>
 <?php __("Translation Engine", "etranslation-multilingual"); ?>
-<?php __("Choose which engine you want to use in order to automatically translate your website.", "etranslation-multilingual"); ?>
+<?php __("Choose which engine you want to use in order to automatedly translate your website.", "etranslation-multilingual"); ?>
 <?php __("Test API credentials", "etranslation-multilingual"); ?>
 <?php __("Click here to check if the selected translation engine is configured correctly.", "etranslation-multilingual"); ?>
 <?php __("Block Crawlers", "etranslation-multilingual"); ?>
-<?php __("Block crawlers from triggering automatic translations on your website.", "etranslation-multilingual"); ?>
-<?php __("Automatically Translate Slugs", "etranslation-multilingual"); ?>
-<?php __("Generate automatic translations of slugs for posts, pages and Custom Post Types.<br/>The slugs will be automatically translated starting with the second refresh of each page.", "etranslation-multilingual"); ?>
+<?php __("Block crawlers from triggering automated translations on your website.", "etranslation-multilingual"); ?>
+<?php __("Automatedly Translate Slugs", "etranslation-multilingual"); ?>
+<?php __("Generate automated translations of slugs for posts, pages and Custom Post Types.<br/>The slugs will be automatedly translated starting with the second refresh of each page.", "etranslation-multilingual"); ?>
 <?php __("Limit machine translation / characters per day", "etranslation-multilingual"); ?>
-<?php __("Add a limit to the number of automatically translated characters so you can better budget your project.", "etranslation-multilingual"); ?>
+<?php __("Add a limit to the number of automatedly translated characters so you can better budget your project.", "etranslation-multilingual"); ?>
 <?php __("Today's character count:", "etranslation-multilingual"); ?>
 <?php __("Log machine translation queries.", "etranslation-multilingual"); ?>
 <?php __("Only enable for testing purposes. Can impact performance.<br>All records are stored in the wp_etm_machine_translation_log database table. Use a plugin like <a href=\"https://wordpress.org/plugins/wp-data-access/\" target=\"_blank\">WP Data Access</a> to browse the logs or directly from your database manager (PHPMyAdmin, etc.)", "etranslation-multilingual"); ?>
@@ -316,12 +316,12 @@
 <?php __("Response:", "etranslation-multilingual"); ?>
 <?php __("Response Body:", "etranslation-multilingual"); ?>
 <?php __("Entire Response From wp_remote_get():", "etranslation-multilingual"); ?>
-<?php __("Optimize eTranslation Multilingual database tables", "etranslation-multilingual"); ?>
+<?php __("Optimize WEB-T – eTranslation Multilingual database tables", "etranslation-multilingual"); ?>
 <?php __("<strong>IMPORTANT NOTE: Before performing this action it is strongly recommended to first backup the database.</strong><br><br>", "etranslation-multilingual"); ?>
 <?php __("IMPORTANT: It is strongly recommended to first backup the database!! Are you sure you want to continue?", "etranslation-multilingual"); ?>
 <?php __("Operations to perform", "etranslation-multilingual"); ?>
 <?php __("Remove CDATA for original and dictionary strings", "etranslation-multilingual"); ?>
-<?php __("Removes CDATA from etm_original_strings and etm_dictionary_* tables.<br>This type of content should not be detected by eTranslation Multilingual. It might have been introduced in the database in older versions of the plugin.", "etranslation-multilingual"); ?>
+<?php __("Removes CDATA from etm_original_strings and etm_dictionary_* tables.<br>This type of content should not be detected by WEB-T – eTranslation Multilingual. It might have been introduced in the database in older versions of the plugin.", "etranslation-multilingual"); ?>
 <?php __("Remove untranslated links from dictionary tables", "etranslation-multilingual"); ?>
 <?php __("Removes untranslated links and images from all etm_dictionary_* tables. These tables contain translations for user-inputted strings such as post content, post title, menus etc.", "etranslation-multilingual"); ?>
 <?php __("Remove duplicate rows for gettext strings", "etranslation-multilingual"); ?>
@@ -331,26 +331,26 @@
 <?php __("Remove duplicate rows for original dictionary strings", "etranslation-multilingual"); ?>
 <?php __("Cleans up all etm_original_strings table of duplicate rows. This table contains strings in the default language, without any translation.<br>The etm_original_meta table, which contains meta information that refers to the post parent’s id, is also regenerated.<br>Such duplicates can appear in exceptional situations of unexpected behavior.", "etranslation-multilingual"); ?>
 <?php __("Optimize Database", "etranslation-multilingual"); ?>
-<?php __("eTranslation Multilingual Database Updater", "etranslation-multilingual"); ?>
-<?php __("Updating eTranslation Multilingual tables", "etranslation-multilingual"); ?>
+<?php __("WEB-T – eTranslation Multilingual Database Updater", "etranslation-multilingual"); ?>
+<?php __("Updating WEB-T – eTranslation Multilingual tables", "etranslation-multilingual"); ?>
 <?php __("Limit this menu item to the following languages", "etranslation-multilingual"); ?>
 <?php __("Date format", "etranslation-multilingual"); ?>
 <?php __("Customize the date formatting per each translated language.<br/>Leave empty for default WP setting or see more information <a href=\"https://wordpress.org/support/article/formatting-date-and-time/\" title=\"Formatting Date and Time\" target=\"_blank\">here</a>", "etranslation-multilingual"); ?>
-<?php __("To edit an existing eTranslation Multilingual language, input the language code and fill in only the columns you want to overwrite (e.g. Language name, Flag).<br>You can also add new custom languages. They will be available under General settings, All Languages list, where the URL slug can be edited.<br>For custom flag, first upload the image in media library then paste the URL.<br>Changing or deleting a custom language will impact translations and site URL's.<br>The Language code and the Automatic Translation Code should contain only alphabetical values, numerical values, \"-\" and \"_\".<br>The Automatic Translation codes can be found on <a href = \"https://cloud.google.com/translate/docs/languages\" target = \"_blank\">Google ISO Codes</a> and <a href = \"https://www.deepl.com/docs-api/translating-text/\" target = \"_blank\">DeepL Target Codes</a>.", "etranslation-multilingual"); ?>
+<?php __("To edit an existing WEB-T – eTranslation Multilingual language, input the language code and fill in only the columns you want to overwrite (e.g. Language name, Flag).<br>You can also add new custom languages. They will be available under General settings, All Languages list, where the URL slug can be edited.<br>For custom flag, first upload the image in media library then paste the URL.<br>Changing or deleting a custom language will impact translations and site URL's.<br>The Language code and the Automated Translation Code should contain only alphabetical values, numerical values, \"-\" and \"_\".<br>The Automated Translation codes can be found on <a href = \"https://cloud.google.com/translate/docs/languages\" target = \"_blank\">Google ISO Codes</a> and <a href = \"https://www.deepl.com/docs-api/translating-text/\" target = \"_blank\">DeepL Target Codes</a>.", "etranslation-multilingual"); ?>
 <?php __("Language code", "etranslation-multilingual"); ?>
 <?php __("Language name", "etranslation-multilingual"); ?>
 <?php __("Native name", "etranslation-multilingual"); ?>
-<?php __("Automatic translation code", "etranslation-multilingual"); ?>
+<?php __("Automated translation code", "etranslation-multilingual"); ?>
 <?php __("Flag URL", "etranslation-multilingual"); ?>
 <?php __("Text RTL", "etranslation-multilingual"); ?>
 <?php __("Custom language", "etranslation-multilingual"); ?>
 <?php __("Disable dynamic translation", "etranslation-multilingual"); ?>
 <?php __("It disables detection of strings displayed dynamically using JavaScript. <br/>Strings loaded via a server side AJAX call will still be translated.", "etranslation-multilingual"); ?>
 <?php __("Disable translation for gettext strings", "etranslation-multilingual"); ?>
-<?php __("Gettext Strings are strings outputted by themes and plugins. <br> Translating these types of strings through eTranslation Multilingual can be unnecessary if they are already translated using the .po/.mo translation file system.<br>Enabling this option can improve the page load performance of your site in certain cases. The disadvantage is that you can no longer edit gettext translations using eTranslation Multilingual, nor benefit from automatic translation on these strings.", "etranslation-multilingual"); ?>
+<?php __("Gettext Strings are strings outputted by themes and plugins. <br> Translating these types of strings through WEB-T – eTranslation Multilingual can be unnecessary if they are already translated using the .po/.mo translation file system.<br>Enabling this option can improve the page load performance of your site in certain cases. The disadvantage is that you can no longer edit gettext translationsWEB-T – eTranslation Multilinguallingual, nor benefit from automated translation on these strings.", "etranslation-multilingual"); ?>
 <?php __("Gettext Strings translation is disabled", "etranslation-multilingual"); ?>
 <?php __("To enable it go to ", "etranslation-multilingual"); ?>
-<?php __("eTranslation Multilingual->Advanced Settings->Debug->Disable translation for gettext strings", "etranslation-multilingual"); ?>
+<?php __("WEB-T – eTranslation Multilingual->Advanced Settings->Debug->Disable translation for gettext strings", "etranslation-multilingual"); ?>
 <?php __(" and uncheck the Checkbox.", "etranslation-multilingual"); ?>
 <?php __("Exclude translated links from sitemap", "etranslation-multilingual"); ?>
 <?php __("Disable post container tags for post title", "etranslation-multilingual"); ?>
@@ -371,14 +371,14 @@
 <?php __("Gettext String", "etranslation-multilingual"); ?>
 <?php __("Domain", "etranslation-multilingual"); ?>
 <?php __("Exclude Gettext Strings", "etranslation-multilingual"); ?>
-<?php __("Exclude these strings from being translated as Gettext strings by eTranslation Multilingual. Leave the domain empty to take into account any Gettext string.<br/>Can still be translated through po/mo files.", "etranslation-multilingual"); ?>
-<?php __("Exclude selectors only from automatic translation", "etranslation-multilingual"); ?>
-<?php __("Do not automatically translate strings that are found in html nodes matching these selectors.<br>Excludes all the children of HTML nodes matching these selectors from being automatically translated.<br>Manual translation of these strings is still possible.", "etranslation-multilingual"); ?>
+<?php __("Exclude these strings from being translated as Gettext strings by WEB-T – eTranslation Multilingual. Leave the domain empty to take into account any Gettext string.<br/>Can still be translated through po/mo files.", "etranslation-multilingual"); ?>
+<?php __("Exclude selectors only from automated translation", "etranslation-multilingual"); ?>
+<?php __("Do not automatedly translate strings that are found in html nodes matching these selectors.<br>Excludes all the children of HTML nodes matching these selectors from being automatedly translated.<br>Manual translation of these strings is still possible.", "etranslation-multilingual"); ?>
 <?php __("Exclude selectors from translation", "etranslation-multilingual"); ?>
-<?php __("Do not translate strings that are found in html nodes matching these selectors.<br>Excludes all the children of HTML nodes matching these selectors from being translated.<br>These strings cannot be translated manually nor automatically.", "etranslation-multilingual"); ?>
+<?php __("Do not translate strings that are found in html nodes matching these selectors.<br>Excludes all the children of HTML nodes matching these selectors from being translated.<br>These strings cannot be translated manually nor automatedly.", "etranslation-multilingual"); ?>
 <?php __("String", "etranslation-multilingual"); ?>
-<?php __("Exclude strings from automatic translation", "etranslation-multilingual"); ?>
-<?php __("Do not automatically translate these strings (ex. names, technical words...)<br>Paragraphs containing these strings will still be translated except for the specified part.", "etranslation-multilingual"); ?>
+<?php __("Exclude strings from automated translation", "etranslation-multilingual"); ?>
+<?php __("Do not automatedly translate these strings (ex. names, technical words...)<br>Paragraphs containing these strings will still be translated except for the specified part.", "etranslation-multilingual"); ?>
 <?php __("Fix broken HTML", "etranslation-multilingual"); ?>
 <?php __("General attempt to fix broken or missing HTML on translated pages.<br/>", "etranslation-multilingual"); ?>
 <?php __("Force slash at end of home url:", "etranslation-multilingual"); ?>
@@ -414,7 +414,7 @@
 <?php __("There was an error with your Google Translate key.", "etranslation-multilingual"); ?>
 <?php __("Scanning item %1$d of %2$d...", "etranslation-multilingual"); ?>
 <?php __("Manually translated", "etranslation-multilingual"); ?>
-<?php __("Automatically translated", "etranslation-multilingual"); ?>
+<?php __("Automatedly translated", "etranslation-multilingual"); ?>
 <?php __("Not translated", "etranslation-multilingual"); ?>
 <?php __("Bulk Actions", "etranslation-multilingual"); ?>
 <?php __("Delete entries", "etranslation-multilingual"); ?>
@@ -444,7 +444,7 @@
 <?php __("To continue please type the word:", "etranslation-multilingual"); ?>
 <?php __("The word typed was incorrect. Action was cancelled.", "etranslation-multilingual"); ?>
 <?php __("in", "etranslation-multilingual"); ?>
-<?php __("Warning: This action cannot be undone. Deleting a string will remove its current translation. The original string will appear again in this interface after eTranslation Multilingual detects it. This action is NOT equivalent to excluding the string from being translated again.", "etranslation-multilingual"); ?>
+<?php __("Warning: This action cannot be undone. Deleting a string will remove its current translation. The original string will appear again in this interface after WEB-T – eTranslation Multilingual detects it. This action is NOT equivalent to excluding the string from being translated again.", "etranslation-multilingual"); ?>
 <?php __("Navigate to next page", "etranslation-multilingual"); ?>
 <?php __("Navigate to previous page", "etranslation-multilingual"); ?>
 <?php __("Navigate to first page", "etranslation-multilingual"); ?>
@@ -506,7 +506,7 @@
 <?php __("We could not process your request. Please try again later.", "etranslation-multilingual"); ?>
 <?php __("Visit <a href=\"%s\" target=\"_blank\">this link</a> to see how you can set up an API key and control API costs.", "etranslation-multilingual"); ?>
 <?php __("Translator", "etranslation-multilingual"); ?>
-<?php __(" eTranslation Multilingual Settings", "etranslation-multilingual"); ?>
+<?php __(" WEB-T – eTranslation Multilingual Settings", "etranslation-multilingual"); ?>
 <?php __("Allow this user to translate the website.", "etranslation-multilingual"); ?>
 <?php __("Taxonomy Slugs", "etranslation-multilingual"); ?>
 <?php __("Search Taxonomy Slugs", "etranslation-multilingual"); ?>
@@ -529,4 +529,4 @@
 <?php __("WooCommerce Slugs", "etranslation-multilingual"); ?>
 <?php __("WooCommerce Slug", "etranslation-multilingual"); ?>
 <?php __("Search WooCommerce Slugs", "etranslation-multilingual"); ?>
-<?php __("Please enable automatic translation and enter valid eTranslation credentials first!", "etranslation-multilingual"); ?>
+<?php __("Please enable automated translation and enter valid eTranslation credentials first!", "etranslation-multilingual"); ?>

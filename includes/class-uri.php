@@ -1,6 +1,9 @@
 <?php
 namespace eTranslationMultilingual;
 
+/**
+ * URI utility class
+ */
 class Uri
 {
     const SCHEMES_WITH_AUTHORITY = ';http;https;ftp';
