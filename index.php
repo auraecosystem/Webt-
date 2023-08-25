@@ -9,10 +9,10 @@ Text Domain: etranslation-multilingual
 Domain Path: /languages
 License: GPL2
 WC requires at least: 2.5.0
-WC tested up to: 7.2.1
+WC tested up to: 8.0.2
 
 == Copyright ==
-Copyright (C) 2022 European Union, 2017 Cozmoslabs (www.cozmoslabs.com)
+Copyright (C) 2023 European Union, 2017 Cozmoslabs (www.cozmoslabs.com)
 
 This program is free software; you can redistribute it and/or modify
 it under the terms of the GNU General Public License as published by

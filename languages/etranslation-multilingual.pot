@@ -1,4 +1,4 @@
-# Copyright (C) 2022 Tilde
+# Copyright (C) 2023 European Union
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""

@@ -8,9 +8,8 @@ Developed by Tilde (www.tilde.com) for EU.
 Version 1.0.0 was developed by Tilde (www.tilde.com) under European Language Resource Coordination action (www.lr-coordination.eu).
 
   This program is free software; you can redistribute it and/or
-modify it under the terms of the GNU General Public License
-as published by the Free Software Foundation; either version 2
-of the License, or (at your option) any later version.
+modify it under the terms of the GNU General Public License version 2
+as published by the Free Software Foundation.
 
 This program is distributed in the hope that it will be useful,
 but WITHOUT ANY WARRANTY; without even the implied warranty of
@@ -49,7 +48,7 @@ Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA 02110-1301 USA
 */
 
 ==============
-The original code for TranslatePress 2.4.4 (available here: https://plugins.trac.wordpress.org/browser/translatepress-multilingual?order=name) has been modified in August 2023. Modifications copyright (C) 2023 European Union.
+The original code for TranslatePress 2.4.4 (available here: https://plugins.trac.wordpress.org/browser/translatepress-multilingual?order=name) on which the WEB-T plugin builds has been modified in August 2023. Modifications copyright (C) 2023 European Union.
 ========================================================================================
 
 PHP Simple HTML DOM Parser 1.9.1
