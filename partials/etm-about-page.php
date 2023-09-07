@@ -11,10 +11,13 @@
 			<p>
 				<?php
 				echo wp_kses(
-					__( 'WEB-T – eTranslation Multilingual is a part of European Multilingual Web (EMW) project by EC (<a href="https://example.com">https://example.com</a>).<br/>User manual for this plugin is available here: <a href="#">[link]</a>', 'etranslation-multilingual' ),
+					__( 'WEB-T – eTranslation Multilingual a plugin that allows you to translate your WordPress website content using machine translation or manually. It comes with a default translation provider, eTranslation, but can be configured to use custom providers.<br/>See how to <a target="_blank" href="https://website-translation.language-tools.ec.europa.eu/solutions/wordpress_en">configure and use this plugin</a>.', 'etranslation-multilingual' ),
 					array(
 						'br' => array(),
-						'a'  => array( 'href' ),
+						'a'  => array(
+							'href'   => array(),
+							'target' => array(),
+						),
 					)
 				);
 				?>
@@ -22,7 +25,17 @@
 
 			<h3><?php esc_html_e( 'More information', 'etranslation-multilingual' ); ?></h3>
 			<p class="description">
-				<?php echo wp_kses( __( 'Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.', 'etranslation-multilingual' ), array() ); ?>
+				<?php
+				echo wp_kses(
+					__( 'WEB-T is a part of European Multilingual Web (EMW) project by EC (<a target="_blank" href="https://website-translation.language-tools.ec.europa.eu/web-t-connecting-languages-0_en">Learn more</a>).', 'etranslation-multilingual' ),
+					array(
+						'a' => array(
+							'href'   => array(),
+							'target' => array(),
+						),
+					)
+				);
+				?>
 			</p>
 			<p>
 				<img class="about-tab-img" alt="EC logotype" src="<?php echo esc_url( ETM_PLUGIN_URL . 'assets/images/ec_logotype.svg' ); ?>" />
