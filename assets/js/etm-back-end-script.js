@@ -222,6 +222,11 @@ jQuery( function() {
             jQuery( '#etm-sortable-languages' ).sortable({ handle: '.etm-sortable-handle' });
             jQuery( '#etm-add-language' ).click( _this.add_language );
             jQuery( '.etm-remove-language' ).click( _this.remove_language );
+            jQuery( '.etm-remove-language' ).keyup(function(e) {
+                if ( e.key == 'Enter' ) {
+                    _this.remove_language( e );
+                }
+            });
             jQuery( '#etm-default-language' ).on( 'change', _this.update_default_language );
             jQuery( "form[action='options.php']").on ( 'submit', _this.onsubmit );
             jQuery( '#etm-languages-table' ).on( 'change', '.etm-translation-language', _this.update_url_slug_and_status );
@@ -245,7 +250,12 @@ jQuery( function() {
 
             var removeButtons = table.querySelectorAll( '.etm-adst-remove-element' );
             for( var i = 0 ; i < removeButtons.length ; i++ ) {
-                removeButtons[i].addEventListener("click", _this.remove_item)
+                removeButtons[i].addEventListener("click", _this.remove_item);
+                removeButtons[i].addEventListener('keyup', e => {
+                    if (e.key == 'Enter') {
+                        _this.remove_item(e);
+                    }
+                });
             }
         }
 
@@ -376,7 +386,7 @@ jQuery( function() {
                         console.log(`Invalid response status after calling URL on pre-translation: ${response.status}`, u);
                     }
                 })
-                .catch(error => console.log(`Error loading URL on pre-translation: ${u}`, error));
+                .catch(error => console.log(`Error loading URL on pre-translation: ${u}`));
         });
     });
 

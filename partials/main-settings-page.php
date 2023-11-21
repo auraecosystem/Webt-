@@ -79,7 +79,7 @@
 					<th scope="row"><?php esc_html_e( 'Language Switcher', 'etranslation-multilingual' ); ?> </th>
 					<td>
 						<div class="etm-ls-type">
-							<input type="checkbox" disabled checked id="etm-ls-shortcode" ><b><?php esc_html_e( 'Shortcode ', 'etranslation-multilingual' ); ?>[language-switcher] </b>
+							<label><input type="checkbox" disabled checked id="etm-ls-shortcode" ><b><?php esc_html_e( 'Shortcode ', 'etranslation-multilingual' ); ?>[language-switcher] </b></label>
 							<div aria-labelledby="etm-ls-shortcode">
 								<?php $this->output_language_switcher_select( 'shortcode-options', $this->settings['shortcode-options'] ); ?>
 							</div>

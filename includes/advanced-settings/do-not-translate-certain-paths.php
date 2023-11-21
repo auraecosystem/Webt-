@@ -50,9 +50,9 @@ function etm_output_do_not_translate_certain_paths( $setting ) {
 				</label>
 			</div>
 
-			<textarea title="Paths" class="etm-adv-big-textarea" name="etm_advanced_settings[<?php echo esc_attr( $setting['name'] ); ?>][paths]"><?php echo isset( $etm_settings['etm_advanced_settings'][ $setting['name'] ]['paths'] ) ? esc_textarea( $etm_settings['etm_advanced_settings'][ $setting['name'] ]['paths'] ) : ''; ?></textarea>
+			<textarea aria-labelledby="etm-adv-translate-certain-paths-desc" class="etm-adv-big-textarea" name="etm_advanced_settings[<?php echo esc_attr( $setting['name'] ); ?>][paths]"><?php echo isset( $etm_settings['etm_advanced_settings'][ $setting['name'] ]['paths'] ) ? esc_textarea( $etm_settings['etm_advanced_settings'][ $setting['name'] ]['paths'] ) : ''; ?></textarea>
 
-			<p class="description"><?php echo wp_kses_post( $setting['description'] ); ?></p>
+			<p class="description" id="etm-adv-translate-certain-paths-desc"><?php echo wp_kses_post( $setting['description'] ); ?></p>
 		</td>
 	</tr>
 

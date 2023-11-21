@@ -422,9 +422,9 @@ class ETM_Advanced_Tab {
 		$html = "
              <tr>
                 <th scope='row' id='" . esc_attr( $label_id ) . "'>" . esc_html( $setting['label'] ) . "</th>
-                <td aria-labelledby='" . esc_attr( $label_id ) . "'>
+                <td>
 	                <label>
-	                    <input type='" . esc_attr( $type ) . "' id='" . esc_attr( $setting['name'] ) . "' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . "]' value='" . esc_attr( $value ) . "'>
+	                    <input aria-labelledby='" . esc_attr( $label_id ) . "' type='" . esc_attr( $type ) . "' id='" . esc_attr( $setting['name'] ) . "' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . "]' value='" . esc_attr( $value ) . "'>
 			        </label>
                     <p class='description'>
                         " . wp_kses_post( $setting['description'] ) . '
@@ -491,9 +491,9 @@ class ETM_Advanced_Tab {
 		$html = "
              <tr>
                 <th scope='row' id='" . esc_attr( $label_id ) . "'>" . esc_html( $setting['label'] ) . "</th>
-                <td aria-labelledby='" . esc_attr( $label_id ) . "'>
+                <td>
 	                <label>
-	                    <select class='advanced-setting-select' id='" . esc_attr( $setting['name'] ) . "' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . "]'>
+	                    <select aria-labelledby='" . esc_attr( $label_id ) . "' class='advanced-setting-select' id='" . esc_attr( $setting['name'] ) . "' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . "]'>
 	                        " . $options . "
 	                    </select>
 			        </label>
@@ -517,11 +517,11 @@ class ETM_Advanced_Tab {
 		if ( ! isset( $setting['no-border'] ) || $setting['no-border'] !== true ) {
 			 $html .= "
              <tr class='advanced-setting-separator' id='" . esc_attr( $setting['name'] ) . "'>
-                <th scope='row'></th>
+                <td></td>
                 <td></td>
             </tr>";
 		}
-		$html .= '<tr><td><h2>' . esc_html( $setting['label'] ) . '<h2></td></tr>';
+		$html .= '<tr><td><h2>' . esc_html( $setting['label'] ) . '</h2></td></tr>';
 		return apply_filters( 'etm_advanced_setting_separator', $html );
 	}
 
@@ -543,10 +543,10 @@ class ETM_Advanced_Tab {
 						<thead>
 							";
 		foreach ( $setting['columns'] as $key => $value ) {
-			$html .= '<th id="' . esc_attr( $this->string_to_label_id( $value ) ) . '"><strong>' . esc_html( $value ) . '</strong></th>';
+			$html .= '<th id="' . esc_attr( $this->string_to_label_id( $label_id . $value ) ) . '"><strong>' . esc_html( $value ) . '</strong></th>';
 		}
 		// "Remove" button
-		$html .= '<th></th>';
+		$html .= '<td></td>';
 
 		// list existing entries
 		$html .= '		</thead>';
@@ -561,9 +561,9 @@ class ETM_Advanced_Tab {
 				$html .= "<tr class='etm-list-entry'>";
 				foreach ( $setting['columns'] as $column => $column_name ) {
 					$label = $this->string_to_label_id( $column_name );
-					$html .= "<td><textarea aria-labelledby='" . esc_attr( $label ) . "' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $column ) . "][]'>" . htmlspecialchars( $adv_option[ $setting['name'] ][ $column ][ $index ], ENT_QUOTES ) . '</textarea></td>';
+					$html .= "<td><textarea aria-labelledby='" . esc_attr( $label_id . $label ) . "' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $column ) . "][]'>" . htmlspecialchars( $adv_option[ $setting['name'] ][ $column ][ $index ], ENT_QUOTES ) . '</textarea></td>';
 				}
-				$html .= "<td><span class='etm-adst-remove-element' data-confirm-message='" . esc_html__( 'Are you sure you want to remove this item?', 'etranslation-multilingual' ) . "'>" . esc_html__( 'Remove', 'etranslation-multilingual' ) . '</span></td>';
+				$html .= "<td><span tabindex='0' role='button' class='etm-adst-remove-element' data-confirm-message='" . esc_html__( 'Are you sure you want to remove this item?', 'etranslation-multilingual' ) . "'>" . esc_html__( 'Remove', 'etranslation-multilingual' ) . '</span></td>';
 				$html .= '</tr>';
 			}
 		}
@@ -572,10 +572,10 @@ class ETM_Advanced_Tab {
 		$html .= "<tr class='etm-add-list-entry etm-list-entry'>";
 		foreach ( $setting['columns'] as $column => $column_name ) {
 			$label = $this->string_to_label_id( $column_name );
-			$html .= "<td><textarea aria-labelledby='" . esc_attr( $label ) . "' id='new_entry_" . esc_attr( $setting['name'] ) . '_' . esc_attr( $column ) . "' data-name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $column ) . "][]' data-setting-name='" . esc_attr( $setting['name'] ) . "' data-column-name='" . esc_attr( $column ) . "'></textarea></td>";
+			$html .= "<td><textarea aria-labelledby='" . esc_attr( $label_id . $label ) . "' id='new_entry_" . esc_attr( $setting['name'] ) . '_' . esc_attr( $column ) . "' data-name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $column ) . "][]' data-setting-name='" . esc_attr( $setting['name'] ) . "' data-column-name='" . esc_attr( $column ) . "'></textarea></td>";
 
 		}
-		$html .= "<td><input type='button' class='button-secondary etm-adst-button-add-new-item' value='" . esc_html__( 'Add', 'etranslation-multilingual' ) . "'><span class='etm-adst-remove-element d-none' data-confirm-message='" . esc_html__( 'Are you sure you want to remove this item?', 'etranslation-multilingual' ) . "'>" . esc_html__( 'Remove', 'etranslation-multilingual' ) . '</span></td>';
+		$html .= "<td><input type='button' class='button-secondary etm-adst-button-add-new-item' value='" . esc_html__( 'Add', 'etranslation-multilingual' ) . "'><span tabindex='0' role='button' class='etm-adst-remove-element d-none' data-confirm-message='" . esc_html__( 'Are you sure you want to remove this item?', 'etranslation-multilingual' ) . "'>" . esc_html__( 'Remove', 'etranslation-multilingual' ) . '</span></td>';
 		$html .= '</tr></table>';
 
 		$html .= "<p class='description'>
@@ -618,15 +618,16 @@ class ETM_Advanced_Tab {
 						<thead>
 							";
 		foreach ( $setting['columns'] as $option_name => $option_details ) {
+			$id = $this->string_to_label_id( $option_details['label'] );
 			if ( isset( $setting['columns'][ $option_name ]['required'] ) && $setting['columns'][ $option_name ]['required'] === true ) {
-				$html .= '<th class="etm_lang_code"><strong>' . esc_html( $option_details['label'] ) . '<span title="Required"> *</span> </strong></th>';
+				$html .= '<th id="' . esc_attr( $id ) . '" class="etm_lang_code"><strong>' . esc_html( $option_details['label'] ) . '<span title="Required"> *</span> </strong></th>';
 			} else {
-				$html .= '<th><strong>' . esc_html( $option_details['label'] ) . '</strong></th>';
+				$html .= '<th id="' . esc_attr( $id ) . '"><strong>' . esc_html( $option_details['label'] ) . '</strong></th>';
 			}
 		}
 
 		// "Remove" button
-		$html .= '<th></th>';
+		$html .= '<td></td>';
 
 		// list existing entries
 		$html .= '		</thead>';
@@ -643,16 +644,17 @@ class ETM_Advanced_Tab {
 				$html .= "<tr class='etm-list-entry'>";
 
 				foreach ( $setting['columns'] as $option_name => $option_details ) {
+					$labelled_by = $this->string_to_label_id( $option_details['label'] );
 					switch ( $option_details['type'] ) {
 						case 'text':
-							$html .= "<td class=' " . $option_name . " '><input class='etm_narrow_input' type='text' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]' value='" . htmlspecialchars( $adv_option[ $setting['name'] ][ $option_name ][ $index ], ENT_QUOTES ) . "'></td>";
+							$html .= "<td class=' " . $option_name . " '><input aria-labelledby='" . esc_attr( $labelled_by ) . "' class='etm_narrow_input' type='text' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]' value='" . htmlspecialchars( $adv_option[ $setting['name'] ][ $option_name ][ $index ], ENT_QUOTES ) . "'></td>";
 
 							break;
 						case 'textarea':
-							$html .= "<td><textarea class='etm_narrow_input' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]'>" . htmlspecialchars( $adv_option[ $setting['name'] ][ $option_name ][ $index ], ENT_QUOTES ) . '</textarea></td>';
+							$html .= "<td><textarea aria-labelledby='" . esc_attr( $labelled_by ) . "' class='etm_narrow_input' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]'>" . htmlspecialchars( $adv_option[ $setting['name'] ][ $option_name ][ $index ], ENT_QUOTES ) . '</textarea></td>';
 							break;
 						case 'select':
-							$html .= "<td><select class='etm-select-advanced' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]'>";
+							$html .= "<td><select aria-labelledby='" . esc_attr( $labelled_by ) . "' class='etm-select-advanced' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]'>";
 							$html .= "<option value=''>" . esc_html__( 'Select...', 'etranslation-multilingual' ) . '</option>';
 							foreach ( $option_details['values'] as $select_key => $select_value ) {
 								$selected = ( $adv_option[ $setting['name'] ][ $option_name ][ $index ] === $select_value ) ? "selected='selected'" : '';
@@ -663,13 +665,13 @@ class ETM_Advanced_Tab {
 						case 'checkbox':
 							$datavalue = isset( $adv_option[ $setting['name'] ][ $option_name ][ $index ] ) ? htmlspecialchars( $adv_option[ $setting['name'] ][ $option_name ][ $index ], ENT_QUOTES ) : '';
 							$checked   = ( $datavalue === 'yes' ) ? "checked='checked'" : '';
-							$html     .= "<td><input type='checkbox' class='etm-adv-chk' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]' id='new_entry_" . esc_attr( $setting['name'] ) . '_' . esc_attr( $option_name ) . "' data-name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]' data-setting-name='" . esc_attr( $setting['name'] ) . "' data-column-name='" . esc_attr( $option_name ) . "' value='yes' " . $checked . '>';
+							$html     .= "<td><input aria-labelledby='" . esc_attr( $labelled_by ) . "' type='checkbox' class='etm-adv-chk' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]' id='new_entry_" . esc_attr( $setting['name'] ) . '_' . esc_attr( $option_name ) . "' data-name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]' data-setting-name='" . esc_attr( $setting['name'] ) . "' data-column-name='" . esc_attr( $option_name ) . "' value='yes' " . $checked . '>';
 							$html     .= "<input type='hidden' name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]' id='new_entry_" . esc_attr( $setting['name'] ) . '_' . esc_attr( $option_name ) . "' data-name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]' data-setting-name='" . esc_attr( $setting['name'] ) . "' data-column-name='" . esc_attr( $option_name ) . "' value=''>";
 							$html     .= '</td>';
 							break;
 					}
 				}
-				$html .= "<td><span class='etm-adst-remove-element' data-confirm-message='" . esc_html__( 'Are you sure you want to remove this item?', 'etranslation-multilingual' ) . "'>" . esc_html__( 'Remove', 'etranslation-multilingual' ) . '</span></td>';
+				$html .= "<td><span tabindex='0' role='button' class='etm-adst-remove-element' data-confirm-message='" . esc_html__( 'Are you sure you want to remove this item?', 'etranslation-multilingual' ) . "'>" . esc_html__( 'Remove', 'etranslation-multilingual' ) . '</span></td>';
 				$html .= '</tr>';
 			}
 		}
@@ -677,16 +679,16 @@ class ETM_Advanced_Tab {
 		$html .= "<tr class='etm-add-list-entry etm-list-entry'>";
 
 		foreach ( $setting['columns'] as $option_name => $option_details ) {
-
+			$labelled_by = $this->string_to_label_id( $option_details['label'] );
 			switch ( $option_details['type'] ) {
 				case 'text':
-					$html .= "<td class=' " . $option_name . " '><input type='text' class='etm_narrow_input' id='new_entry_" . esc_attr( $setting['name'] ) . '_' . esc_attr( $option_name ) . "' data-name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]' data-setting-name='" . esc_attr( $setting['name'] ) . "' data-column-name='" . esc_attr( $option_name ) . "' placeholder='" . esc_attr( $setting['columns'][ $option_name ]['placeholder'] ) . "' '></input></td>";
+					$html .= "<td class=' " . $option_name . " '><input aria-labelledby='" . esc_attr( $labelled_by ) . "' type='text' class='etm_narrow_input' id='new_entry_" . esc_attr( $setting['name'] ) . '_' . esc_attr( $option_name ) . "' data-name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]' data-setting-name='" . esc_attr( $setting['name'] ) . "' data-column-name='" . esc_attr( $option_name ) . "' placeholder='" . esc_attr( $setting['columns'][ $option_name ]['placeholder'] ) . "' '></input></td>";
 					break;
 				case 'textarea':
-					$html .= "<td class='etm_narrow_input'><textarea id='new_entry_" . esc_attr( $setting['name'] ) . '_' . esc_attr( $option_name ) . "' data-name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]' data-setting-name='" . esc_attr( $setting['name'] ) . "' data-column-name='" . esc_attr( $option_name ) . "'></textarea></td>";
+					$html .= "<td class='etm_narrow_input'><textarea aria-labelledby='" . esc_attr( $labelled_by ) . "' id='new_entry_" . esc_attr( $setting['name'] ) . '_' . esc_attr( $option_name ) . "' data-name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]' data-setting-name='" . esc_attr( $setting['name'] ) . "' data-column-name='" . esc_attr( $option_name ) . "'></textarea></td>";
 					break;
 				case 'select':
-					$html .= "<td><select id='new_entry_" . esc_attr( $setting['name'] ) . '_' . esc_attr( $option_name ) . "' data-name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]' data-setting-name='" . esc_attr( $setting['name'] ) . "' data-column-name='" . esc_attr( $option_name ) . "'>";
+					$html .= "<td><select aria-labelledby='" . esc_attr( $labelled_by ) . "' id='new_entry_" . esc_attr( $setting['name'] ) . '_' . esc_attr( $option_name ) . "' data-name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]' data-setting-name='" . esc_attr( $setting['name'] ) . "' data-column-name='" . esc_attr( $option_name ) . "'>";
 					$html .= "<option value=''>" . __( 'Select...', 'etranslation-multilingual' ) . '</option>';
 					foreach ( $option_details['values'] as $select_key => $select_value ) {
 						$html .= "<option value='" . esc_attr( $select_value ) . "'>" . esc_html( $select_value ) . '</option>';
@@ -694,13 +696,13 @@ class ETM_Advanced_Tab {
 					$html .= '</select></td>';
 					break;
 				case 'checkbox':
-					$html .= "<td><input type='checkbox' class='etm-adv-chk' id='new_entry_" . esc_attr( $setting['name'] ) . '_' . esc_attr( $option_name ) . "' data-name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]' data-column-name='" . esc_attr( $option_name ) . "' value='yes'>";
+					$html .= "<td><input aria-labelledby='" . esc_attr( $labelled_by ) . "' type='checkbox' class='etm-adv-chk' id='new_entry_" . esc_attr( $setting['name'] ) . '_' . esc_attr( $option_name ) . "' data-name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]' data-column-name='" . esc_attr( $option_name ) . "' value='yes'>";
 					$html .= "<input type='hidden' id='new_entry_" . esc_attr( $setting['name'] ) . '_' . esc_attr( $option_name ) . "' data-name='etm_advanced_settings[" . esc_attr( $setting['name'] ) . '][' . esc_attr( $option_name ) . "][]' data-column-name='" . esc_attr( $option_name ) . "' value=''>";
 					$html .= '</td>';
 					break;
 			}
 		}
-		$html .= "<td><input type='button' id='button_add_" . esc_attr( $setting['name'] ) . "' class='button-secondary etm-adst-button-add-new-item' value='" . esc_html__( 'Add', 'etranslation-multilingual' ) . "'><span class='etm-adst-remove-element d-none' data-confirm-message='" . esc_html__( 'Are you sure you want to remove this item?', 'etranslation-multilingual' ) . "'>" . esc_html__( 'Remove', 'etranslation-multilingual' ) . '</span></td>';
+		$html .= "<td><input type='button' id='button_add_" . esc_attr( $setting['name'] ) . "' class='button-secondary etm-adst-button-add-new-item' value='" . esc_html__( 'Add', 'etranslation-multilingual' ) . "'><span tabindex='0' role='button' class='etm-adst-remove-element d-none' data-confirm-message='" . esc_html__( 'Are you sure you want to remove this item?', 'etranslation-multilingual' ) . "'>" . esc_html__( 'Remove', 'etranslation-multilingual' ) . '</span></td>';
 		$html .= '</tr></table>';
 		$html .= "<p class='description'>
                         " . wp_kses_post( $setting['description'] ) . '

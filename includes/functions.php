@@ -234,27 +234,31 @@ function etm_wp_kses( $string ) {
  */
 function escape_and_echo_html( $html ) {
 	$allowed_tags              = wp_kses_allowed_html( 'post' );
-	$allowed_tags['input']    = array(
-		'class'       => array(),
-		'id'          => array(),
-		'name'        => array(),
-		'value'       => array(),
-		'type'        => array(),
-		'checked'     => array(),
-		'placeholder' => array(),
+	$allowed_tags['input']     = array(
+		'class'           => array(),
+		'id'              => array(),
+		'name'            => array(),
+		'value'           => array(),
+		'type'            => array(),
+		'checked'         => array(),
+		'placeholder'     => array(),
+		'aria-labelledby' => array(),
 	);
-	$allowed_tags['select']   = array(
-		'class' => array(),
-		'id'    => array(),
-		'name'  => array(),
-		'value' => array(),
-		'type'  => array(),
+	$allowed_tags['select']    = array(
+		'class'           => array(),
+		'id'              => array(),
+		'name'            => array(),
+		'value'           => array(),
+		'type'            => array(),
+		'title'           => array(),
+		'aria-labelledby' => array(),
 	);
-	$allowed_tags['option']   = array(
-		'selected' => array(),
-		'checked'  => array(),
-		'value'    => array(),
-		'label'    => array(),
+	$allowed_tags['option']    = array(
+		'selected'        => array(),
+		'checked'         => array(),
+		'value'           => array(),
+		'label'           => array(),
+		'aria-labelledby' => array(),
 	);
 	$data_attributes           = array(
 		'data-name'            => array(),
@@ -264,6 +268,7 @@ function escape_and_echo_html( $html ) {
 	);
 	$allowed_tags['input']    += $data_attributes;
 	$allowed_tags['textarea'] += $data_attributes;
+	$allowed_tags['span']     += array( 'tabindex' => array() );
 
 	echo wp_kses( $html, $allowed_tags );
 }
@@ -730,12 +735,12 @@ function etm_output_svg( $icon = '' ) {
 	switch ( $icon ) {
 		case 'check':
 			?>
-			<svg class="etm-svg-icon fas-check-circle"><use xlink:href="#check-circle"></use></svg>
+			<svg class="etm-svg-icon fas-check-circle"><title>Success</title><use xlink:href="#check-circle"></use></svg>
 			<?php
 			break;
 		case 'error':
 			?>
-			<svg class="etm-svg-icon fas-times-circle"><use xlink:href="#times-circle"></use></svg>
+			<svg class="etm-svg-icon fas-times-circle"><title>Error</title><use xlink:href="#times-circle"></use></svg>
 			<?php
 			break;
 		default:

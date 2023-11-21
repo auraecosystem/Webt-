@@ -4,10 +4,10 @@
 		<table id="etm-languages-table">
 			<thead>
 				<tr>
-					<th colspan="2"><?php esc_html_e( 'Language', 'etranslation-multilingual' ); ?></th>
-					<th><?php esc_html_e( 'Domain', 'etranslation-multilingual' ); ?></th>
-					<th><?php esc_html_e( 'Code', 'etranslation-multilingual' ); ?></th>
-					<th><?php esc_html_e( 'Slug', 'etranslation-multilingual' ); ?></th>
+					<th colspan="2" id="language-header"><?php esc_html_e( 'Language', 'etranslation-multilingual' ); ?></th>
+					<th id="domain-header"><?php esc_html_e( 'Domain', 'etranslation-multilingual' ); ?></th>
+					<th id="code-header"><?php esc_html_e( 'Code', 'etranslation-multilingual' ); ?></th>
+					<th id="slug-header"><?php esc_html_e( 'Slug', 'etranslation-multilingual' ); ?></th>
 				</tr>
 			</thead>
 			<tbody id="etm-sortable-languages" class="etm-language-selector-limited">
@@ -18,7 +18,7 @@
 				<tr class="etm-language">
 					<td><span class="etm-sortable-handle"></span></td>
 					<td>
-						<select aria-label="Select language" name="etm_settings[translation-languages][]" class="etm-select2 etm-translation-language" <?php echo ( esc_attr( $default_language ) ) ? 'disabled' : ''; ?>>
+						<select aria-labelledby="language-header" name="etm_settings[translation-languages][]" class="etm-select2 etm-translation-language" <?php echo ( esc_attr( $default_language ) ) ? 'disabled' : ''; ?>>
 							<?php foreach ( $languages as $language_code => $language_name ) { ?>
 								<option title="<?php echo esc_attr( $language_code ); ?>" value="<?php echo esc_attr( $language_code ); ?>" <?php echo ( $language_code == $selected_language_code ) ? 'selected' : ''; ?>>
 									<?php echo ( esc_html( $default_language ) ) ? 'Default: ' : ''; ?>
@@ -32,16 +32,16 @@
 						<?php } ?>
 					</td>
 					<td>
-						<select name="etm_settings[translation-languages-domain][]" class="etm-translation-language-domain" aria-label="Select MT domain"></select>
+						<select name="etm_settings[translation-languages-domain][]" class="etm-translation-language-domain" aria-labelledby="domain-header"></select>
 					</td>
 					<td>
-						<input aria-label="Language code" class="etm-language-code etm-code-slug" type="text" disabled value="<?php echo esc_attr( $selected_language_code ); ?>">
+						<input aria-labelledby="code-header" class="etm-language-code etm-code-slug" type="text" disabled value="<?php echo esc_attr( $selected_language_code ); ?>">
 					</td>
 					<td>
-						<input aria-label="Slug" class="etm-language-slug etm-code-slug" name="etm_settings[url-slugs][<?php echo esc_attr( $selected_language_code ); ?>]" type="text" style="text-transform: lowercase;" value="<?php echo esc_attr( $this->url_converter->get_url_slug( $selected_language_code, false ) ); ?>">
+						<input aria-labelledby="slug-header" class="etm-language-slug etm-code-slug" name="etm_settings[url-slugs][<?php echo esc_attr( $selected_language_code ); ?>]" type="text" style="text-transform: lowercase;" value="<?php echo esc_attr( $this->url_converter->get_url_slug( $selected_language_code, false ) ); ?>">
 					</td>
 					<td>
-						<a  aria-label="Remove language" class="etm-remove-language" style=" <?php echo ( esc_attr( $default_language ) ) ? 'display:none' : ''; ?>" data-confirm-message="<?php esc_attr_e( 'Are you sure you want to remove this language?', 'etranslation-multilingual' ); ?>"><?php esc_html_e( 'Remove', 'etranslation-multilingual' ); ?></a>
+						<a tabindex="0" aria-label="Remove language" class="etm-remove-language" style=" <?php echo ( esc_attr( $default_language ) ) ? 'display:none' : ''; ?>" data-confirm-message="<?php esc_attr_e( 'Are you sure you want to remove this language?', 'etranslation-multilingual' ); ?>"><?php esc_html_e( 'Remove', 'etranslation-multilingual' ); ?></a>
 					</td>
 				</tr>
 			<?php } ?>

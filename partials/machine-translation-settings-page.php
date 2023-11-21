@@ -29,8 +29,8 @@
 
 					<?php foreach ( $translation_engines as $engine ) : ?>
 						<label for="etm-translation-engine-<?php echo esc_attr( $engine['value'] ); ?>" style="margin-right:10px;">
-							 <input type="radio" class="etm-translation-engine etm-radio" id="etm-translation-engine-<?php echo esc_attr( $engine['value'] ); ?>" name="etm_machine_translation_settings[translation-engine]" value="<?php echo esc_attr( $engine['value'] ); ?>" <?php checked( $this->settings['etm_machine_translation_settings']['translation-engine'], $engine['value'] ); ?>>
-							 <?php echo esc_html( $engine['label'] ); ?>
+							<input type="radio" class="etm-translation-engine etm-radio" id="etm-translation-engine-<?php echo esc_attr( $engine['value'] ); ?>" name="etm_machine_translation_settings[translation-engine]" value="<?php echo esc_attr( $engine['value'] ); ?>" <?php checked( $this->settings['etm_machine_translation_settings']['translation-engine'], $engine['value'] ); ?>>
+							<?php echo esc_html( $engine['label'] ); ?>
 						</label>
 					<?php endforeach; ?>
 
@@ -44,7 +44,7 @@
 
 			<?php if ( ! empty( $machine_translator->credentials_set() ) ) : ?>
 				<tr id="etm-test-api-key">
-					<th scope="row"></th>
+					<td></td>
 					<td>
 						<a href="<?php echo esc_url( admin_url( 'admin.php?page=etm_test_machine_api' ) ); ?>" class="button-secondary"><?php esc_html_e( 'Test API credentials', 'etranslation-multilingual' ); ?></a>
 						<p class="description">
@@ -70,13 +70,13 @@
 			</tr>
 
 			<tr>
-			   <th scope="row" id="log-mt-queries-label"><?php esc_html_e( 'Log machine translation queries.', 'etranslation-multilingual' ); ?></th>
-			   <td aria-labelledby="log-mt-queries-label">
-				   <label>
-					   <input type=checkbox name="etm_machine_translation_settings[machine_translation_log]" value="yes" <?php isset( $this->settings['etm_machine_translation_settings']['machine_translation_log'] ) ? checked( $this->settings['etm_machine_translation_settings']['machine_translation_log'], 'yes' ) : checked( '', 'yes' ); ?>>
-					   <?php esc_html_e( 'Yes', 'etranslation-multilingual' ); ?>
-				   </label>
-				   <p class="description">
+			<th scope="row" id="log-mt-queries-label"><?php esc_html_e( 'Log machine translation queries.', 'etranslation-multilingual' ); ?></th>
+			<td aria-labelledby="log-mt-queries-label">
+				<label>
+					<input type=checkbox name="etm_machine_translation_settings[machine_translation_log]" value="yes" <?php isset( $this->settings['etm_machine_translation_settings']['machine_translation_log'] ) ? checked( $this->settings['etm_machine_translation_settings']['machine_translation_log'], 'yes' ) : checked( '', 'yes' ); ?>>
+					<?php esc_html_e( 'Yes', 'etranslation-multilingual' ); ?>
+				</label>
+				<p class="description">
 						<?php
 						echo wp_kses(
 							__( 'Only enable for testing purposes. Can impact performance.<br>All records are stored in the wp_etm_machine_translation_log database table. Use a plugin like <a href="https://wordpress.org/plugins/wp-data-access/" target="_blank">WP Data Access</a> to browse the logs or directly from your database manager (PHPMyAdmin, etc.)', 'etranslation-multilingual' ),
@@ -90,14 +90,14 @@
 							)
 						);
 						?>
-				   </p>
-			   </td>
-		   </tr>
+				</p>
+			</td>
+		</tr>
 
-		   <tr>
+		<tr>
 				<th scope="row" id="show-mt-notice-label"><?php esc_html_e( 'Show machine translation notice', 'etranslation-multilingual' ); ?></th>
-				<td aria-labelledby="show-mt-notice-label">
-					<select id="show-mt-notice" name="etm_machine_translation_settings[show-mt-notice]" class="etm-select">
+				<td>
+					<select aria-labelledby="show-mt-notice-label" id="show-mt-notice" name="etm_machine_translation_settings[show-mt-notice]" class="etm-select">
 						<option value="yes" <?php selected( $this->settings['etm_machine_translation_settings']['show-mt-notice'], 'yes' ); ?>><?php esc_html_e( 'Yes', 'etranslation-multilingual' ); ?></option>
 						<option value="no" <?php selected( $this->settings['etm_machine_translation_settings']['show-mt-notice'], 'no' ); ?>><?php esc_html_e( 'No', 'etranslation-multilingual' ); ?></option>
 					</select>

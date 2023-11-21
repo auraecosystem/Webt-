@@ -103,7 +103,7 @@ class ETM_Settings {
 		if ( $ls_type !== 'menu-options' ) {
 			unset( $ls_options['full-names-no-html'] );
 		}
-		$output = '<select id="' . esc_attr( $ls_type ) . '" name="etm_settings[' . esc_attr( $ls_type ) . ']" class="etm-select etm-ls-select-option">';
+		$output = '<select title="Display mode" id="' . esc_attr( $ls_type ) . '" name="etm_settings[' . esc_attr( $ls_type ) . ']" class="etm-select etm-ls-select-option">';
 		foreach ( $ls_options as $key => $ls_option ) {
 			$selected = ( $ls_setting == $key ) ? 'selected' : '';
 			$output  .= '<option value="' . esc_attr( $key ) . '" ' . esc_attr( $selected ) . ' >' . esc_html( $ls_option['label'] ) . '</option>';
@@ -128,7 +128,7 @@ class ETM_Settings {
 
 		);
 
-		$output = '<select id="floater-position" name="etm_settings[floater-position]" class="etm-select etm-ls-select-option">';
+		$output = '<select title="Floater position" id="floater-position" name="etm_settings[floater-position]" class="etm-select etm-ls-select-option">';
 		foreach ( $ls_options as $key => $ls_option ) {
 			$selected = ( $ls_position == $key ) ? 'selected' : '';
 			$output  .= '<option value="' . esc_attr( $key ) . '" ' . esc_attr( $selected ) . ' >' . esc_html( $ls_option['label'] ) . '</option>';
@@ -150,7 +150,7 @@ class ETM_Settings {
 			'light'   => array( 'label' => __( 'Light', 'etranslation-multilingual' ) ),
 		);
 
-		$output = '<select id="floater-color" name="etm_settings[floater-color]" class="etm-select etm-ls-select-option">';
+		$output = '<select title="Floater color" id="floater-color" name="etm_settings[floater-color]" class="etm-select etm-ls-select-option">';
 		foreach ( $ls_options as $key => $ls_option ) {
 			$selected = ( $ls_color == $key ) ? 'selected' : '';
 			$output  .= '<option value="' . esc_attr( $key ) . '" ' . esc_attr( $selected ) . ' >' . esc_html( $ls_option['label'] ) . '</option>';
@@ -327,7 +327,7 @@ class ETM_Settings {
 			if ( isset( $settings['translation-languages-domain'][ $value ] ) ) {
 				$settings['translation-languages-domain-parameter'][ $language ] = $settings['translation-languages-domain'][ $value ];
 			} else {
-				$settings['translation-languages-domain-parameter'][ $language ] = 'GEN';
+				$settings['translation-languages-domain-parameter'][ $language ] = null;
 			}
 		}
 

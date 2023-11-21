@@ -114,3 +114,27 @@ function etm_othermt_response_codes( $code ) {
         'error'   => $is_error,
     );
 }
+
+add_filter( 'pre_update_option_etm_machine_translation_settings', function( $new_value, $old_value ) {
+    $keys = array( 'other-mt-url', 'other-mt-key' );
+    $mt_provider_data_changed = false;
+
+    foreach( $keys as $key ) {
+        if ( $new_value && $new_value[ $key ] && ( ! $old_value || $old_value[ $key ] != $new_value[ $key ] ) ) {
+            $mt_provider_data_changed = true;
+            break;
+        }
+    }
+    
+    if ( $mt_provider_data_changed ) {
+        // delete domain list.
+        delete_option( 'etm_mt_domains_othermt' );
+        // delete domain selection.
+        $etm = ETM_eTranslation_Multilingual::get_etm_instance();
+        $settings = $etm->get_component( 'settings' )->get_settings();
+        unset( $settings['translation-languages-domain-parameter'] );
+        update_option( 'etm_settings', $settings );
+    }
+
+    return $new_value;
+}, 10, 2 );
