@@ -84,7 +84,17 @@ function etm_othermt_add_settings( $mt_settings ){
             }
             ?>
             <p class="description">
-                <?php echo wp_kses( __( 'Ask your MT provider for its Base URL & API key' ), array() ); ?>
+                <?php
+                echo wp_kses(
+                    __( 'Get <a target="_blank" href="https://website-translation.language-tools.ec.europe.eu/automated-translation_en">MT provider access</a>', 'etranslation-multilingual' ),
+                    array(
+                        'a' => array(
+                            'href' => array(),
+                            'target' => array(),
+                        ),
+                    )
+                );
+                ?>
             </p>
         </td>
     </tr>

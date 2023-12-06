@@ -73,7 +73,17 @@ function etm_etranslation_add_settings( $mt_settings ) {
             }
             ?>
             <p class="description">
-                To create a new eTranslation account, please write to eTranslation Helpdesk: <a href="mailto:help@cefat-tools-services.eu">help@cefat-tools-services.eu</a>
+            <?php
+                echo wp_kses(
+                    __( 'Set up an account for <a target="_blank" href="https://website-translation.language-tools.ec.europe.eu/automated-translation_en">eTranslation</a>', 'etranslation-multilingual' ),
+                    array(
+                        'a' => array(
+                            'href' => array(),
+                            'target' => array(),
+                        ),
+                    )
+                );
+                ?>
             </p>
         </td>
     </tr>

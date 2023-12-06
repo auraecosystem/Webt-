@@ -252,13 +252,13 @@ CREDITS
 ==============
 
 Command line extractor functionality orignally by 
-  Jacobo Tarrio <jtarrio [at] alfa21.com> (2003, 2004 Alfa21 Outsourcing)
+  Jacobo Tarrio (2003, 2004 Alfa21 Outsourcing)
 
 Greatly optimized by 
   Brandon Bergren (2007)
 
 Currently maintained by 
-  Gabor Hojtsy <gabor [at] hojtsy.hu>
+  Gabor Hojtsy
 
 ==============
 The original code for Translation template extractor@7.x-1.0 (available here: https://git.drupalcode.org/project/potx/) has been modified in December 2022. Modifications copyright (C) 2023 European Union.
@@ -337,7 +337,7 @@ debug@3.1.0
 
 (The MIT License)
 
-Copyright (c) 2014-2017 TJ Holowaychuk <tj@vision-media.ca>
+Copyright (c) 2014-2017 TJ Holowaychuk
 Copyright (c) 2018-2021 Josh Junon
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of this software
@@ -397,7 +397,7 @@ postcss@8.4.19
 
 The MIT License (MIT)
 
-Copyright 2013 Andrey Sitnik <andrey@sitnik.ru>
+Copyright 2013 Andrey Sitnik
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of
 this software and associated documentation files (the "Software"), to deal in
@@ -450,7 +450,7 @@ nanoid@3.3.4
 
 The MIT License (MIT)
 
-Copyright 2017 Andrey Sitnik <andrey@sitnik.ru>
+Copyright 2017 Andrey Sitnik
 
 Permission is hereby granted, free of charge, to any person obtaining a copy of
 this software and associated documentation files (the "Software"), to deal in
