@@ -563,7 +563,7 @@ SOFTWARE.
 
 ========================================================================================
 
-The text of GPL v.2.Licence under which TranslatePress is made available is herewith provided:
+The text of GPL v.2.Licence under which TranslatePress and Translation template extractor are made available is herewith provided:
 
 GNU GENERAL PUBLIC LICENSE
 
