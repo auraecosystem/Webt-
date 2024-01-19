@@ -75,7 +75,7 @@ function etm_etranslation_add_settings( $mt_settings ) {
             <p class="description">
             <?php
                 echo wp_kses(
-                    __( 'Set up an account for <a target="_blank" href="https://website-translation.language-tools.ec.europe.eu/automated-translation_en">eTranslation</a>', 'etranslation-multilingual' ),
+                    __( 'Set up an account for <a target="_blank" href="https://website-translation.language-tools.ec.europa.eu/automated-translation_en">eTranslation</a>', 'etranslation-multilingual' ),
                     array(
                         'a' => array(
                             'href' => array(),

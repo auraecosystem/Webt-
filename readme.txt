@@ -1,5 +1,5 @@
 ﻿=== WEB-T – eTranslation Multilingual ===
-Contributors: tildesia, cozmoslabs, razvan.mo, madalin.ungureanu, sareiodata, cristophor
+Contributors: europeancommission, tildesia, cozmoslabs, razvan.mo, madalin.ungureanu, sareiodata, cristophor
 Tags: translate, translation, etranslation, EU, europe, multilingual, automated translation, bilingual, front-end translation, language
 Requires at least: 3.1.0
 Tested up to: 6.3.1
