@@ -1,6 +1,6 @@
 ﻿=== WEB-T – eTranslation Multilingual ===
 Contributors: europeancommission, tildesia, cozmoslabs, razvan.mo, madalin.ungureanu, sareiodata, cristophor
-Tags: translate, translation, etranslation, EU, europe, multilingual, automated translation, bilingual, front-end translation, language
+Tags: translate, translation, multilingual, automatic translation, language
 Requires at least: 3.1.0
 Tested up to: 6.3.1
 Requires PHP: 5.6.20
@@ -27,6 +27,12 @@ WEB-T – eTranslation Multilingual allows full website content translation in a
 * Dynamic content translation
 * Compatible with WooCommerce, Gutenberg and other plugins & themes
 * Configurable language switcher
+
+== Automated translation ==
+
+WEB-T enables seamless translation of your website's entire content into any language supported by compatible automated translation services. You can integrate your preferred service using APIs or opt for the free eTranslation service provided by the European Commission (EC).
+While WEB-T itself is free, access to the eTranslation service and API key is limited to organizations and individuals within the European Union (EU) and its associated countries. 
+If you're located outside the EU and require translation services, you'll need to find a machine translation (MT) service provider compatible with the WEB-T API. Instructions on how to ensure compatibility with WEB-T APIs can be found [here](https://website-translation.language-tools.ec.europa.eu/expanding-web-t-new-machine-translation_en).
 
 == Installation ==
 
