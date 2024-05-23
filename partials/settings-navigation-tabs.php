@@ -7,7 +7,7 @@
 			if ( $tb['page'] == 'etranslation-multilingual' && ! $settings->mt_setup_done() ) {
 				$id_str = 'show-login-alert';
 			}
-			echo '<a href="' . esc_url( $tb['url'] ) . '" id="' . esc_attr( $id_str ) . '" ' . ( $tb['page'] == 'etm_translation_editor' ? 'target="_blank"' : '' ) . ' class="nav-tab ' . ( ( $active_tab == $tb['page'] ) ? 'nav-tab-active' : '' ) . ( ( $tb['page'] == 'etm_translation_editor' ) ? 'etm-translation-editor' : '' ) . '">' . esc_html( $tb['name'] ) . '</a>';
+			echo '<a href="' . esc_url( $tb['url'] ) . '" id="' . esc_attr( $id_str ) . '" class="nav-tab ' . ( ( $active_tab == $tb['page'] ) ? 'nav-tab-active' : '' ) . '">' . esc_html( $tb['name'] ) . ( $tb['page'] == 'etm_translation_editor' ? '<img class="external-link-icon" src="' . esc_url( ETM_PLUGIN_URL ) . 'assets/images/external-link.svg" alt="External link"/>' : '' ) . '</a>';
 		}
 		?>
 </h2>

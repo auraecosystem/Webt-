@@ -2,14 +2,14 @@
 /*
 Plugin Name: WEB-T – eTranslation Multilingual
 Description: Make your site multilingual in few steps with WEB-T – eTranslation Multilingual WordPress plugin.
-Version: 2.0.0
+Version: 2.0.1
 Author: Tilde
 Author URI: https://tilde.com/
 Text Domain: etranslation-multilingual
 Domain Path: /languages
 License: GPL2
 WC requires at least: 2.5.0
-WC tested up to: 8.0.2
+WC tested up to: 8.9.1
 
 == Copyright ==
 Copyright (C) 2023 European Union, 2017 Cozmoslabs (www.cozmoslabs.com)

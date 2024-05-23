@@ -121,7 +121,10 @@ class ETM_eTranslation_Machine_Translator extends ETM_Machine_Translator {
 
 		$source_language = $this->machine_translation_codes[ $source_language_code ];
 		$target_language = $this->machine_translation_codes[ $target_language_code ];
-		$domain          = $this->settings['translation-languages-domain-parameter'][ $target_language_code ] ?? 'GEN';
+		$domain          = $this->settings['translation-languages-domain-parameter'][ $target_language_code ];
+		if ( ! $domain || '-' === $domain ) {
+			$domain = 'GEN';
+		}
 
 		$xml_prefix              = '<?xml version="1.0" encoding="utf-8" standalone="yes" ?><root>' . $this->segment_opening;
 		$xml_suffix              = $this->segment_closing . '</root>';

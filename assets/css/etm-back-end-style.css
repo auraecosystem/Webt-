@@ -24,20 +24,6 @@ span.select2-container{
     margin-left: 5px;
 }
 
-.nav-tab.etm-translation-editor {
-    background-color: #0B4093;
-    color: #ffffff;
-}
-
-.nav-tab.etm-translation-editor:hover {
-    background-color: #0B4093;
-}
-
-.nav-tab.etm-translation-editor:focus {
-    -webkit-box-shadow: none;
-    box-shadow: none;
-}
-
 ul.etm-unsupported-languages{
     list-style: inside;
 }
@@ -361,4 +347,10 @@ Setting Menu Responsive
 
 #webt-logotype {
     margin-bottom: -7px;
+}
+
+.external-link-icon {
+    height: 1em;
+    margin: 0 0 -2px 3px;
+    filter: invert(32%) sepia(11%) saturate(377%) hue-rotate(169deg) brightness(100%) contrast(94%);
 }
