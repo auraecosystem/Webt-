@@ -372,23 +372,31 @@ jQuery( function() {
     });
 
     jQuery('#pretranslate').on('click', function() {
-        var completed = 0;
-        var urls = etm_url_slugs_info['pretranslation_urls'];
         update_pretranslation_progress( 0 );
-        urls.forEach( u => {
-            fetch(u)
-                .then((response) => {
-                    if ( response && response.status === 200 ) {
-                        completed++;
-                        var percents = 100 * completed / urls.length;
-                        update_pretranslation_progress( percents );
-                    } else {
-                        console.log(`Invalid response status after calling URL on pre-translation: ${response.status}`, u);
-                    }
-                })
-                .catch(error => console.log(`Error loading URL on pre-translation: ${u}`));
-        });
+        var urls = etm_url_slugs_info['pretranslation_urls'];
+        pretranslateUrls(urls)
     });
+
+    function pretranslateUrls(urls, index = 0) {
+        var url = urls[index];
+        fetch(url)
+            .then((response) => {
+                if ( !response || response.status !== 200 ) {
+                    console.log(`Invalid response status after calling URL on pre-translation: ${response.status}`, u);
+                }
+            })
+            .catch(error => {
+                console.log(`Error loading URL on pre-translation: ${url}`);
+            })
+            .finally(() => {
+                index++;
+                var percents = 100 * index / urls.length;
+                update_pretranslation_progress( percents );
+                if (urls.length > index) {
+                    pretranslateUrls(urls, index);
+                }
+            });
+    }
 
     /**
      * Updates pre-tranlsation progress label state.

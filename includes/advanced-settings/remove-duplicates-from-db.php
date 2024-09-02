@@ -11,7 +11,7 @@ function etm_register_remove_duplicate_entries_from_db( $settings_array ) {
 		'name'        => 'remove_duplicate_entries_from_db',
 		'type'        => 'text',
 		'label'       => esc_html__( 'Optimize WEB-T – eTranslation Multilingual database tables', 'etranslation-multilingual' ),
-		'description' => wp_kses_post( sprintf( __( 'Click <a href="%s">here</a> to remove duplicate rows from the database.', 'etranslation-multilingual' ), admin_url( 'admin.php?page=etm_remove_duplicate_rows' ) ) ),
+		'description' => wp_kses_post( sprintf( __( 'You can optimize database tables by <a href="%s">removing duplicate rows from the database</a>.', 'etranslation-multilingual' ), admin_url( 'admin.php?page=etm_remove_duplicate_rows' ) ) ),
 	);
 	return $settings_array;
 }

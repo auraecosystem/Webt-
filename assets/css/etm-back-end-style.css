@@ -32,6 +32,10 @@ input.etm-text-input-error {
     border: 1px solid #a00;
 }
 
+.nav-tab-wrapper h2 {
+    margin: 0;
+}
+
 /**************************************************/
 /* SVG Styling
 /**************************************************/

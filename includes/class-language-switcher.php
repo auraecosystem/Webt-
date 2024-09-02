@@ -291,10 +291,12 @@ class ETM_Language_Switcher {
 		}
 		ob_start();
 
-		$eu_flag = '<img class="etm-flag-image" src="' . ETM_PLUGIN_URL . 'assets/images/flags/eu_stars.png" width="18" height="12" alt="eu">';
+		$eu_flag                = '<img class="etm-flag-image" src="' . ETM_PLUGIN_URL . 'assets/images/flags/eu_stars.png" width="18" height="12" alt="eu">';
+		$floater_is_postion_top = ! empty( $this->settings['floater-position'] ) && strpos( $this->settings['floater-position'], 'top' ) !== false;
+		$floater_tab_index      = $floater_is_postion_top ? '1' : '0';
 
 		?>
-		<div id="etm-floater-ls" tabindex="0" aria-label="Select language" role="menu" onclick="" data-no-translation class="etm-language-switcher-container <?php echo esc_attr( $floater_class ); ?>" <?php echo ( isset( $_GET['etm-edit-translation'] ) && $_GET['etm-edit-translation'] == 'preview' ) ? 'data-etm-unpreviewable="etm-unpreviewable"' : ''; ?>>
+		<div id="etm-floater-ls" tabindex="<?php echo esc_attr( $floater_tab_index ); ?>" aria-label="Select language" role="menu" onclick="" data-no-translation class="etm-language-switcher-container <?php echo esc_attr( $floater_class ); ?>" <?php echo ( isset( $_GET['etm-edit-translation'] ) && $_GET['etm-edit-translation'] == 'preview' ) ? 'data-etm-unpreviewable="etm-unpreviewable"' : ''; ?>>
 			<div id="etm-floater-ls-current-language" class="<?php echo esc_attr( $floater_flags_class ); ?>">
 
 				<a href="#" class="etm-floater-ls-disabled-language etm-ls-disabled-language" onclick="event.preventDefault()">
@@ -322,7 +324,7 @@ class ETM_Language_Switcher {
 					$disabled_language .= '</a>';
 				}
 				$floater_position = 'bottom';
-				if ( ! empty( $this->settings['floater-position'] ) && strpos( $this->settings['floater-position'], 'top' ) !== false ) {
+				if ( $floater_is_postion_top ) {
 					echo wp_kses_post( $powered_by );
 					echo '<div class="etm-language-wrap">';
 					echo wp_kses_post( $disabled_language );
@@ -345,7 +347,7 @@ class ETM_Language_Switcher {
 					}
 
 					?>
-					<a tabindex="0" role="menuitem" href="<?php echo esc_url( $this->url_converter->get_url_for_language( $code, false ) ); ?>"
+					<a tabindex="<?php echo esc_attr( $floater_tab_index ); ?>" role="menuitem" href="<?php echo esc_url( $this->url_converter->get_url_for_language( $code, false ) ); ?>"
 						<?php echo ( isset( $_GET['etm-edit-translation'] ) && $_GET['etm-edit-translation'] == 'preview' ) ? 'data-etm-unpreviewable="etm-unpreviewable"' : ''; ?> title="<?php echo esc_attr( $name ); ?>">
 								<?php
 									echo ( wp_kses_post( $floater_settings['flags'] ? $this->add_flag( $code, $name ) : '' ) );

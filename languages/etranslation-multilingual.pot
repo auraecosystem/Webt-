@@ -2,14 +2,14 @@
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: WEB-T – eTranslation Multilingual 2.0.1\n"
+"Project-Id-Version: WEB-T – eTranslation Multilingual 2.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/etranslation-multilingual\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2023-09-01T16:54:05+02:00\n"
+"POT-Creation-Date: 2024-09-02T10:56:54+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: etranslation-multilingual\n"
@@ -38,8 +38,7 @@ msgid "Date format"
 msgstr ""
 
 #: includes/advanced-settings/custom-date-format.php:20
-#: languages/etranslation-multilingual.catalog.php:338
-msgid "Customize the date formatting per each translated language.<br/>Leave empty for default WP setting or see more information <a href=\"https://wordpress.org/support/article/formatting-date-and-time/\" title=\"Formatting Date and Time\" target=\"_blank\">here</a>"
+msgid "Customize the date formatting per each translated language.<br/>Leave empty for default WP setting or see more information about <a href=\"https://wordpress.org/support/article/formatting-date-and-time/\" title=\"Formatting Date and Time\" target=\"_blank\">date and time formatting</a>"
 msgstr ""
 
 #: includes/advanced-settings/custom-language.php:21
@@ -373,7 +372,7 @@ msgstr ""
 
 #: includes/advanced-settings/remove-duplicates-from-db.php:14
 #: languages/etranslation-multilingual.catalog.php:401
-msgid "Click <a href=\"%s\">here</a> to remove duplicate rows from the database."
+msgid "You can optimize database tables by <a href=\"%s\">removing duplicate rows from the database</a>."
 msgstr ""
 
 #: includes/advanced-settings/seo-meta-tags-img.php:15
@@ -489,35 +488,35 @@ msgstr ""
 
 #: includes/class-advanced-tab.php:566
 #: includes/class-advanced-tab.php:578
-#: includes/class-advanced-tab.php:672
-#: includes/class-advanced-tab.php:703
+#: includes/class-advanced-tab.php:674
+#: includes/class-advanced-tab.php:705
 #: languages/etranslation-multilingual.catalog.php:9
 msgid "Are you sure you want to remove this item?"
 msgstr ""
 
 #: includes/class-advanced-tab.php:566
 #: includes/class-advanced-tab.php:578
-#: includes/class-advanced-tab.php:672
-#: includes/class-advanced-tab.php:703
+#: includes/class-advanced-tab.php:674
+#: includes/class-advanced-tab.php:705
 #: languages/etranslation-multilingual.catalog.php:10
 #: partials/main-settings-language-selector.php:44
 msgid "Remove"
 msgstr ""
 
 #: includes/class-advanced-tab.php:578
-#: includes/class-advanced-tab.php:703
+#: includes/class-advanced-tab.php:705
 #: languages/etranslation-multilingual.catalog.php:11
 #: partials/main-settings-language-selector.php:86
 msgid "Add"
 msgstr ""
 
-#: includes/class-advanced-tab.php:656
-#: includes/class-advanced-tab.php:690
+#: includes/class-advanced-tab.php:658
+#: includes/class-advanced-tab.php:692
 #: languages/etranslation-multilingual.catalog.php:12
 msgid "Select..."
 msgstr ""
 
-#: includes/class-advanced-tab.php:741
+#: includes/class-advanced-tab.php:743
 msgid "Translations deleted"
 msgstr ""
 
@@ -737,7 +736,7 @@ msgid "(last checked on %s)"
 msgstr ""
 
 #: includes/class-machine-translator.php:187
-#: includes/etranslation/class-etranslation-machine-translator.php:357
+#: includes/etranslation/class-etranslation-machine-translator.php:360
 msgid "Please enter your eTranslation credentials."
 msgstr ""
 
@@ -1452,11 +1451,15 @@ msgstr ""
 msgid "eTranslation Password"
 msgstr ""
 
-#: includes/etranslation/functions.php:114
+#: includes/etranslation/functions.php:78
+msgid "Set up an account for <a target=\"_blank\" href=\"https://website-translation.language-tools.ec.europa.eu/automated-translation_en\">eTranslation</a>"
+msgstr ""
+
+#: includes/etranslation/functions.php:124
 msgid "There was an error with your eTranslation credentials."
 msgstr ""
 
-#: includes/etranslation/functions.php:117
+#: includes/etranslation/functions.php:127
 msgid "There was an error on the server processing your eTranslation credentials."
 msgstr ""
 
@@ -1480,7 +1483,11 @@ msgstr ""
 msgid "API key"
 msgstr ""
 
-#: includes/other-mt-provider/functions.php:109
+#: includes/other-mt-provider/functions.php:89
+msgid "Get <a target=\"_blank\" href=\"https://website-translation.language-tools.ec.europa.eu/automated-translation_en\">MT provider access</a>"
+msgstr ""
+
+#: includes/other-mt-provider/functions.php:119
 msgid "There was an error with your Custom provider configuration. Click on \"Test API credentials\" button for more details. "
 msgstr ""
 
@@ -2517,6 +2524,10 @@ msgstr ""
 msgid "Limit this menu item to the following languages"
 msgstr ""
 
+#: languages/etranslation-multilingual.catalog.php:338
+msgid "Customize the date formatting per each translated language.<br/>Leave empty for default WP setting about <a href=\"https://wordpress.org/support/article/formatting-date-and-time/\" title=\"Formatting Date and Time\" target=\"_blank\">date and time formatting</a>"
+msgstr ""
+
 #: languages/etranslation-multilingual.catalog.php:339
 msgid "To edit an existing WEB-T – eTranslation Multilingual language, input the language code and fill in only the columns you want to overwrite (e.g. Language name, Flag).<br>You can also add new custom languages. They will be available under General settings, All Languages list, where the URL slug can be edited.<br>For custom flag, first upload the image in media library then paste the URL.<br>Changing or deleting a custom language will impact translations and site URL's.<br>The Language code and the Automated Translation Code should contain only alphabetical values, numerical values, \"-\" and \"_\".<br>The Automated Translation codes can be found on <a href = \"https://cloud.google.com/translate/docs/languages\" target = \"_blank\">Google ISO Codes</a> and <a href = \"https://www.deepl.com/docs-api/translating-text/\" target = \"_blank\">DeepL Target Codes</a>."
 msgstr ""
@@ -2810,7 +2821,7 @@ msgid "More information"
 msgstr ""
 
 #: partials/etm-about-page.php:30
-msgid "WEB-T is a part of European Multilingual Web (EMW) project by EC (<a target=\"_blank\" href=\"https://website-translation.language-tools.ec.europa.eu/web-t-connecting-languages-0_en\">Learn more</a>)."
+msgid "<a target=\"_blank\" href=\"https://website-translation.language-tools.ec.europa.eu/web-t-connecting-languages-0_en\">WEB-T</a> is a part of European Multilingual Web (EMW) project by European Commission."
 msgstr ""
 
 #: partials/machine-translation-settings-page.php:98

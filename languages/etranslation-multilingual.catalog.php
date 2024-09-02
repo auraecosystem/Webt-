@@ -335,7 +335,7 @@
 <?php __("Updating WEB-T – eTranslation Multilingual tables", "etranslation-multilingual"); ?>
 <?php __("Limit this menu item to the following languages", "etranslation-multilingual"); ?>
 <?php __("Date format", "etranslation-multilingual"); ?>
-<?php __("Customize the date formatting per each translated language.<br/>Leave empty for default WP setting or see more information <a href=\"https://wordpress.org/support/article/formatting-date-and-time/\" title=\"Formatting Date and Time\" target=\"_blank\">here</a>", "etranslation-multilingual"); ?>
+<?php __("Customize the date formatting per each translated language.<br/>Leave empty for default WP setting about <a href=\"https://wordpress.org/support/article/formatting-date-and-time/\" title=\"Formatting Date and Time\" target=\"_blank\">date and time formatting</a>", "etranslation-multilingual"); ?>
 <?php __("To edit an existing WEB-T – eTranslation Multilingual language, input the language code and fill in only the columns you want to overwrite (e.g. Language name, Flag).<br>You can also add new custom languages. They will be available under General settings, All Languages list, where the URL slug can be edited.<br>For custom flag, first upload the image in media library then paste the URL.<br>Changing or deleting a custom language will impact translations and site URL's.<br>The Language code and the Automated Translation Code should contain only alphabetical values, numerical values, \"-\" and \"_\".<br>The Automated Translation codes can be found on <a href = \"https://cloud.google.com/translate/docs/languages\" target = \"_blank\">Google ISO Codes</a> and <a href = \"https://www.deepl.com/docs-api/translating-text/\" target = \"_blank\">DeepL Target Codes</a>.", "etranslation-multilingual"); ?>
 <?php __("Language code", "etranslation-multilingual"); ?>
 <?php __("Language name", "etranslation-multilingual"); ?>
@@ -398,7 +398,7 @@
 <?php __("Transforms the language switcher into a button showing the other available language, not the current one.<br> Only works when there are exactly two languages, the default one and a translation one.<br>This will affect the shortcode language switcher and floating language switcher as well.<br> To achieve this in menu language switcher go to Appearance->Menus->Language Switcher and select Opposite Language.", "etranslation-multilingual"); ?>
 <?php __("Show regular strings tab in String Translation", "etranslation-multilingual"); ?>
 <?php __("Adds an additional tab on the String Translation interface that allows editing translations of user-inputted strings.", "etranslation-multilingual"); ?>
-<?php __("Click <a href=\"%s\">here</a> to remove duplicate rows from the database.", "etranslation-multilingual"); ?>
+<?php __("You can optimize database tables by <a href=\"%s\">removing duplicate rows from the database</a>.", "etranslation-multilingual"); ?>
 <?php __("Troubleshooting", "etranslation-multilingual"); ?>
 <?php __("Exclude strings", "etranslation-multilingual"); ?>
 <?php __("Debug", "etranslation-multilingual"); ?>

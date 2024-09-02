@@ -27,7 +27,7 @@
 			<p class="description">
 				<?php
 				echo wp_kses(
-					__( 'WEB-T is a part of European Multilingual Web (EMW) project by EC (<a target="_blank" href="https://website-translation.language-tools.ec.europa.eu/web-t-connecting-languages-0_en">Learn more</a>).', 'etranslation-multilingual' ),
+					__( '<a target="_blank" href="https://website-translation.language-tools.ec.europa.eu/web-t-connecting-languages-0_en">WEB-T</a> is a part of European Multilingual Web (EMW) project by European Commission.', 'etranslation-multilingual' ),
 					array(
 						'a' => array(
 							'href'   => array(),
