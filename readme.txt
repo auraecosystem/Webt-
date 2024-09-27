@@ -1,19 +1,19 @@
 ﻿=== WEB-T – eTranslation Multilingual ===
 Contributors: europeancommission, tildesia, cozmoslabs, razvan.mo, madalin.ungureanu, sareiodata, cristophor
-Tags: translate, translation, multilingual, automatic translation, language
+Tags: translate, translation, multilingual, automatic translation, localization
 Requires at least: 3.1.0
-Tested up to: 6.5.3
+Tested up to: 6.6.2
 Requires PHP: 5.6.20
-Stable tag: 2.0.2
+Stable tag: 2.0.3
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
-Make your site multilingual in few steps with WEB-T – eTranslation Multilingual Wordpress plugin. 
+Make your site multilingual in few steps with WEB-T – eTranslation Multilingual WordPress plugin. 
 
 == Description ==
 
-Creating multilingual websites has never been easier: the WEB-T – eTranslation Multilingual WordPress plug-in can automatedly translate your web content into 30+ languages – free, easy and secure as always.
-WEB-T – eTranslation Multilingual allows full website content translation in any language supported by the eTranslation automated translation service provided by the EC. The automated translations are performed by an eTranslation service API.
+Creating multilingual websites has never been easier: the [WEB-T – eTranslation Multilingual](https://website-translation.language-tools.ec.europa.eu/solutions/web-t-wordpress_en) WordPress plug-in can automatedly translate your web content into 30+ languages – free, easy and secure as always.
+WEB-T – eTranslation Multilingual allows full website content translation in any language supported by the eTranslation automated translation service provided by the EC. The automated translations are performed by [eTranslation service API](https://commission.europa.eu/resources-partners/etranslation_en).
 
 == Features ==
 
@@ -41,6 +41,8 @@ If you're located outside the EU and require translation services, you'll need t
 2.	Activate installed plugin through ‘Plugins’ menu (Plugins -> WEB-T – eTranslation Multilingual -> Activate)
 3.	Configure website source & target languages, eTranslation credentials for automated translation from plugin settings (Settings -> WEB-T – eTranslation Multilingual)
 
+Detailed setup & usage tutorials and videos are available [here](https://website-translation.language-tools.ec.europa.eu/instruction-information-about-wordpress-woocommerce_en).
+
 
 == Screenshots ==
 
@@ -51,12 +53,18 @@ If you're located outside the EU and require translation services, you'll need t
 5. Translated page, machine-translated content notice
 6. Visual translation editor
 
+== More information ==
+
+See how to configure & use this plugin and read more about the WEB-T project by European Commission on official [WEB-T website](https://website-translation.language-tools.ec.europa.eu/).
+
 == Credits ==
 
 WEB-T – eTranslation Multilingual is a fork of [TranslatePress](https://translatepress.com) by [Cozmoslabs](https://www.cozmoslabs.com). We thank TranslatePress developers (Cozmoslabs, Razvan Mocanu, Madalin Ungureanu, Cristophor Hurduban) for their work on the original plugin.
 
 == Changelog ==
 
+= 2.0.3 =
+* Plugin description improvements
 = 2.0.2 =
 * Accessibility improvements
 * Pre-translation URL load fix
