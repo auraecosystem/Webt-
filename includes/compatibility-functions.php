@@ -1716,3 +1716,9 @@ function etm_et_divi_maybe_change_frontend_locale( $locale ) {
     return $locale;
 }
 add_filter( 'locale', 'etm_et_divi_maybe_change_frontend_locale' );
+
+add_action( 'before_woocommerce_init', function() {
+    if ( class_exists( \Automattic\WooCommerce\Utilities\FeaturesUtil::class ) ) {
+        \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', ETM_PLUGIN_DIR . 'index.php', true );
+    }
+} );

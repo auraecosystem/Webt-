@@ -4,7 +4,7 @@ Tags: translate, translation, multilingual, automatic translation, localization
 Requires at least: 3.1.0
 Tested up to: 6.6.2
 Requires PHP: 5.6.20
-Stable tag: 2.0.3
+Stable tag: 2.0.4
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
 
@@ -63,6 +63,8 @@ WEB-T – eTranslation Multilingual is a fork of [TranslatePress](https://transl
 
 == Changelog ==
 
+= 2.0.4 =
+* Support for WooCommerce High-Performance Order Storage (HPOS)
 = 2.0.3 =
 * Plugin description improvements
 = 2.0.2 =

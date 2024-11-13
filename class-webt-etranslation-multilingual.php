@@ -183,7 +183,7 @@ class ETM_eTranslation_Multilingual {
 		define( 'ETM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 		define( 'ETM_PLUGIN_BASE', plugin_basename( __DIR__ . '/index.php' ) );
 		define( 'ETM_PLUGIN_SLUG', 'etranslation-multilingual' );
-		define( 'ETM_PLUGIN_VERSION', '2.0.2' );
+		define( 'ETM_PLUGIN_VERSION', '2.0.4' );
 
 		wp_cache_add_non_persistent_groups( array( 'etm' ) );
 

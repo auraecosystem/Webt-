@@ -76,14 +76,14 @@ class ETM_Woocommerce_Emails {
 
 			if ( ! empty( $always_use_this_language ) && $always_use_this_language == 'yes' && ! empty( $user_preferred_language ) ) {
 				update_user_meta( $user_id, 'etm_language', $user_preferred_language );
-				update_post_meta( $order_id, 'etm_language', $user_preferred_language );
+				etm_woo_hpos_manipulate_post_meta( $order_id, 'etm_language', $user_preferred_language, 'update' );
 
 			} else {
 				update_user_meta( $user_id, 'etm_language', $ETM_LANGUAGE );
-				update_post_meta( $order_id, 'etm_language', $ETM_LANGUAGE );
+				etm_woo_hpos_manipulate_post_meta( $order_id, 'etm_language', $ETM_LANGUAGE, 'update' );
 			}
 		} else {
-			update_post_meta( $order_id, 'etm_language', $ETM_LANGUAGE );
+			etm_woo_hpos_manipulate_post_meta( $order_id, 'etm_language', $ETM_LANGUAGE, 'update' );
 		}
 	}
 
@@ -165,7 +165,7 @@ class ETM_Woocommerce_Emails {
 				if ( $user_id > 0 ) {
 					$language = get_user_meta( $user_id, 'etm_language', true );
 				} else {
-					$language = get_post_meta( $ETM_EMAIL_ORDER, 'etm_language', true );
+					$language = etm_woo_hpos_get_post_meta( $ETM_EMAIL_ORDER, 'etm_language', true );
 				}
 			}
 		} else {
