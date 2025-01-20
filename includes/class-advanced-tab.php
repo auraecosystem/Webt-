@@ -258,6 +258,7 @@ class ETM_Advanced_Tab {
 		include_once ETM_PLUGIN_DIR . 'includes/advanced-settings/seo-meta-tags-img.php';
 		include_once ETM_PLUGIN_DIR . 'includes/advanced-settings/delete-translations.php';
 		include_once ETM_PLUGIN_DIR . 'includes/advanced-settings/pretranslate.php';
+		include_once ETM_PLUGIN_DIR . 'includes/advanced-settings/etranslation-use-curl-client.php';
 	}
 
 	/*

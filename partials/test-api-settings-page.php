@@ -27,7 +27,7 @@ $api_key            = $machine_translator->get_api_key();
             <pre>
                 <?php
                 ob_start();
-                !is_wp_error( $response ) ? print_r( $response["response"] ) : print_r( $response->get_error_message() );
+                ! $response['error'] ? print_r( $response['response'] ) : print_r( $response['error'] );
                 $buffer = ob_get_clean();
                 echo '<pre>' . esc_html( $buffer ) . '</pre>';
                 ?>
@@ -36,7 +36,7 @@ $api_key            = $machine_translator->get_api_key();
             <pre>
                 <?php
                 ob_start();
-                !is_wp_error( $response ) ? print_r( esc_html( $response["body"] ) ) : print_r( $response->get_error_data() );
+                ! $response['error'] ? print_r( esc_html( $response['body'] ) ) : print_r( $response['error'] );
                 $buffer = ob_get_clean();
                 echo '<pre>' . esc_html( $buffer ) . '</pre>';
                 ?>

@@ -435,7 +435,9 @@ class ETM_Settings {
 		 * These options (etm_advanced_settings,etm_machine_translation_settings) are not part of the actual etm_settings DB option.
 		 * But they are included in $settings variable across ETM
 		 */
-		$settings_option['etm_advanced_settings'] = get_option( 'etm_advanced_settings', array() );
+
+		$default_etm_advanced_settings = $this->get_default_etm_advanced_settings();
+		$settings_option['etm_advanced_settings'] = array_merge( $default_etm_advanced_settings, get_option( 'etm_advanced_settings', $default_etm_advanced_settings ) );
 
 		// Add any missing default option for etm_machine_translation_settings
 		$default_etm_machine_translation_settings            = $this->get_default_etm_machine_translation_settings();
@@ -481,6 +483,27 @@ class ETM_Settings {
 			 * Be sure to set any checkboxes options to 'no' in sanitize_settings.
 			 * Unchecked checkboxes don't have a POST value when saving settings so they will be overwritten by merging.
 			 */
+			)
+		);
+	}
+
+	/**
+	 * Get the default eTranslation Multilingual advanced settings.
+	 *
+	 * @return array Default advanced settings.
+	 */
+	public function get_default_etm_advanced_settings() {
+		return apply_filters(
+			'etm_get_default_etm_advanced_settings',
+			array(
+				'etranslation_wait_timeout'    => DEFAULT_ETRANSLATION_TIMEOUT,
+				'etranslation_use_curl_client' => 'yes',
+
+				/*
+				* These settings are merged into the saved DB option.
+				* Be sure to set any checkboxes options to 'no' in sanitize_settings.
+				* Unchecked checkboxes don't have a POST value when saving settings so they will be overwritten by merging.
+				*/
 			)
 		);
 	}

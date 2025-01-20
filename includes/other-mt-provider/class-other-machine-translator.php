@@ -145,7 +145,14 @@ class ETM_Other_Machine_Translator extends ETM_Machine_Translator {
 	 * @return array|WP_Error The response from the MT provider or WP_Error if there's an issue with the request.
 	 */
 	public function test_request() {
-		return $this->send_lang_direction_request();
+		$response = $this->send_lang_direction_request();
+		return array(
+			'body'     => wp_remote_retrieve_body( $response ),
+			'response' => wp_remote_retrieve_response_code( $response ),
+			'error'    => is_wp_error( $response ) ? $response->get_error_message() : null,
+			'raw'      => $response,
+			'client'   => 'WordPress HTTP API',
+		);
 	}
 
 	/**
@@ -249,7 +256,7 @@ class ETM_Other_Machine_Translator extends ETM_Machine_Translator {
 			$return_message = __( 'Please enter your Custom provider Base URL & API key.', 'etranslation-multilingual' );
 		} else {
 			$response = $this->test_request();
-			$code     = wp_remote_retrieve_response_code( $response );
+			$code     = $response['response'];
 			if ( 200 !== $code ) {
 				$is_error           = true;
 				$translate_response = etm_othermt_response_codes( $code );

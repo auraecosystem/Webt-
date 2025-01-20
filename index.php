@@ -2,7 +2,7 @@
 /*
 Plugin Name: WEB-T – eTranslation Multilingual
 Description: Make your site multilingual in few steps with WEB-T – eTranslation Multilingual WordPress plugin.
-Version: 2.0.4
+Version: 2.0.5
 Author: European Commission
 Author URI: https://website-translation.language-tools.ec.europa.eu/
 Text Domain: etranslation-multilingual

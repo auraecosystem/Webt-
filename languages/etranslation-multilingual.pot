@@ -1,15 +1,15 @@
-# Copyright (C) 2023 European Union
+# Copyright (C) 2025 European Commission
 # This file is distributed under the GPL2.
 msgid ""
 msgstr ""
-"Project-Id-Version: WEB-T – eTranslation Multilingual 2.0.4\n"
+"Project-Id-Version: WEB-T – eTranslation Multilingual 2.0.5\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/etranslation-multilingual\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2024-09-02T10:56:54+02:00\n"
+"POT-Creation-Date: 2025-01-20T13:48:20+01:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.6.0\n"
 "X-Domain: etranslation-multilingual\n"
@@ -25,11 +25,11 @@ msgid "Make your site multilingual in few steps with WEB-T – eTranslation Mult
 msgstr ""
 
 #. Author of the plugin
-msgid "Tilde"
+msgid "European Commission"
 msgstr ""
 
 #. Author URI of the plugin
-msgid "https://tilde.com/"
+msgid "https://website-translation.language-tools.ec.europa.eu/"
 msgstr ""
 
 #: includes/advanced-settings/custom-date-format.php:19
@@ -185,6 +185,10 @@ msgstr ""
 
 #: includes/advanced-settings/enable-numerals-translation.php:15
 msgid "Enable translation of numbers (e.g. phone numbers)"
+msgstr ""
+
+#: includes/advanced-settings/etranslation-use-curl-client.php:14
+msgid "Use cURL client for eTranslation HTTP requests"
 msgstr ""
 
 #: includes/advanced-settings/etranslation-wait-timeout.php:15
@@ -473,7 +477,7 @@ msgstr ""
 msgid "Settings saved."
 msgstr ""
 
-#: includes/class-advanced-tab.php:348
+#: includes/class-advanced-tab.php:349
 #: includes/class-error-manager.php:216
 #: languages/etranslation-multilingual.catalog.php:8
 #: partials/machine-translation-settings-page.php:15
@@ -486,37 +490,37 @@ msgstr ""
 msgid "Yes"
 msgstr ""
 
-#: includes/class-advanced-tab.php:566
-#: includes/class-advanced-tab.php:578
-#: includes/class-advanced-tab.php:674
-#: includes/class-advanced-tab.php:705
+#: includes/class-advanced-tab.php:567
+#: includes/class-advanced-tab.php:579
+#: includes/class-advanced-tab.php:675
+#: includes/class-advanced-tab.php:706
 #: languages/etranslation-multilingual.catalog.php:9
 msgid "Are you sure you want to remove this item?"
 msgstr ""
 
-#: includes/class-advanced-tab.php:566
-#: includes/class-advanced-tab.php:578
-#: includes/class-advanced-tab.php:674
-#: includes/class-advanced-tab.php:705
+#: includes/class-advanced-tab.php:567
+#: includes/class-advanced-tab.php:579
+#: includes/class-advanced-tab.php:675
+#: includes/class-advanced-tab.php:706
 #: languages/etranslation-multilingual.catalog.php:10
 #: partials/main-settings-language-selector.php:44
 msgid "Remove"
 msgstr ""
 
-#: includes/class-advanced-tab.php:578
-#: includes/class-advanced-tab.php:705
+#: includes/class-advanced-tab.php:579
+#: includes/class-advanced-tab.php:706
 #: languages/etranslation-multilingual.catalog.php:11
 #: partials/main-settings-language-selector.php:86
 msgid "Add"
 msgstr ""
 
-#: includes/class-advanced-tab.php:658
-#: includes/class-advanced-tab.php:692
+#: includes/class-advanced-tab.php:659
+#: includes/class-advanced-tab.php:693
 #: languages/etranslation-multilingual.catalog.php:12
 msgid "Select..."
 msgstr ""
 
-#: includes/class-advanced-tab.php:743
+#: includes/class-advanced-tab.php:744
 msgid "Translations deleted"
 msgstr ""
 
@@ -843,49 +847,49 @@ msgstr ""
 msgid "Invalid language code. Please try again."
 msgstr ""
 
-#: includes/class-settings.php:456
+#: includes/class-settings.php:458
 #: languages/etranslation-multilingual.catalog.php:86
 msgid "Language codes can contain only A-Z a-z 0-9 - _ characters. Check your language codes in WEB-T – eTranslation Multilingual General Settings."
 msgstr ""
 
-#: includes/class-settings.php:526
+#: includes/class-settings.php:549
 msgid "Error! Duplicate URL slug values. Please remove duplicate languages or check that all slug values are unique!"
 msgstr ""
 
-#: includes/class-settings.php:527
+#: includes/class-settings.php:550
 #: languages/etranslation-multilingual.catalog.php:532
 msgid "Please enable automated translation and enter valid eTranslation credentials first!"
 msgstr ""
 
-#: includes/class-settings.php:531
+#: includes/class-settings.php:554
 msgid "Are you sure you want to delete all translations?"
 msgstr ""
 
-#: includes/class-settings.php:533
+#: includes/class-settings.php:556
 msgid "Translating..."
 msgstr ""
 
-#: includes/class-settings.php:534
+#: includes/class-settings.php:557
 msgid "Pre-translation completed!"
 msgstr ""
 
-#: includes/class-settings.php:572
+#: includes/class-settings.php:595
 #: languages/etranslation-multilingual.catalog.php:88
 msgid "Current Language"
 msgstr ""
 
-#: includes/class-settings.php:583
+#: includes/class-settings.php:606
 #: languages/etranslation-multilingual.catalog.php:89
 msgid "Opposite Language"
 msgstr ""
 
-#: includes/class-settings.php:627
+#: includes/class-settings.php:650
 #: includes/class-translation-manager.php:458
 #: languages/etranslation-multilingual.catalog.php:91
 msgid "Translate Site"
 msgstr ""
 
-#: includes/class-settings.php:671
+#: includes/class-settings.php:694
 #: includes/class-translation-manager.php:490
 #: languages/etranslation-multilingual.catalog.php:92
 msgid "Settings"
@@ -1463,11 +1467,11 @@ msgstr ""
 msgid "There was an error on the server processing your eTranslation credentials."
 msgstr ""
 
-#: includes/other-mt-provider/class-other-machine-translator.php:249
+#: includes/other-mt-provider/class-other-machine-translator.php:256
 msgid "Please enter your Custom provider Base URL & API key."
 msgstr ""
 
-#: includes/other-mt-provider/class-other-machine-translator.php:256
+#: includes/other-mt-provider/class-other-machine-translator.php:263
 msgid "Error on Custom provider HTTP request"
 msgstr ""
 

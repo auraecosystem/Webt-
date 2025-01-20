@@ -60,7 +60,7 @@ class ETM_eTranslation_Machine_Translator extends ETM_Machine_Translator {
 	public function __construct( $settings ) {
 		parent::__construct( $settings );
 
-		$this->etranslation_service = new eTranslation_Service( $this->get_app_name(), $this->get_password() );
+		$this->etranslation_service = new eTranslation_Service( $this->get_app_name(), $this->get_password(), $settings );
 		$this->etranslation_query   = new eTranslation_Query();
 		$this->delimiter            = $this->segment_closing . $this->segment_opening;
 	}
@@ -360,7 +360,7 @@ class ETM_eTranslation_Machine_Translator extends ETM_Machine_Translator {
 				$return_message = __( 'Please enter your eTranslation credentials.', 'etranslation-multilingual' );
 			} else {
 				$response = $machine_translator->test_request();
-				$code     = wp_remote_retrieve_response_code( $response );
+				$code     = $response['response'];
 				if ( 200 !== $code ) {
 					$is_error           = true;
 					$translate_response = etm_etranslation_response_codes( $code );

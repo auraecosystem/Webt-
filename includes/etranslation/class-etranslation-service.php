@@ -19,6 +19,13 @@ class eTranslation_Service {
 	private $password;
 
 	/**
+	 * Whether to use CURL client instead of WordPress HTTP API.
+	 *
+	 * @var bool
+	 */
+	private $use_curl_client;
+
+	/**
 	 * The base URL for the eTranslation service API.
 	 *
 	 * @var string
@@ -100,10 +107,12 @@ class eTranslation_Service {
 	 *
 	 * @param string $username The eTranslation service username.
 	 * @param string $password The eTranslation service password.
+	 * @param bool   $settings Plugin settings.
 	 */
-	public function __construct( $username, $password ) {
-		$this->username = $username;
-		$this->password = $password;
+	public function __construct( $username, $password, $settings ) {
+		$this->username        = $username;
+		$this->password        = $password;
+		$this->use_curl_client = 'no' !== $settings['etm_advanced_settings']['etranslation_use_curl_client'];
 	}
 
 	/**
@@ -146,13 +155,13 @@ class eTranslation_Service {
 			)
 		);
 
-		$http_status = wp_remote_retrieve_response_code( $response );
-		$body        = wp_remote_retrieve_body( $response );
+		$http_status = $response['response'];
+		$body        = $response['body'];
 		$request_id  = is_numeric( $body ) ? (int) $body : null;
 
-		if ( $http_status != 200 || $request_id < 0 ) {
+		if ( $http_status !== 200 || $request_id < 0 ) {
 			$message = self::$error_map[ $request_id ] ?? $body;
-			$err     = is_wp_error( $response ) ? $response->get_error_message() : $body;
+			$err     = $response['error'] ?? $body;
 			error_log( "Invalid response from eTranslation: $err [status: $http_status, message: $message]. Please recheck your credentials or try again later!" );
 		}
 
@@ -178,10 +187,10 @@ class eTranslation_Service {
 	 */
 	public function get_available_domain_language_pairs() {
 		$response    = $this->send_domain_request();
-		$http_status = wp_remote_retrieve_response_code( $response );
-		$body        = wp_remote_retrieve_body( $response );
+		$http_status = $response['response'];
+		$body        = $response['body'];
 
-		if ( $http_status != 200 ) {
+		if ( $http_status !== 200 ) {
 			error_log( "Error retrieving domains from eTranslation: $body [status: $http_status]. Please recheck your credentials or try again later!" );
 		}
 
@@ -216,6 +225,10 @@ class eTranslation_Service {
 	 * @return mixed The WP_Error object on failure, or the response object on success.
 	 */
 	private function send_etranslation_request( $url, $method, $body = null, $headers = array() ) {
+		if ( $this->use_curl_client ) {
+			return $this->send_etranslation_curl_request( $url, $method, $body, $headers );
+		}
+
 		$auth_value = $this->get_digest_auth_header_value( $url, $method );
 		if ( $auth_value ) {
 			$headers['Authorization'] = $auth_value;
@@ -228,10 +241,67 @@ class eTranslation_Service {
 			if ( $body ) {
 				$args['body'] = $body;
 			}
-			return wp_remote_request( $url, $args );
+			$response = wp_remote_request( $url, $args );
+			return array(
+				'body'     => wp_remote_retrieve_body( $response ),
+				'response' => wp_remote_retrieve_response_code( $response ),
+				'error'    => is_wp_error( $response ) ? $response->get_error_message() : null,
+				'raw'      => $response,
+				'client'   => 'WordPress HTTP API',
+			);
 		} else {
-			return new WP_Error( 401, 'Failed to retrieve digest auth header' );
+			$status = 401;
+			return array(
+				'body'     => '',
+				'response' => $status,
+				'error'    => new WP_Error( $status, 'Failed to retrieve digest auth header' ),
+				'raw'      => '',
+				'client'   => 'WordPress HTTP API',
+			);
 		}
+	}
+
+	/**
+	 * Sends eTranslation request using cURL. Avoids cURL error:0A000126 that occurs using WordPress HTTP API, cURL < 7.88.1 & OpenSSL 3
+	 *
+	 * @param string $url URL.
+	 * @param string $method Method.
+	 * @param string $body Body.
+	 * @param array  $headers Headers.
+	 * @return array
+	 */
+	private function send_etranslation_curl_request( $url, $method, $body = null, $headers = array() ) {
+		$client = curl_init( $url );
+
+		curl_setopt( $client, CURLOPT_RETURNTRANSFER, 1 );
+		curl_setopt( $client, CURLOPT_HTTPAUTH, CURLAUTH_DIGEST );
+		curl_setopt( $client, CURLOPT_USERPWD, $this->username . ':' . $this->password );
+		curl_setopt( $client, CURLOPT_SSL_VERIFYPEER, false );
+		curl_setopt( $client, CURLOPT_FOLLOWLOCATION, true );
+
+		$header_arr = array();
+		foreach ( $headers as $key => $value ) {
+			$header_arr[] = $key . ': ' . $value;
+		}
+		curl_setopt( $client, CURLOPT_HTTPHEADER, $header_arr );
+
+		if ( 'POST' === $method ) {
+			curl_setopt( $client, CURLOPT_POST, 1 );
+			curl_setopt( $client, CURLOPT_POSTFIELDS, $body );
+		}
+
+		$response    = curl_exec( $client );
+		$http_status = curl_getinfo( $client, CURLINFO_RESPONSE_CODE );
+		$error       = curl_error( $client );
+		curl_close( $client );
+
+		return array(
+			'body'     => $response,
+			'response' => $http_status,
+			'error'    => $error,
+			'raw'      => $response,
+			'client'   => 'cURL',
+		);
 	}
 
 	/**
