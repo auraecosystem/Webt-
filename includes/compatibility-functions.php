@@ -1722,3 +1722,106 @@ add_action( 'before_woocommerce_init', function() {
         \Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', ETM_PLUGIN_DIR . 'index.php', true );
     }
 } );
+
+
+/**
+ * Compatibility with RankMath
+ */
+add_filter( 'rank_math/analytics/get_translated_objects', 'etm_rank_math_get_translated_items', 10, 1 );
+function etm_rank_math_get_translated_items( $post_id ) {
+    if ( ! class_exists( 'ETM_eTranslation_Multilingual' ) || !function_exists('etm_translate')) {
+        return $post_id;
+    }
+
+    $etm                = ETM_eTranslation_Multilingual::get_etm_instance();
+    $url_converter      = $etm->get_component( 'url_converter' );
+    $settings_component = $etm->get_component( 'settings' );
+    $etm_settings       = $settings_component->get_settings();
+
+    // Needed because adding language slug in urls is not performed by default in admin area.
+    add_filter( 'etm_add_language_to_home_url_check_for_admin', '__return_false' );
+
+    $permalink = get_permalink( $post_id );
+
+    $translated_items = [];
+
+    $languages = $etm_settings['publish-languages'];
+    foreach ( $languages as $language ) {
+
+        $url = esc_url( $url_converter->get_url_for_language( $language, $permalink, '' ) );
+
+        /**
+         * Google API and get_permalink sends URL Encoded strings so we need
+         * to urldecode in order to get them to match with whats saved in DB.
+         */
+        $parse_url = wp_parse_url( urldecode( $url ) );
+        if ( ! $parse_url ) {
+            continue;
+        }
+
+        if ( empty( $parse_url['path'] ) ) {
+            continue;
+        }
+
+        $title = get_the_title( $post_id );
+
+        // Get translated title, if possible.
+        if( $language != $etm_settings['default-language'] ){
+            $title = etm_translate( $title, $language, false );
+        }
+
+        // Push translated URL into array.
+        array_push(
+            $translated_items,
+            [
+                'url'   => $parse_url['path'],
+                'title' => $title,
+            ]
+        );
+    }
+
+    // Revert to default functionality.
+    remove_filter( 'etm_add_language_to_home_url_check_for_admin', '__return_false' );
+
+    return $translated_items;
+}
+
+/**
+ * Do not Translate WooCommerce Bookings
+ */
+add_filter('etm_stop_translating_page', 'etm_do_not_translate_woo_bookings_cost_calculator', 10, 2);
+function etm_do_not_translate_woo_bookings_cost_calculator($translate, $output){
+    if ( isset( $_POST['action'] )  && $_POST['action'] == 'wc_bookings_calculate_costs'){
+        return true;
+    }
+    return $translate;
+}
+
+add_action('init', 'etm_woo_bookings_gettext_filter');
+function etm_woo_bookings_gettext_filter(){
+    if ( isset( $_POST['action'] )  && $_POST['action'] == 'wc_bookings_calculate_costs'){
+        add_filter('gettext', 'etm_woo_bookings_exclude_gettext_strings', 1000, 3 );
+    }
+}
+
+function etm_woo_bookings_exclude_gettext_strings($translation, $text, $domain){
+    if ( isset( $_POST['action'] )  && $_POST['action'] == 'wc_bookings_calculate_costs' ){
+        return ETM_Translation_Manager::strip_gettext_tags( $translation );
+    }
+    return $translation;
+}
+
+/**
+ * Compatibility with WooCommerce Product Filters by barn2
+ * https://barn2.com/wordpress-plugins/woocommerce-product-filters/
+ *
+ * Set chunk size to 0 because the result of the wcf_fetch_data is HTML instead of JSON, causing errors in browser console
+ */
+if ( class_exists( 'Barn2\Plugin\WC_Filters\Plugin_Factory' ) ) {
+    add_filter( "etm_output_buffer_chunk_size", "etm_set_chunk_size_to_zero", 10, 1 );
+}
+function etm_set_chunk_size_to_zero( $chunk_size ) {
+    $chunk_size = 0;
+
+    return $chunk_size;
+}

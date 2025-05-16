@@ -100,8 +100,19 @@ function etm_utf8ize( $mixed ) {
  */
 function etm_x( $text, $context, $domain, $language ) {
 	$original_text = $text;
+
+	$cache_key = 'etm_x_' . md5( $text . $context . $domain . $language );
+	$new_text  = wp_cache_get( $cache_key );
+	if ( $new_text !== false ) {
+		return $new_text;
+	}
 	/* try to find the correct path for the textdomain */
-	$path = etm_find_translation_location_for_domain( $domain, $language );
+	$path_cache_key = 'etm_x_path_' . md5( $domain . $language );
+	$path           = wp_cache_get( $path_cache_key );
+	if ( $path === false ) {
+		$path = etm_find_translation_location_for_domain( $domain, $language );
+		wp_cache_set( $path_cache_key, $path );
+	}
 
 	if ( ! empty( $path ) ) {
 
@@ -114,7 +125,9 @@ function etm_x( $text, $context, $domain, $language ) {
 		}
 
 		if ( ! $mo_file ) {
-			return apply_filters( 'etm_x', $text, $original_text, $context, $domain, $language );
+			$return = apply_filters( 'etm_x', $text, $original_text, $context, $domain, $language );
+			wp_cache_set( $cache_key, $return );
+			return $return;
 		}
 
 		if ( ! empty( $mo_file->entries[ $context . '' . $text ] ) ) {
@@ -122,7 +135,37 @@ function etm_x( $text, $context, $domain, $language ) {
 		}
 	}
 
-	return apply_filters( 'etm_x', $text, $original_text, $context, $domain, $language );
+	$return = apply_filters( 'etm_x', $text, $original_text, $context, $domain, $language );
+	wp_cache_set( $cache_key, $return );
+	return $return;
+}
+
+/**
+ * updated function that gets the translation for a string with context directly from a .po file
+ *
+ * @TODO the initial etm_x function was returning the translation in english  for the slugs I tried to search even if they were translation for them
+ * the etm_x function also searches the .mo file witch doesn't seem to be the right file, but the .po file instead
+ */
+function etm_x_updated( $original_text, $context, $domain, $language ) {
+	// Define the base path to the plugin's languages directory
+	$basePath = WP_CONTENT_DIR . '/languages/plugins/';
+
+	// Form the path to the .po file
+	$poFilePath = $basePath . $domain . '-' . $language . '.po';
+
+	if ( ! file_exists( $poFilePath ) ) {
+		return $original_text;
+	}
+
+	$poContent = file_get_contents( $poFilePath );
+
+	$pattern = '/msgctxt\s+"' . preg_quote( $context, '/' ) . '"\s+msgid\s+"' . preg_quote( $original_text, '/' ) . '"\s+msgstr\s+"(.*?)"/s';
+
+	if ( preg_match( $pattern, $poContent, $matches ) ) {
+		return stripslashes( $matches[1] );
+	}
+
+	return $original_text;
 }
 
 /**
@@ -1074,9 +1117,29 @@ function etm_woo_hpos_manipulate_post_meta( $order_id, $meta_key, $meta_value, $
 function etm_woo_hpos_get_post_meta( $order_id, $meta_key, $single = false ) {
 	if ( class_exists( 'Automattic\WooCommerce\Utilities\OrderUtil' ) && Automattic\WooCommerce\Utilities\OrderUtil::custom_orders_table_usage_is_enabled() ) {
 		$order = wc_get_order( $order_id );
+		
+		if ( !$order ) return false;
 
 		return $order->get_meta( $meta_key, $single );
 	}
 
 	return get_post_meta( $order_id, $meta_key, $single );
+}
+
+/**
+ * Helper function to remove a prefix from a string.
+ * If we do str_replace that will remove it from the entire string, wherever it finds it.
+ *
+ * @return string
+ */
+function etm_remove_prefix( $prefix = '', $string = '' ) {
+	// Check if the path starts with the prefix.
+	if ( ! empty( $prefix ) ) {
+		if ( strpos( $string, $prefix ) === 0 ) {
+			// Remove the prefix from the path.
+			return substr_replace( $string, '', 0, strlen( $prefix ) );
+		}
+	}
+	// If the prefix is not at the start, return the path unchanged.
+	return $string;
 }

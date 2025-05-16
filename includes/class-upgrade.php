@@ -136,25 +136,54 @@ class ETM_Upgrade {
 		$gettext_table_creation->check_gettext_original_meta_table();
 	}
 
+	/**
+	 * @param string $key of updates details array
+	 * @return string
+	 * @see get_updates_details()
+	 */
+	public function get_updates_processing_message( $key ) {
+		$messages = array(
+			'remove_cdata_original_and_dictionary_rows'  => __( 'Removing cdata dictionary strings for language %s...', 'etranslation-multilingual' ),
+			'remove_untranslated_links_dictionary_rows'  => __( 'Removing untranslated dictionary links for language %s...', 'etranslation-multilingual' ),
+			'remove_duplicate_gettext_rows'              => __( 'Removing duplicated gettext strings for language %s...', 'etranslation-multilingual' ),
+			'remove_duplicate_untranslated_gettext_rows' => __( 'Removing untranslated gettext strings where translation is available for language %s...', 'etranslation-multilingual' ),
+			'remove_duplicate_dictionary_rows'           => __( 'Removing duplicated dictionary strings for language %s...', 'etranslation-multilingual' ),
+			'remove_duplicate_untranslated_dictionary_rows' => __( 'Removing untranslated dictionary strings where translation is available for language %s...', 'etranslation-multilingual' ),
+			'original_id_insert_166'                     => __( 'Inserting original strings for language %s...', 'etranslation-multilingual' ),
+			'original_id_cleanup_166'                    => __( 'Cleaning original strings table for language %s...', 'etranslation-multilingual' ),
+			'original_id_update_166'                     => __( 'Updating original string ids for language %s...', 'etranslation-multilingual' ),
+			'regenerate_original_meta'                   => __( 'Regenerating original meta table for language %s...', 'etranslation-multilingual' ),
+			'clean_original_meta'                        => __( 'Cleaning original meta table for language %s...', 'etranslation-multilingual' ),
+			'replace_original_id_null'                   => __( 'Replacing original id NULL with value for language %s...', 'etranslation-multilingual' ),
+			'gettext_original_id_insert'                 => __( 'Inserting gettext original strings for language %s...', 'etranslation-multilingual' ),
+			'gettext_original_id_cleanup'                => __( 'Cleaning gettext original strings table for language %s...', 'etranslation-multilingual' ),
+			'gettext_original_id_update'                 => __( 'Updating gettext original string ids for language %s...', 'etranslation-multilingual' ),
+			'migrate_old_slugs_to_the_new_translate_table_structure_post_type_and_tax_284' => __( 'Migrating taxonomy and post type base slugs to new table structure...', 'etranslation-multilingual' ),
+			'migrate_old_slugs_to_the_new_translate_table_structure_post_meta_284' => __( 'Migrating post slugs to new table structure for language %s...', 'etranslation-multilingual' ),
+			'migrate_old_slugs_to_the_new_translate_table_structure_term_meta_284' => __( 'Migrating term slugs to new table structure for language %s...', 'etranslation-multilingual' ),
+			'show_error_db_message'                      => __( 'Finishing up...', 'etranslation-multilingual' ),
+		);
+
+		return in_array( $key, array_keys( $messages ) ) ? $messages[ $key ] : null;
+	}
+
 	public function get_updates_details() {
 		return apply_filters(
 			'etm_updates_details',
 			array(
 				'remove_cdata_original_and_dictionary_rows' => array(
-					'version'            => '0',
-					'option_name'        => 'etm_remove_cdata_original_and_dictionary_rows',
-					'callback'           => array( $this->etm_query, 'remove_cdata_in_original_and_dictionary_tables' ),
-					'batch_size'         => 1000,
-					'message_initial'    => '',
-					'message_processing' => __( 'Removing cdata dictionary strings for language %s...', 'etranslation-multilingual' ),
+					'version'         => '0',
+					'option_name'     => 'etm_remove_cdata_original_and_dictionary_rows',
+					'callback'        => array( $this->etm_query, 'remove_cdata_in_original_and_dictionary_tables' ),
+					'batch_size'      => 1000,
+					'message_initial' => '',
 				),
 				'remove_untranslated_links_dictionary_rows' => array(
-					'version'            => '0',
-					'option_name'        => 'etm_remove_untranslated_links_dictionary_rows',
-					'callback'           => array( $this->etm_query, 'remove_untranslated_links_in_dictionary_table' ),
-					'batch_size'         => 10000,
-					'message_initial'    => '',
-					'message_processing' => __( 'Removing untranslated dictionary links for language %s...', 'etranslation-multilingual' ),
+					'version'         => '0',
+					'option_name'     => 'etm_remove_untranslated_links_dictionary_rows',
+					'callback'        => array( $this->etm_query, 'remove_untranslated_links_in_dictionary_table' ),
+					'batch_size'      => 10000,
+					'message_initial' => '',
 				),
 				'full_trim_originals_140'          => array(
 					'version'     => '0',
@@ -169,109 +198,96 @@ class ETM_Upgrade {
 					'batch_size'  => 20000,
 				),
 				'remove_duplicate_gettext_rows'    => array(
-					'version'            => '0',
-					'option_name'        => 'etm_remove_duplicate_gettext_rows',
-					'callback'           => array( $this->etm_query, 'remove_duplicate_rows_in_gettext_table' ),
-					'batch_size'         => 10000,
-					'message_initial'    => '',
-					'message_processing' => __( 'Removing duplicated gettext strings for language %s...', 'etranslation-multilingual' ),
+					'version'         => '0',
+					'option_name'     => 'etm_remove_duplicate_gettext_rows',
+					'callback'        => array( $this->etm_query, 'remove_duplicate_rows_in_gettext_table' ),
+					'batch_size'      => 10000,
+					'message_initial' => '',
 				),
 				'remove_duplicate_untranslated_gettext_rows' => array(
-					'version'            => '0',
-					'option_name'        => 'etm_remove_duplicate_untranslated_gettext_rows',
-					'callback'           => array( $this->etm_query, 'remove_untranslated_strings_if_gettext_translation_available' ),
-					'batch_size'         => 10000,
-					'message_initial'    => '',
-					'message_processing' => __( 'Removing untranslated gettext strings where translation is available for language %s...', 'etranslation-multilingual' ),
+					'version'         => '0',
+					'option_name'     => 'etm_remove_duplicate_untranslated_gettext_rows',
+					'callback'        => array( $this->etm_query, 'remove_untranslated_strings_if_gettext_translation_available' ),
+					'batch_size'      => 10000,
+					'message_initial' => '',
 				),
 				'remove_duplicate_dictionary_rows' => array(
-					'version'            => '0',
-					'option_name'        => 'etm_remove_duplicate_dictionary_rows',
-					'callback'           => array( $this->etm_query, 'remove_duplicate_rows_in_dictionary_table' ),
-					'batch_size'         => 1000,
-					'message_initial'    => '',
-					'message_processing' => __( 'Removing duplicated dictionary strings for language %s...', 'etranslation-multilingual' ),
+					'version'         => '0',
+					'option_name'     => 'etm_remove_duplicate_dictionary_rows',
+					'callback'        => array( $this->etm_query, 'remove_duplicate_rows_in_dictionary_table' ),
+					'batch_size'      => 1000,
+					'message_initial' => '',
 				),
 				'remove_duplicate_untranslated_dictionary_rows' => array(
-					'version'            => '0',
-					'option_name'        => 'etm_remove_duplicate_untranslated_dictionary_rows',
-					'callback'           => array( $this->etm_query, 'remove_untranslated_strings_if_translation_available' ),
-					'batch_size'         => 10000,
-					'message_initial'    => '',
-					'message_processing' => __( 'Removing untranslated dictionary strings where translation is available for language %s...', 'etranslation-multilingual' ),
+					'version'         => '0',
+					'option_name'     => 'etm_remove_duplicate_untranslated_dictionary_rows',
+					'callback'        => array( $this->etm_query, 'remove_untranslated_strings_if_translation_available' ),
+					'batch_size'      => 10000,
+					'message_initial' => '',
 				),
 				'original_id_insert_166'           => array(
-					'version'            => '0',
-					'option_name'        => 'etm_updated_database_original_id_insert_166',
-					'callback'           => array( $this, 'etm_updated_database_original_id_insert_166' ),
-					'batch_size'         => 1000,
-					'message_processing' => __( 'Inserting original strings for language %s...', 'etranslation-multilingual' ),
+					'version'     => '0',
+					'option_name' => 'etm_updated_database_original_id_insert_166',
+					'callback'    => array( $this, 'etm_updated_database_original_id_insert_166' ),
+					'batch_size'  => 1000,
 				),
 				'original_id_cleanup_166'          => array(
-					'version'            => '0',
-					'option_name'        => 'etm_updated_database_original_id_cleanup_166',
-					'callback'           => array( $this, 'etm_updated_database_original_id_cleanup_166' ),
-					'progress_message'   => 'clean',
-					'batch_size'         => 1000,
-					'message_initial'    => '',
-					'message_processing' => __( 'Cleaning original strings table for language %s...', 'etranslation-multilingual' ),
+					'version'          => '0',
+					'option_name'      => 'etm_updated_database_original_id_cleanup_166',
+					'callback'         => array( $this, 'etm_updated_database_original_id_cleanup_166' ),
+					'progress_message' => 'clean',
+					'batch_size'       => 1000,
+					'message_initial'  => '',
 				),
 				'original_id_update_166'           => array(
-					'version'            => '0',
-					'option_name'        => 'etm_updated_database_original_id_update_166',
-					'callback'           => array( $this, 'etm_updated_database_original_id_update_166' ),
-					'batch_size'         => 5000,
-					'message_initial'    => '',
-					'message_processing' => __( 'Updating original string ids for language %s...', 'etranslation-multilingual' ),
+					'version'         => '0',
+					'option_name'     => 'etm_updated_database_original_id_update_166',
+					'callback'        => array( $this, 'etm_updated_database_original_id_update_166' ),
+					'batch_size'      => 5000,
+					'message_initial' => '',
 				),
 				'regenerate_original_meta'         => array(
-					'version'            => '0', // independent of etm version, available only on demand
-					'option_name'        => 'etm_regenerate_original_meta_table',
-					'callback'           => array( $this, 'etm_regenerate_original_meta_table' ),
-					'batch_size'         => 200,
-					'message_initial'    => '',
-					'message_processing' => __( 'Regenerating original meta table for language %s...', 'etranslation-multilingual' ),
+					'version'         => '0', // independent of etm version, available only on demand
+					'option_name'     => 'etm_regenerate_original_meta_table',
+					'callback'        => array( $this, 'etm_regenerate_original_meta_table' ),
+					'batch_size'      => 200,
+					'message_initial' => '',
 				),
 				'clean_original_meta'              => array(
-					'version'            => '0', // independent of etm version, available only on demand
-					'option_name'        => 'etm_clean_original_meta_table',
-					'callback'           => array( $this, 'etm_clean_original_meta_table' ),
-					'batch_size'         => 20000,
-					'message_initial'    => '',
-					'message_processing' => __( 'Cleaning original meta table for language %s...', 'etranslation-multilingual' ),
+					'version'         => '0', // independent of etm version, available only on demand
+					'option_name'     => 'etm_clean_original_meta_table',
+					'callback'        => array( $this, 'etm_clean_original_meta_table' ),
+					'batch_size'      => 20000,
+					'message_initial' => '',
 				),
 				'gettext_original_id_insert'       => array(
-					'version'            => '0',
-					'option_name'        => 'etm_updated_database_gettext_original_id_insert',
-					'callback'           => array( $this, 'etm_updated_database_gettext_original_id_insert' ),
-					'batch_size'         => 1000,
-					'message_processing' => __( 'Inserting gettext original strings for language %s...', 'etranslation-multilingual' ),
+					'version'     => '0',
+					'option_name' => 'etm_updated_database_gettext_original_id_insert',
+					'callback'    => array( $this, 'etm_updated_database_gettext_original_id_insert' ),
+					'batch_size'  => 1000,
 				),
 				'gettext_original_id_cleanup'      => array(
-					'version'            => '0',
-					'option_name'        => 'etm_updated_database_gettext_original_id_cleanup',
-					'callback'           => array( $this, 'etm_updated_database_gettext_original_id_cleanup' ),
-					'progress_message'   => 'clean',
-					'batch_size'         => 1000,
-					'message_initial'    => '',
-					'message_processing' => __( 'Cleaning gettext original strings table for language %s...', 'etranslation-multilingual' ),
+					'version'          => '0',
+					'option_name'      => 'etm_updated_database_gettext_original_id_cleanup',
+					'callback'         => array( $this, 'etm_updated_database_gettext_original_id_cleanup' ),
+					'progress_message' => 'clean',
+					'batch_size'       => 1000,
+					'message_initial'  => '',
 				),
 				'gettext_original_id_update'       => array(
-					'version'            => '0',
-					'option_name'        => 'etm_updated_database_gettext_original_id_update',
-					'callback'           => array( $this, 'etm_updated_database_gettext_original_id_update' ),
-					'batch_size'         => 5000,
-					'message_initial'    => '',
-					'message_processing' => __( 'Updating gettext original string ids for language %s...', 'etranslation-multilingual' ),
+					'version'         => '0',
+					'option_name'     => 'etm_updated_database_gettext_original_id_update',
+					'callback'        => array( $this, 'etm_updated_database_gettext_original_id_update' ),
+					'batch_size'      => 5000,
+					'message_initial' => '',
 				),
 				'show_error_db_message'            => array(
-					'version'            => '0', // independent of etm version, available only on demand
-					'option_name'        => 'etm_show_error_db_message',
-					'callback'           => array( $this, 'etm_successfully_run_database_optimization' ),
-					'batch_size'         => 10,
-					'message_initial'    => '',
-					'message_processing' => __( 'Finishing up...', 'etranslation-multilingual' ),
-					'execute_only_once'  => true,
+					'version'           => '0', // independent of etm version, available only on demand
+					'option_name'       => 'etm_show_error_db_message',
+					'callback'          => array( $this, 'etm_successfully_run_database_optimization' ),
+					'batch_size'        => 10,
+					'message_initial'   => '',
+					'execute_only_once' => true,
 				),
 			)
 		);
@@ -414,16 +430,18 @@ class ETM_Upgrade {
 				$_REQUEST['etm_updb_lang']  = $this->settings['translation-languages'][0];
 				$_REQUEST['etm_updb_batch'] = 0;
 
-				$update_message_initial = isset( $updates_needed[ $_REQUEST['etm_updb_action'] ]['message_initial'] ) ?
-											$updates_needed[ sanitize_text_field( $_REQUEST['etm_updb_action'] ) ]['message_initial']
+				$updb_action = sanitize_text_field( $_REQUEST['etm_updb_action'] );
+
+				$update_message_initial = isset( $updates_needed[ $updb_action ]['message_initial'] ) ?
+											$updates_needed[ $updb_action ]['message_initial']
 											: __( 'Updating database to version %s+', 'etranslation-multilingual' );
 
-				$update_message_processing = isset( $updates_needed[ $_REQUEST['etm_updb_action'] ]['message_processing'] ) ?
-												$updates_needed[ sanitize_text_field( $_REQUEST['etm_updb_action'] ) ]['message_processing']
-												: __( 'Processing table for language %s...', 'etranslation-multilingual' );
+				$update_message_processing = $this->get_updates_processing_message( $updb_action ) ?
+											 $this->get_updates_processing_message( $updb_action ) :
+											 __( 'Processing table for language %s...', 'etranslation-multilingual' );
 
-				if ( $updates_needed[ sanitize_text_field( $_REQUEST['etm_updb_action'] ) ]['version'] != 0 ) {
-					$request['progress_message'] .= '<p>' . sprintf( $update_message_initial, $updates_needed[ sanitize_text_field( $_REQUEST['etm_updb_action'] ) ]['version'] ) . '</p>';
+				if ( $updates_needed[ $updb_action ]['version'] != 0 ) {
+					$request['progress_message'] .= '<p>' . sprintf( $update_message_initial, $updates_needed[ $updb_action ]['version'] ) . '</p>';
 				}
 				$request['progress_message'] .= '<br>' . sprintf( $update_message_processing, sanitize_text_field( wp_unslash( $_REQUEST['etm_updb_lang'] ) ) );
 			}
@@ -477,13 +495,13 @@ class ETM_Upgrade {
 			$index = array_search( $language_code, $this->settings['translation-languages'] );
 
 			if ( isset( $this->settings['translation-languages'][ $index + 1 ] ) && ( ! isset( $update_details['execute_only_once'] ) || $update_details['execute_only_once'] == false ) ) {
-					// next language code in array
-					$request['etm_updb_lang']     = $this->settings['translation-languages'][ $index + 1 ];
-					$request['progress_message'] .= __( ' done.', 'etranslation-multilingual' ) . '</br>';
-					$update_message_processing    = isset( $updates_needed[ $_REQUEST['etm_updb_action'] ]['message_processing'] ) ?
-						$updates_needed[ sanitize_text_field( $_REQUEST['etm_updb_action'] ) ]['message_processing']
-						: __( 'Processing table for language %s...', 'etranslation-multilingual' );
-					$request['progress_message'] .= '</br>' . sprintf( $update_message_processing, $request['etm_updb_lang'] );
+				// next language code in array
+				$request['etm_updb_lang']     = $this->settings['translation-languages'][ $index + 1 ];
+				$request['progress_message'] .= __( ' done.', 'etranslation-multilingual' ) . '</br>';
+				$update_message_processing    = $this->get_updates_processing_message( sanitize_text_field( $_REQUEST['etm_updb_action'] ) ) ?
+					$this->get_updates_processing_message( sanitize_text_field( $_REQUEST['etm_updb_action'] ) )
+					: __( 'Processing table for language %s...', 'etranslation-multilingual' );
+				$request['progress_message'] .= '</br>' . sprintf( $update_message_processing, $request['etm_updb_lang'] );
 
 			} else {
 				// finish action due to completing all the translation languages

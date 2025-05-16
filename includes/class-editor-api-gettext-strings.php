@@ -13,6 +13,8 @@ class ETM_Editor_Api_Gettext_Strings {
 	protected $translation_render;
 	/* @var ETM_Translation_Manager */
 	protected $translation_manager;
+	/* @var ETM_Settings */
+	protected $settings;
 
 	/**
 	 * ETM_Editor_Api_Gettext_Strings constructor.

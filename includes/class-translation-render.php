@@ -47,7 +47,8 @@ class ETM_Translation_Render{
             mb_http_output("UTF-8");
             if ( $ETM_LANGUAGE == $this->settings['default-language'] && !etm_is_translation_editor() ) {
                 // on default language when we are not in editor we just need to clear any etm tags that could still be present and handle links for special situation
-                $chunk_size = ($this->handle_custom_links_for_default_language() ) ? null : 4096;
+                $chunk_size = ($this->handle_custom_links_for_default_language() ) ? 0 : 4096;
+                $chunk_size = apply_filters("etm_output_buffer_chunk_size", $chunk_size);
                 ob_start(array( $this, 'render_default_language' ), $chunk_size);
                 $etm_output_buffer_started = true;
             } else {
@@ -826,7 +827,8 @@ class ETM_Translation_Render{
 
 
         // We need to save here in order to access the translated links too.
-        if( apply_filters('etm_handle_custom_links_in_translation_blocks', false) ) {
+        $handle_custom_links_in_translation_blocks = $this->settings['force-language-to-custom-links'] == 'yes';
+        if( apply_filters('etm_handle_custom_links_in_translation_blocks', $handle_custom_links_in_translation_blocks) ) {
             $html_string = $html->save();
             $html = eTranslationMultilingual\str_get_html($html_string, true, true, ETM_DEFAULT_TARGET_CHARSET, false, ETM_DEFAULT_BR_TEXT, ETM_DEFAULT_SPAN_TEXT);
             if ( $html === false ){
@@ -1039,6 +1041,7 @@ class ETM_Translation_Render{
         // In case we have a gettext string which was run through rawurlencode(). See more details on iss6563
         $string = preg_replace( '/%23%21etmst%23etm-gettext(.*?)%23%21etmen%23/i', '', $string );
         $string = preg_replace( '/%23%21etmst%23%2Fetm-gettext%23%21etmen%23/i', '', $string );
+        $string = preg_replace( '/%23%21etmst%23%5C%2Fetm-gettext%23%21etmen%23/i', '', $string );
 
         if (!isset($_REQUEST['etm-edit-translation']) || $_REQUEST['etm-edit-translation'] != 'preview') {
             $string = preg_replace('/(<|&lt;)etm-wrap (.*?)(>|&gt;)/i', '', $string);
@@ -1277,6 +1280,10 @@ class ETM_Translation_Render{
      * @return array
      */
     public function process_strings( $translateable_strings, $language_code, $block_type = null, $skip_machine_translating_strings = array() ){
+        if ( !in_array( $language_code, $this->settings['translation-languages'] ) || $language_code === $this->settings['default-language'] ) {
+            return array();
+        }
+
 	    if ( ! $this->machine_translator ) {
 		    $etm = ETM_eTranslation_Multilingual::get_etm_instance();
 		    $this->machine_translator = $etm->get_component('machine_translator');

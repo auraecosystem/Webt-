@@ -35,6 +35,8 @@ class ETM_Process_Gettext {
      * @var ETM_Plural_Forms Handles the plural forms.
      */
     protected $plural_forms;
+    protected $machine_translation_codes;
+    protected $skip_gettext_querying;
 
     /**
      * ETM_Gettext_Manager constructor.
@@ -56,14 +58,19 @@ class ETM_Process_Gettext {
      * @return string
      */
     public function process_gettext_strings( $translation, $text, $domain, $context = 'etm_context', $number_of_items = null, $original_plural = null ) {
-
+        global $trp_wpdb_prefix, $wpdb;
+        if ( $trp_wpdb_prefix != $wpdb->get_blog_prefix() ){
+            return $translation;
+        }
         // if we have nested gettexts strip previous ones, and consider only the outermost
         $text        = ETM_Gettext_Manager::strip_gettext_tags( $text );
         $translation = ETM_Gettext_Manager::strip_gettext_tags( $translation );
 
         //try here to exclude some strings that do not require translation
         $excluded_gettext_strings = array( '', ' ', '&hellip;', '&nbsp;', '&raquo;' );
-        if ( in_array( etm_full_trim( $text ), $excluded_gettext_strings ) )
+        $trim_filter              = " \t\n\r\0\x0B\xA0�.,/`~!@#\$€£%^&*():;-_=+[]{}\\|?/<>1234567890'\"";
+
+        if ( in_array( trim( $text, $trim_filter ), $excluded_gettext_strings ) || empty( $text ) )
             return $translation;
 
         global $ETM_LANGUAGE;
@@ -75,11 +82,15 @@ class ETM_Process_Gettext {
         if (isset($_REQUEST['action']) && strpos( sanitize_text_field( $_REQUEST['action'] ), 'etm_') === 0)
             return $translation;
 
-        $skip_gettext_querying = apply_filters( 'etm_skip_gettext_querying', false, $translation, $text, $domain );
+        if( $this->skip_gettext_querying === null ) {
+            // apply filters takes time. Only do this once. Parameters $translation, $text, $domain are irrelevant but can't be removed due to backwards compatibility
+            // Use etm_skip_gettext_processing hook for not adding wrappings.
+            $this->skip_gettext_querying = apply_filters( 'etm_skip_gettext_querying', false, $translation, $text, $domain );
+        }
         /* get_locale() returns WP Settings Language (WPLANG). It might not be a language in ETM so it may not have a ETM table. */
         $current_locale = get_locale();
         global $etm_translated_gettext_texts_language;
-        if ( !$skip_gettext_querying && ( !in_array( $current_locale, $this->settings['translation-languages'] ) || empty( $etm_translated_gettext_texts_language ) || $etm_translated_gettext_texts_language !== $current_locale ) ) {
+        if ( !$this->skip_gettext_querying && ( !in_array( $current_locale, $this->settings['translation-languages'] ) || empty( $etm_translated_gettext_texts_language ) || $etm_translated_gettext_texts_language !== $current_locale ) ) {
             return $translation;
         }
 
@@ -108,7 +119,7 @@ class ETM_Process_Gettext {
             }
 
             $db_id                 = '';
-            if ( !$skip_gettext_querying ) {
+            if ( !$this->skip_gettext_querying ) {
                 global $etm_translated_gettext_texts, $etm_all_gettext_texts;
 
                 $found_in_db = false;
@@ -195,9 +206,11 @@ class ETM_Process_Gettext {
                 if ( !$this->etm_languages ) {
                     $this->etm_languages = $etm->get_component( 'languages' );
                 }
-                $machine_translation_codes = $this->etm_languages->get_iso_codes( $this->settings['translation-languages'] );
+                if ( !$this->machine_translation_codes ) {
+                    $this->machine_translation_codes = $this->etm_languages->get_iso_codes( $this->settings['translation-languages'] );
+                }
                 /* We assume Gettext strings are in English so don't automatically translate into English */
-                if ( $machine_translation_codes[ $ETM_LANGUAGE ] != 'en' && $this->machine_translator->is_available( array( $ETM_LANGUAGE ) ) ) {
+                if ( $this->machine_translation_codes[ $ETM_LANGUAGE ] != 'en' && $this->machine_translator->is_available( array( $ETM_LANGUAGE ) ) ) {
                     global $etm_gettext_strings_for_machine_translation;
                     if ( $text == $translation || $original_plural == $translation ) {
                         foreach ( $etm_translated_gettext_texts as $etm_translated_gettext_text ) {
@@ -274,7 +287,7 @@ class ETM_Process_Gettext {
 	                 */
 
 	                if ( ($text != 'Name: %1$s, Username: %2$s' && $text != 'Name: %1$s, Guest' && $domain == 'woocommerce-payments') || $domain != 'woocommerce-payments') {
-		                $translation = apply_filters( 'etm_process_gettext_tags', '#!etmst#etm-gettext data-etmgettextoriginal=' . $db_id . '#!etmen#' . $translation . '#!etmst#/etm-gettext#!etmen#', $translation, $skip_gettext_querying, $text, $domain );
+		                $translation = apply_filters( 'etm_process_gettext_tags', '#!etmst#etm-gettext data-etmgettextoriginal=' . $db_id . '#!etmen#' . $translation . '#!etmst#/etm-gettext#!etmen#', $translation, $this->skip_gettext_querying, $text, $domain );
 	                }
                 }
             }
@@ -387,10 +400,12 @@ class ETM_Process_Gettext {
 	  * Caller for woocommerce domain with no context and no plural
 	  * Can't call process_gettext_strings directly due to incorrect parameter number
 	  */
-	public function woocommerce_process_gettext_strings_no_context( $translation, $text, $domain ){
-		$translation = $this->process_gettext_strings( $translation, $text, $domain );
-		return $translation;
-	}
+    public function woocommerce_process_gettext_strings_no_context( $translation, $text, $domain ) {
+        if ($domain === 'woocommerce') {
+            $translation = $this->process_gettext_strings($translation, $text, $domain);
+        }
+        return $translation;
+    }
 
 	/**
 	 * If we have a translation without context and without plural form then return that translation

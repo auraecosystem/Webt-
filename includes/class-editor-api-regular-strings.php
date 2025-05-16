@@ -13,6 +13,8 @@ class ETM_Editor_Api_Regular_Strings {
 	protected $translation_manager;
 	/* @var ETM_Url_Converter */
 	protected $url_converter;
+	/* @var ETM_Settings */
+	protected $settings;
 
 	/**
 	 * ETM_Translation_Manager constructor.
@@ -106,11 +108,7 @@ class ETM_Editor_Api_Regular_Strings {
 			}
 		}
 
-		$current_language = isset( $_POST['language'] ) ? sanitize_text_field( $_POST['language'] ) : '';
-
-		if ( ! etm_is_valid_language_code( $current_language ) ) {
-			wp_die();
-		}
+		$current_language = isset( $_POST['language'] ) && in_array( $_POST['language'], $this->settings['translation-languages'] ) ? $_POST['language'] : ''; /* phpcs:ignore */ /* sanitized by checking against existing languages */
 
 		// necessary in order to obtain all the original strings
 		if ( $this->settings['default-language'] != $current_language ) {

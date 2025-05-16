@@ -439,7 +439,7 @@ class ETM_Url_Converter {
 				*  becasue url_to_postid() uses the global language setting to accurately retrieve a post ID
 				*/
 				$ETM_LANGUAGE = $this->settings['default-language'];
-
+				add_filter( 'etm_keep_permalinks_unchanged', '__return_true' );
 				/*
 				 In order to accurately find the posst ID the passed URL to url_to_postid() needs to be accurate
 				* if the option add subdir to default language is on we need to add that to the URL
@@ -460,6 +460,7 @@ class ETM_Url_Converter {
 							'for default language' => $ETM_LANGUAGE,
 						)
 					); }
+				remove_filter( 'etm_keep_permalinks_unchanged', '__return_true' );
 				$ETM_LANGUAGE = $etm_language_copy;
 			}
 		}
@@ -575,7 +576,7 @@ class ETM_Url_Converter {
 			if ( $this->get_lang_from_url_string( $url ) === null ) {
 				// these are the custom url. They don't have language
 				$abs_home_considered_path = trim( str_replace( $abs_home_url_obj->getPath(), '', $url_obj->getPath() ), '/' );
-				$new_url_obj->setPath( trailingslashit( trailingslashit( $abs_home_url_obj->getPath() ) . trailingslashit( $this->get_url_slug( $language ) ) . $abs_home_considered_path ) );
+				$new_url_obj->setPath( trailingslashit( trailingslashit( strval( $abs_home_url_obj->getPath() ) ) . trailingslashit( $this->get_url_slug( $language ) ) . $abs_home_considered_path ) );
 				$new_url = $new_url_obj->getUri();
 
 				etm_bulk_debug(
@@ -838,7 +839,7 @@ class ETM_Url_Converter {
 				$abs_home = '';
 			}
 			// we make sure that the path is the actual path and not a folder
-			$possible_path = str_replace( $abs_home, '', $url_obj->getPath() );
+			$possible_path = etm_remove_prefix( $abs_home, $url_obj->getPath() );
 
 			$lang = ltrim( $possible_path, '/' );
 			$lang = explode( '/', $lang );
@@ -888,7 +889,7 @@ class ETM_Url_Converter {
 			$abs_home = '';
 		}
 
-		$home_path       = trim( parse_url( $abs_home, PHP_URL_PATH ), '/' );
+		$home_path       = trim( parse_url( $abs_home, PHP_URL_PATH ) ?? '', '/' );
 		$home_path_regex = sprintf( '|^%s|i', preg_quote( $home_path, '|' ) );
 
 		// Trim path info from the end and the leading home path from the front.
@@ -1006,7 +1007,8 @@ class ETM_Url_Converter {
 	function prevent_permalink_update_on_other_languages( $value, $old_value ) {
 		global $ETM_LANGUAGE;
 
-		if ( isset( $ETM_LANGUAGE ) && $ETM_LANGUAGE != $this->settings['default-language'] && apply_filters( 'etm_prevent_permalink_update_on_other_languages', true ) ) {
+		if ( apply_filters( 'etm_keep_permalinks_unchanged', false ) ||
+			( isset( $ETM_LANGUAGE ) && $ETM_LANGUAGE != $this->settings['default-language'] && apply_filters( 'etm_prevent_permalink_update_on_other_languages', true ) ) ) {
 			$value = $old_value;
 		}
 

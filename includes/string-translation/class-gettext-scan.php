@@ -7,6 +7,9 @@
  */
 class ETM_Gettext_Scan {
 
+	/* @var ETM_Settings */
+	protected $settings;
+
 	/**
 	 * Constructor.
 	 *

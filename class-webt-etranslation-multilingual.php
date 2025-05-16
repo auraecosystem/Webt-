@@ -183,7 +183,7 @@ class ETM_eTranslation_Multilingual {
 		define( 'ETM_PLUGIN_URL', plugin_dir_url( __FILE__ ) );
 		define( 'ETM_PLUGIN_BASE', plugin_basename( __DIR__ . '/index.php' ) );
 		define( 'ETM_PLUGIN_SLUG', 'etranslation-multilingual' );
-		define( 'ETM_PLUGIN_VERSION', '2.0.5' );
+		define( 'ETM_PLUGIN_VERSION', '2.0.6' );
 
 		wp_cache_add_non_persistent_groups( array( 'etm' ) );
 
@@ -490,8 +490,8 @@ class ETM_eTranslation_Multilingual {
 		$this->loader->add_filter( 'option_rewrite_rules', $this->url_converter, 'woocommerce_filter_permalinks_on_other_languages' );
 		$this->loader->add_filter( 'option_woocommerce_permalinks', $this->url_converter, 'woocommerce_filter_permalink_option' );
 		$this->loader->add_filter( 'pre_update_option_woocommerce_permalinks', $this->url_converter, 'prevent_permalink_update_on_other_languages', 10, 2 );
-		$this->loader->add_filter( 'pre_update_option_rewrite_rules', $this->url_converter, 'prevent_permalink_update_on_other_languages', 10, 2 );
 		$this->loader->add_filter( 'pre_update_option_rewrite_rules', $this->url_converter, 'delete_woocommerce_transient_permalink' );
+		$this->loader->add_filter( "pre_update_option_rewrite_rules", $this->url_converter, 'prevent_permalink_update_on_other_languages', 10, 2 );
 
 		/* add to the body class the current language */
 		$this->loader->add_filter( 'body_class', $this->translation_manager, 'add_language_to_body_class' );

@@ -41,6 +41,11 @@ class ETM_String_Translation {
 	protected $gettext_domains;
 
 	/**
+	 * @var ETM_Hooks_Loader Handles loading of hooks.
+	 */
+	protected $loader;
+
+	/**
 	 * Constructor for ETM_String_Translation class.
 	 *
 	 * @param array $settings The settings for string translation.
