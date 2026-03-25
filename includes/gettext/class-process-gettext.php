@@ -139,7 +139,7 @@ class ETM_Process_Gettext {
                         $etm_translated_gettext_text = $etm_translated_gettext_texts[ $context . '::' . $plural_form  . '::' . $domain . '::' . $text ];
 
                         if (!empty($etm_translated_gettext_text['translated']) && $translation != $etm_translated_gettext_text['translated'] && $this->is_sprintf_compatible( $etm_translated_gettext_text['translated'] ) ) {
-                            $translation = str_replace(trim($text), etm_sanitize_string($etm_translated_gettext_text['translated']), $text);
+                            $translation = str_replace(trim($text) ?? '', etm_sanitize_string($etm_translated_gettext_text['translated']), $text);
                         }
                         $db_id       = $etm_translated_gettext_text['id'];
                         $found_in_db = true;

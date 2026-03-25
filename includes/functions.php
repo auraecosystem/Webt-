@@ -88,7 +88,7 @@ function etm_utf8ize( $mixed ) {
 			$mixed[ $key ] = etm_utf8ize( $value );
 		}
 	} elseif ( is_string( $mixed ) ) {
-		return utf8_encode( $mixed );
+		return mb_convert_encoding( $mixed, 'UTF-8', 'ISO-8859-1' );
 	}
 	return $mixed;
 }

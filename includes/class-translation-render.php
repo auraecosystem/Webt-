@@ -386,7 +386,7 @@ class ETM_Translation_Render{
                 $dom->encoding = 'utf-8';
 
                 libxml_use_internal_errors(true);//so no warnings will show up for invalid html
-                $dom->loadHTML(utf8_decode($output), LIBXML_NOWARNING | LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
+                $dom->loadHTML(mb_convert_encoding($output, 'ISO-8859-1', 'UTF-8'), LIBXML_NOWARNING | LIBXML_HTML_NOIMPLIED | LIBXML_HTML_NODEFDTD );
                 $output = $dom->saveHTML();
             }
         }

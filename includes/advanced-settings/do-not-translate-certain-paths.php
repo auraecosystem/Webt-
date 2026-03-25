@@ -321,7 +321,7 @@ function etm_exclude_include_redirect_to_default_language() {
 		$absolute_home_with_lang = $absolute_home;
 	}
 
-	$current_slug = str_replace( $absolute_home_with_lang, '', untrailingslashit( $current_original_url ) );
+	$current_slug = str_replace( $absolute_home_with_lang ?? '', '', untrailingslashit( $current_original_url ) );
 	$paths        = explode( "\n", str_replace( "\r", '', $advanced_settings['translateable_content']['paths'] ) );
 
 	// Remove language from this URL if present
@@ -396,7 +396,7 @@ function etm_exclude_include_filter_custom_links( $new_url, $url, $ETM_LANGUAGE,
 	$current_original_url = $url_converter->get_url_for_language( $settings['default-language'], $new_url, '' );
 
 	// Remove language from this URL if present
-	$current_original_url = str_replace( '/' . $settings['url-slugs'][ $settings['default-language'] ], '', $current_original_url );
+	$current_original_url = str_replace( '/' . $settings['url-slugs'][ $settings['default-language'] ] ?? '', '', $current_original_url );
 
 	$absolute_home = $url_converter->get_abs_home();
 
