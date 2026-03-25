@@ -134,7 +134,9 @@ class ETM_eTranslation_Machine_Translator extends ETM_Machine_Translator {
 		$temp_entry = $this->etranslation_query->insert_translation_entry( $id, strtolower( $source_language_code ), strtolower( $target_language_code ), $original_string_content );
 		if ( $temp_entry ) {
 			$response   = $this->etranslation_service->send_translate_document_request( $source_language, $target_language, $content, $domain, $id );
-			$request_id = isset( $response['body'] ) && is_numeric( $response['body'] ) ? (int) $response['body'] : null;
+			$body = $response['body'];
+	        $data = json_decode($body, true);
+			$request_id = isset( $data['requestId'] ) && is_numeric( $data['requestId'] ) ? (int) $data['requestId'] : null;
 			if ( $response['response'] != 200 || $request_id < 0 ) {
 				return array();
 			}
@@ -287,8 +289,15 @@ class ETM_eTranslation_Machine_Translator extends ETM_Machine_Translator {
 	public function get_supported_languages() {
 		$response = $this->etranslation_service->get_available_domain_language_pairs();
 		if ( $response['response'] == 200 ) {
-			$domains        = $response['body'];
-			$language_pairs = $domains->GEN->languagePairs;
+			$domains = $response['body'];	
+			$domains = json_decode(json_encode($domains), true);
+			$language_pairs = [];
+             foreach ($domains as $domain) {
+             if ($domain['domain'] === 'GEN') {
+                $language_pairs = $domain['languagePairs'];
+                break;
+              }
+        }
 			$from_languages = array_map( array( $this, 'extract_source_language' ), $language_pairs );
 			return array_unique( $from_languages );
 		}

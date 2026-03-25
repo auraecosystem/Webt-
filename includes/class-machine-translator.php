@@ -774,17 +774,20 @@ class ETM_Machine_Translator {
 	 *
 	 * @return array Returns an array of domain names.
 	 */
-	public function get_all_domains() {
-		$engine_name    = $this->settings['etm_machine_translation_settings']['translation-engine'];
-		$option_name    = "etm_mt_domains_$engine_name";
-		$stored_domains = get_option( $option_name );
-		if ( $stored_domains && ! empty( $stored_domains ) ) {
-			return $stored_domains;
-		} else {
+	public function get_all_domains()
+	{
+		$engine_name = $this->settings['etm_machine_translation_settings']['translation-engine'];
+		$option_name = "etm_mt_domains_$engine_name";
+		$stored_domains = get_option($option_name);
+		if ($stored_domains && !empty($stored_domains)) {
+			return maybe_unserialize($stored_domains);
+		}
+		 else {
 			$response = $this->get_domain_list();
-			if ( $response['response'] == 200 ) {
+			if ($response['response'] == 200) {
 				$domains = $response['body'];
-				update_option( $option_name, $domains );
+				$domains = json_decode(json_encode($domains), true);
+				update_option($option_name, $domains);
 				return $domains;
 			}
 		}

@@ -7,6 +7,19 @@ jQuery( function() {
     /**
      * Change the language selector and slugs
      */
+
+
+    /**
+     * Domain names mapping for etranslation
+     */
+    domainNames = {
+        'GEN': 'General Text',
+        'SPD': 'EU Formal Language',
+        'ECB': 'Finance',
+        'ECJ': 'European Court of Justice',
+        'IPO': 'IP Case Law'
+    }
+
     function ETM_Settings_Language_Selector() {
         var _this = this;
         var duplicate_url_error_message;
@@ -140,8 +153,8 @@ jQuery( function() {
             }  
         }
 
-        function get_supported_domains(source, target, domains) {
-            var result = {}
+        function get_supported_domains(source, target, domains) {        
+            var result = {}        
             if (Object.keys(domains).includes("languageDirections")) {
                 // generic mt domain data format
                 domains.languageDirections.forEach(direction => {
@@ -154,10 +167,11 @@ jQuery( function() {
             } else {
                 // etranslation domain data format
                 var searchValue = source + "-" + target;
-                Object.keys(domains).forEach(key => {
-                    langPairs = domains[key].languagePairs.map(p => p.substring(0, 5).toLowerCase());
-                    if (langPairs.includes(searchValue)) {
-                        result[key] = domains[key].name;
+                unsupportedDomains = ["QE", "NER"];              
+                 domains.forEach(item => {
+                    langPairs = item.languagePairs.map(p => p.substring(0, 5).toLowerCase());
+                    if (langPairs.includes(searchValue) && !unsupportedDomains.includes(item.domain))  {
+                        result[item.domain] = domainNames[item.domain] || item.domain;
                     }
                 });
             }

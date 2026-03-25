@@ -92,6 +92,11 @@ class ETM_Upgrade {
 			if ( version_compare( $stored_database_version, '1.0.0', '<' ) ) {
 				$this->migrate_auto_translate_slug_to_automatic_translation();
 			}
+
+			if ( version_compare( $stored_database_version, '2.0.7', '<' ) ) {
+				$this->cleanup_old_domain_options();
+			}
+
 			/**
 			 * Write an upgrading function above this comment to be executed only once: while updating plugin to a higher version.
 			 * Use example condition: version_compare( $stored_database_version, '2.9.9', '<=')
@@ -115,7 +120,14 @@ class ETM_Upgrade {
 				$mt_settings_option['automatically-translate-slug'] = 'yes';
 			}
 			update_option( 'etm_machine_translation_settings', $mt_settings_option );
+			
 		}
+	}
+
+	public function cleanup_old_domain_options(){
+		$engine_name = $this->settings['etm_machine_translation_settings']['translation-engine'];
+		$option_name = "etm_mt_domains_$engine_name";
+		delete_option($option_name);
 	}
 
 	/**

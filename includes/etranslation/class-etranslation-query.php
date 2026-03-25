@@ -42,7 +42,8 @@ class eTranslation_Query {
 		$db_row = $this->get_incomplete_db_entry( $id );
 
 		if ( $db_row != null ) {
-			$translation = base64_decode( $request->get_body() );
+			$body = json_decode( $request->get_body(), true );
+			$translation = base64_decode( $body['result']);
 
 			if ( $db_row->status == 'TIMEOUT' ) {
 				// timeout has been reached, update translation manually & delete row from job table.
