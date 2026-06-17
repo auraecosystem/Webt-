@@ -133,9 +133,8 @@ function etm_enable_etranslation_multilingual() {
 	if ( ! function_exists( 'is_plugin_active' ) ) {
 		require_once ABSPATH . '/wp-admin/includes/plugin.php';
 	}
-
-	// 5.6.20 is the minimum version supported by WordPress
-	if ( $current_php_version !== false && version_compare( $current_php_version, '5.6.20', '<' ) ) {
+	
+	if ( $current_php_version !== false && version_compare( $current_php_version, '7.4', '<' ) ) {
 		$enable_etranslation_multilingual = false;
 		add_action( 'admin_menu', 'etm_etranslation_multilingual_disabled_notice' );
 	}
@@ -166,7 +165,7 @@ function etm_run_etranslation_multilingual_hooks() {
  */
 function etm_etranslation_multilingual_disabled_notice() {
 	echo '<div class="notice notice-error"><p>' . wp_kses(
-		sprintf( __( '<strong>WEB-T – eTranslation Multilingual</strong> requires at least PHP version 5.6.20+ to run. It is the <a href="%s">minimum requirement of the latest WordPress version</a>. Please contact your server administrator to update your PHP version.', 'etranslation-multilingual' ), 'https://wordpress.org/about/requirements/' ),
+		sprintf( __( '<strong>WEB-T – eTranslation Multilingual</strong> requires at least PHP version 7.2.24+ to run. It is the <a href="%s">minimum requirement of the latest WordPress version</a>. Please contact your server administrator to update your PHP version.', 'etranslation-multilingual' ), 'https://wordpress.org/about/requirements/' ),
 		array(
 			'a'      => array( 'href' => array() ),
 			'strong' => array(),

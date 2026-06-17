@@ -1,9 +1,9 @@
-﻿=== WEB-T – eTranslation Multilingual ===
+﻿=== WEB-Translation – eTranslation Multilingual ===
 Contributors: ecwebt, europeancommission, tildesia, cozmoslabs, razvan.mo, madalin.ungureanu, sareiodata, cristophor
 Tags: translate, translation, multilingual, automatic translation, localization
-Requires at least: 3.1.0
-Tested up to: 6.9.4
-Requires PHP: 5.6.20
+Requires at least: 6.4.3
+Tested up to: 7.0
+Requires PHP: 7.4
 Stable tag: 2.0.7
 License: GPLv2
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -64,6 +64,8 @@ WEB-T – eTranslation Multilingual is a fork of [TranslatePress](https://transl
 == Changelog ==
 
 = 2.0.7 =
+* Updated minimum PHP version requirement to 7.4
+* Updated minimum WordPress version requirement to 6.4.3
 * Updated to the REST V2 API version of eTranslation.
 = 2.0.6 =
 * Improved page loading performance and compatibility with WooCommerce
